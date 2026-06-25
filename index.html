@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <meta name="viewport" content="width=1200, user-scalable=no" /> -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <title>Training TR-102 Report</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: url("BG.webp") no-repeat center center fixed;
+        background-size: cover;
+        color: #f0f0f0;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 30px;
+        background: rgba(255, 255, 255, 0.1); /* Translucent */
+        border-radius: 20px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      /* Header styling */
+      header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        background: transparent;
+        padding: 10px 0;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      header img {
+        position: absolute;
+        height: 50px;
+        max-width: 100%;
+      }
+
+      header h1 {
+        width: 100%;
+      }
+
+      header .home-button {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+      }
+
+      header .home-button:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        color: #000;
+      }
+
+      /* Navigation */
+      /* nav {
+        text-align: center;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px;
+        padding: 10px 18px;
+        background-color: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        color: #ffffff;
+        font-weight: 500;
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+      }
+
+      nav a:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        color: #000;
+      } */
+
+      nav .top-menu {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 20px auto;
+        padding: 10px 0;
+        flex-wrap: wrap;
+      }
+
+      nav .top-menu a {
+        padding: 10px 20px;
+        background-color: rgb(13, 0, 113);
+        border-radius: 10px;
+        color: #ffffff;
+        font-weight: 500;
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+      }
+
+      nav .top-menu a:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        color: #000;
+      }
+
+      .home-button {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        font-weight: bold;
+      }
+      .day-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin: 30px 0;
+        padding: 0 20px;
+      }
+
+      .day-grid a {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 15px;
+        text-align: center;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        font-size: 16px;
+      }
+
+      .day-grid a:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        color: #000;
+        transform: scale(1.05);
+      }
+
+      /* Responsive fallback - maintain 4x4 grid on all screen sizes */
+      @media (max-width: 768px) {
+        .day-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+          padding: 0 10px;
+        }
+
+        .day-grid a {
+          padding: 8px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .day-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+          padding: 0 5px;
+        }
+
+        .day-grid a {
+          padding: 6px;
+          font-size: 11px;
+        }
+      }
+
+      @media (max-width: 320px) {
+        .day-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 4px;
+          padding: 0 2px;
+        }
+
+        .day-grid a {
+          padding: 4px;
+          font-size: 10px;
+        }
+      }
+
+      /* Sections */
+      .section {
+        display: none;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1,
+      h2,
+      p {
+        text-align: center;
+        color: #ffffff;
+        margin: 20px 0;
+      }
+
+      /* PDF viewer */
+      .pdf-container {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .pdf-container iframe {
+        width: 100%;
+        height: 600px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Certificate image */
+      .certificate-container {
+        text-align: center;
+        margin: 30px 0;
+      }
+
+      .certificate-container img {
+        max-width: 80%;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Gallery */
+      .gallery {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      .gallery img {
+        width: 100%;
+        display: none;
+        border-radius: 12px;
+        transition: opacity 1s ease-in-out;
+      }
+
+      .gallery img.active {
+        display: block;
+        opacity: 1;
+      }
+
+      .gallery .caption {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 16px;
+        color: #ffffff;
+        display: none;
+      }
+
+      .gallery .caption.active {
+        display: block;
+      }
+
+      /* Project buttons */
+      .project-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .project-button {
+        background-color: rgba(0, 255, 200, 0.2);
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        backdrop-filter: blur(8px);
+        transition: background-color 0.3s ease-in-out;
+      }
+
+      .project-button:hover {
+        background-color: rgba(0, 255, 200, 0.4);
+
+        color: #000;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        color: #ffffffcc;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      footer a {
+        color: #ffffffcc;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+        }
+
+        nav a {
+          font-size: 14px;
+          padding: 8px 12px;
+        }
+
+        .pdf-container iframe {
+          height: 400px;
+        }
+
+        .certificate-container img {
+          max-width: 95%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <div class="container">
+      <header>
+        <img src="gndecLogo.png" alt="GNDEC Logo" />
+        <h1>Training TR-103 Report</h1>
+      </header>
+
+      <section id="home" class="section active">
+        <p>
+          By Ankur, URN: 2302473 <br />
+          Department of Computer Science and Engineering <br />
+          Guru Nanak Dev Engineering College Ludhiana
+        </p>
+        <h2>
+          4 Week training at <br />
+          A2IT
+        </h2>
+      </section>
+      <nav>
+        <div class="top-menu">
+          <a href="#" class="home-button" onclick="showSection('home')">Home</a>
+          <!-- prettier-ignore -->
+          <a href="#" onclick="showSection('certificate')">Training Certificate</a>
+          <a href="#" onclick="showSection('Final-Report')"> Final Report</a>
+          <a href="#" onclick="showSection('projects')">Project</a>
+          <a href="#" onclick="showSection('presentation')">Presentation</a>
+        </div>
+        <div class="day-grid">
+          <a href="#" onclick="showSection('day1')">Day 1</a>
+          <a href="#" onclick="showSection('day2')">Day 2</a>
+          <a href="#" onclick="showSection('day3')">Day 3</a>
+          <a href="#" onclick="showSection('day4')">Day 4</a>
+          <a href="#" onclick="showSection('day5')">Day 5</a>
+          <a href="#" onclick="showSection('day6')">Day 6</a>
+          <a href="#" onclick="showSection('day7')">Day 7</a>
+          <a href="#" onclick="showSection('day8')">Day 8</a>
+          <a href="#" onclick="showSection('day9')">Day 9</a>
+          <a href="#" onclick="showSection('day10')">Day 10</a>
+          <a href="#" onclick="showSection('day11')">Day 11</a>
+          <a href="#" onclick="showSection('day12')">Day 12</a>
+          <a href="#" onclick="showSection('day13')">Day 13</a>
+          <a href="#" onclick="showSection('day14')">Day 14</a>
+          <a href="#" onclick="showSection('day15')">Day 15</a>
+          <a href="#" onclick="showSection('day16')">Day 16</a>
+          <br />
+        </div>
+      </nav>
+      <section id="certificate" class="section">
+        <h1>Certificate</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/certificate.pdf"></iframe>
+        </div>
+      </section>
+      <section id="Final-Report" class="section">
+        <h1>Final Report</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/report.pdf"></iframe>
+        </div>
+      </section>
+      <section id="presentation" class="section">
+        <h1>Presentation</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/tr102_ppt.pdf"></iframe>
+        </div>
+      </section>
+      <section id="day1" class="section">
+        <h1>Training Report Day 1</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day1.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day2" class="section">
+        <h1>Training Report Day 2</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day2.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day3" class="section">
+        <h1>Training Report Day 3</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day3.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day4" class="section">
+        <h1>Training Report Day 4</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day4.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day5" class="section">
+        <h1>Training Report Day 5</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day5.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day6" class="section">
+        <h1>Training Report Day 6</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day6.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day7" class="section">
+        <h1>Training Report Day 7</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day7.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day8" class="section">
+        <h1>Training Report Day 8</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day8.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day9" class="section">
+        <h1>Training Report Day 9</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day9.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day10" class="section">
+        <h1>Training Report Day 10</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day10.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day11" class="section">
+        <h1>Training Report Day 11</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day11.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day12" class="section">
+        <h1>Training Report Day 12</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day12.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day13" class="section">
+        <h1>Training Report Day 13</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day13.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day14" class="section">
+        <h1>Training Report Day 14</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day14.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day15" class="section">
+        <h1>Training Report Day 15</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day15.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="day16" class="section">
+        <h1>Training Report Day 16</h1>
+        <div class="pdf-container">
+          <iframe src="./pdfs/Day16.pdf"></iframe>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h1>Project</h1>
+        <p>
+          During his internship, I worked on the project titled “Plant Disease
+          Detection Using Deep Learning and MobileNet”The primary objective of
+          the project was to leverage modern machine learning and deep learning
+          techniques—particularly Convolutional Neural Networks (CNNs) and
+          transfer learning—for accurate identification of plant diseases across
+          multiple crop species using leaf images. The project began with
+          foundational learning and hands-on experiments with basic neural
+          networks, evolving to advanced image classification by fine-tuning
+          pre-trained models such as EfficientNet-B0 and MobileNetV2. Project
+        </p>
+        <span>
+          Project Link:
+          <a
+            href="https://github.com/ankur-paul/plant-disease-detection"
+            target="_blank"
+            >https://github.com/ankur-paul/plant-disease-detection</a
+          >
+          <br />
+          Dataset Link:
+          <a
+            href="https://www.kaggle.com/datasets/ankurpaul52/balanced-multi-crop-plant-disease-dataset"
+            >https://www.kaggle.com/datasets/ankurpaul52/balanced-multi-crop-plant-disease-dataset</a
+          >
+        </span>
+      </section>
+
+      <footer>
+        <a href="https://www.linkedin.com/in/ankurpaul52/"> &copy; Ankur</a>
+      </footer>
+    </div>
+    <script>
+      function showSection(id) {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+        document.getElementById(id).classList.add("active");
+      }
+
+      let currentIndex = 0;
+      const images = document.querySelectorAll(".gallery img");
+      const captions = document.querySelectorAll(".gallery .caption");
+
+      function showSlide(index) {
+        images.forEach((img, i) => {
+          img.classList.remove("active");
+          captions[i].style.display = "none";
+        });
+        images[index].classList.add("active");
+        captions[index].style.display = "block";
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % images.length;
+        showSlide(currentIndex);
+      }
+
+      setInterval(nextSlide, 4000); // Change image every 4 seconds
+    </script>
+  </body>
+</html>
