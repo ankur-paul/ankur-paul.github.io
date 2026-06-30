@@ -1,5 +1,5 @@
 # T02 — LaTeX weekly report template and build
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** — · **Branch:** t02-report-template
 
 ## Goal
@@ -26,6 +26,11 @@ the old Day reports. The week report tickets (T10, T15, T21, T25) only write con
 - Macros: `\reportweek{N}` (sets the title), `\reporttopic{…}` (topic heading), `\reportsection{…}`
   (subheading), `\reportend` (closing rule). Body is plain `itemize`.
 - Content stays English; no Gurmukhi/Devanagari text (avoids XeLaTeX font setup).
+- Done as built: the old Day reports are set in Times (NimbusRomNo9L), not Latin Modern, so the style loads
+  `times` to match them. Measured layout: 12pt article, margins left 30mm / right 20mm / top 25mm / bottom 20mm;
+  title block spacing tuned so every line sits within 0.2pt of Day1.pdf. `\reportweek{N}` goes in the body (it
+  prints the title block), not the preamble. The Makefile also passes `-halt-on-error` so a LaTeX error stops
+  `make` before the copy to `pdfs/`.
 
 ## Tests
 manual: see Check.
@@ -35,7 +40,7 @@ manual: see Check.
 A4 (595.276 x 841.89 pts). Open it beside `/tmp/Day1.pdf`: same title block, heading styles and closing rule.
 
 ## Done when
-- [ ] `make -C reports sample` builds a 2-page A4 PDF with no LaTeX errors
-- [ ] `make -C reports week1` fails only because `week1.tex` doesn't exist yet (target wired)
-- [ ] `reports/build/` is gitignored
-- [ ] Committed: `T02: LaTeX weekly report template`
+- [x] `make -C reports sample` builds a 2-page A4 PDF with no LaTeX errors
+- [x] `make -C reports week1` fails only because `week1.tex` doesn't exist yet (target wired)
+- [x] `reports/build/` is gitignored
+- [x] Committed: `T02: LaTeX weekly report template`

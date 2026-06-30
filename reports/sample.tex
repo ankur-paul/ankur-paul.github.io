@@ -1,0 +1,61 @@
+% sample.tex: filler report that uses every macro in tr103report.sty.
+% Copy it to weekN.tex, change \reportweek and \reporttopic, and replace the
+% bullets. Build with `make sample` (or `make weekN`).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportweek{0}
+
+\reporttopic{Sample Topic for the Template}
+
+\reportsection{Objective}
+To show how a weekly report looks when it is built from the shared template. This paragraph stands in for the
+one or two sentences that say what the week was meant to achieve.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Set up the first part of the work and noted what each step needed, so the later steps could follow
+    without guesswork.
+  \item Wrote the main pieces of the feature and checked each one by hand before moving on:
+    \begin{itemize}
+      \item the first piece, with a short note on what it does;
+      \item the second piece, which depends on the first;
+      \item a third piece that ties them together.
+    \end{itemize}
+  \item Used \textbf{bold text} for the names of tools and libraries, as the old reports did.
+  \item Linked to an outside page with \href{https://example.com}{a hyperlink} to check that hyperref works.
+  \item Tested the result against a few sample inputs and fixed the problems that showed up.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned how the pieces fit together and where the tricky parts were, which made the next steps
+    easier to plan.
+  \item Found that small, tested steps were faster overall than one large change made all at once.
+  \item Ended the week with a working version that later weeks can build on.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item One step took longer than expected because the documentation was out of date, so the behaviour had
+    to be checked by trying it directly.
+  \item Some inputs did not match the expected format:
+    \begin{itemize}
+      \item a few had missing fields;
+      \item a few used a different spelling for the same value.
+    \end{itemize}
+  \item Keeping the scope small was hard, since there were many extra features that could have been added.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Finish the remaining parts of the feature.
+  \item Write tests for the cases found this week.
+  \item Start on the next item in the plan.
+\end{itemize}
+
+\reportend
+
+\end{document}

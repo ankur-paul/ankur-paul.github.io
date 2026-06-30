@@ -1,0 +1,44 @@
+% tr103report.sty: shared layout for the TR-103 weekly training reports.
+% Matches the old Day reports: A4, 12pt, Times, centred title block, bold
+% topic heading and subheadings, bullet lists, closing rule, page number
+% centred at the bottom. No dates.
+%
+% Use with \documentclass[12pt,a4paper]{article}, then in the body:
+%   \reportweek{1}             title block "Training Report Week-1"
+%   \reporttopic{...}          bold topic heading
+%   \reportsection{...}        bold subheading (Objective, Activities Performed, ...)
+%   \reportend                 centred closing rule
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tr103report}[2026/11/28 TR-103 weekly report layout]
+
+\RequirePackage[a4paper,left=30mm,right=20mm,top=25mm,bottom=20mm]{geometry}
+\RequirePackage{times}
+\RequirePackage{hyperref}
+
+\pagestyle{plain}
+
+\newcommand{\reportweek}[1]{%
+  \begin{center}
+    \vspace*{9.8pt}
+    {\LARGE Training Report Week-#1\par}
+    \vspace{18pt}
+    {\large Ankur (URN: 2302473)\par}
+    \vspace{4.4pt}
+    {\small Department of Computer Science and Engineering\par}
+    \vspace{4.4pt}
+    {\small Guru Nanak Dev Engineering College Ludhiana\par}
+  \end{center}
+  \vspace{-3.6pt}%
+}
+
+\newcommand{\reporttopic}[1]{\section*{#1}}
+\newcommand{\reportsection}[1]{\subsection*{#1}}
+
+\newcommand{\reportend}{%
+  \vspace{2em}%
+  \begin{center}
+    ------------------------------
+  \end{center}%
+}
+
+\endinput

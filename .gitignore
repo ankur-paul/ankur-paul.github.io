@@ -12,3 +12,5 @@ node_modules/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+# Weekly report build output
+reports/build/
