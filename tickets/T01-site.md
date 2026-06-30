@@ -1,5 +1,5 @@
 # T01 — Site restructure for TR-103
-**Status:** IN PROGRESS
+**Status:** DONE
 **Prereqs:** — · **Branch:** t01-site
 
 ## Goal
@@ -32,7 +32,9 @@ T01 → T10/T15/T21/T25, T24. Decisions: project/PLAN.md §Assumed.
   there is no gallery markup.
 - No build step, no frameworks: plain HTML/CSS/JS as now.
 - Done as built: also fixed the `<title>` (it still said TR-102). Week links are added to `index.html` as
-  `.week-grid` (renamed from `.day-grid`).
+  `.week-grid` (renamed from `.day-grid`). Checked with headless Chrome (Playwright via uv): every menu item and
+  week shows its section, Week1.pdf present → iframe, missing → "Report coming soon", 375px → 2 columns at 15px.
+  The GNDEC logo overlaps the title under 768px; that predates this ticket.
 
 ## Tests
 manual: see Check.
@@ -44,7 +46,7 @@ width (devtools) the week grid is 2 columns and readable. `git status` shows the
 
 ## Done when
 - [x] `index.html` has no `day1`…`day20` sections and no gallery script
-- [ ] Week 1–4 sections show "Report coming soon" when the PDF is missing and the PDF when present (test by copying any PDF to `pdfs/Week1.pdf` temporarily)
+- [x] Week 1–4 sections show "Report coming soon" when the PDF is missing and the PDF when present (test by copying any PDF to `pdfs/Week1.pdf` temporarily)
 - [x] Project section describes the benefits assistant with `id="live-app"` placeholder
 - [x] Day PDFs and old `final_report.pdf` removed; certificate kept
-- [ ] Committed: `T01: restructure site for TR-103`
+- [x] Committed: `T01: restructure site for TR-103`
