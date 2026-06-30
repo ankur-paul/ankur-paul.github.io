@@ -1,5 +1,5 @@
 # T03 — App scaffold: Next.js, Tailwind, shadcn, Vitest, i18n, landing, disclaimer
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** — · **Branch:** t03-scaffold
 
 ## Goal
