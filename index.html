@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- <meta name="viewport" content="width=1200, user-scalable=no" /> -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <title>Training TR-102 Report</title>
+    <title>Training TR-103 Report</title>
     <style>
       body {
         margin: 0;
@@ -130,7 +130,7 @@
         background-color: rgba(255, 255, 255, 0.15) !important;
         font-weight: bold;
       }
-      .day-grid {
+      .week-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 15px;
@@ -138,7 +138,7 @@
         padding: 0 20px;
       }
 
-      .day-grid a {
+      .week-grid a {
         background-color: rgba(255, 255, 255, 0.15);
         color: #ffffff;
         text-decoration: none;
@@ -151,49 +151,22 @@
         font-size: 16px;
       }
 
-      .day-grid a:hover {
+      .week-grid a:hover {
         background-color: rgba(255, 255, 255, 0.4);
         color: #000;
         transform: scale(1.05);
       }
 
-      /* Responsive fallback - maintain 4x4 grid on all screen sizes */
-      @media (max-width: 768px) {
-        .day-grid {
-          grid-template-columns: repeat(4, 1fr);
-          gap: 8px;
+      @media (max-width: 600px) {
+        .week-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
           padding: 0 10px;
         }
 
-        .day-grid a {
-          padding: 8px;
-          font-size: 12px;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .day-grid {
-          grid-template-columns: repeat(4, 1fr);
-          gap: 6px;
-          padding: 0 5px;
-        }
-
-        .day-grid a {
-          padding: 6px;
-          font-size: 11px;
-        }
-      }
-
-      @media (max-width: 320px) {
-        .day-grid {
-          grid-template-columns: repeat(4, 1fr);
-          gap: 4px;
-          padding: 0 2px;
-        }
-
-        .day-grid a {
-          padding: 4px;
-          font-size: 10px;
+        .week-grid a {
+          padding: 12px;
+          font-size: 15px;
         }
       }
 
@@ -252,62 +225,10 @@
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       }
 
-      /* Gallery */
-      .gallery {
-        position: relative;
-        max-width: 800px;
-        margin: 0 auto;
-        overflow: hidden;
-        border-radius: 12px;
-      }
-
-      .gallery img {
-        width: 100%;
-        display: none;
-        border-radius: 12px;
-        transition: opacity 1s ease-in-out;
-      }
-
-      .gallery img.active {
-        display: block;
-        opacity: 1;
-      }
-
-      .gallery .caption {
-        text-align: center;
-        margin-top: 10px;
-        font-size: 16px;
+      /* Project */
+      #projects a {
         color: #ffffff;
-        display: none;
-      }
-
-      .gallery .caption.active {
-        display: block;
-      }
-
-      /* Project buttons */
-      .project-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-        margin: 20px 0;
-      }
-
-      .project-button {
-        background-color: rgba(0, 255, 200, 0.2);
-        color: #ffffff;
-        text-decoration: none;
-        padding: 12px 24px;
-        border-radius: 10px;
-        backdrop-filter: blur(8px);
-        transition: background-color 0.3s ease-in-out;
-      }
-
-      .project-button:hover {
-        background-color: rgba(0, 255, 200, 0.4);
-
-        color: #000;
+        word-break: break-all;
       }
 
       /* Footer */
@@ -378,27 +299,11 @@
           <a href="#" onclick="showSection('projects')">Project</a>
           <a href="#" onclick="showSection('presentation')">Presentation</a>
         </div>
-        <div class="day-grid">
-          <a href="#" onclick="showSection('day1')">Day 1</a>
-          <a href="#" onclick="showSection('day2')">Day 2</a>
-          <a href="#" onclick="showSection('day3')">Day 3</a>
-          <a href="#" onclick="showSection('day4')">Day 4</a>
-          <a href="#" onclick="showSection('day5')">Day 5</a>
-          <a href="#" onclick="showSection('day6')">Day 6</a>
-          <a href="#" onclick="showSection('day7')">Day 7</a>
-          <a href="#" onclick="showSection('day8')">Day 8</a>
-          <a href="#" onclick="showSection('day9')">Day 9</a>
-          <a href="#" onclick="showSection('day10')">Day 10</a>
-          <a href="#" onclick="showSection('day11')">Day 11</a>
-          <a href="#" onclick="showSection('day12')">Day 12</a>
-          <a href="#" onclick="showSection('day13')">Day 13</a>
-          <a href="#" onclick="showSection('day14')">Day 14</a>
-          <a href="#" onclick="showSection('day15')">Day 15</a>
-          <a href="#" onclick="showSection('day16')">Day 16</a>
-          <a href="#" onclick="showSection('day17')">Day 17</a>
-          <a href="#" onclick="showSection('day18')">Day 18</a>
-          <a href="#" onclick="showSection('day19')">Day 19</a>
-          <a href="#" onclick="showSection('day20')">Day 20</a>
+        <div class="week-grid">
+          <a href="#" onclick="showSection('week1')">Week 1</a>
+          <a href="#" onclick="showSection('week2')">Week 2</a>
+          <a href="#" onclick="showSection('week3')">Week 3</a>
+          <a href="#" onclick="showSection('week4')">Week 4</a>
         </div>
       </nav>
       <section id="certificate" class="section">
@@ -409,183 +314,54 @@
       </section>
       <section id="Final-Report" class="section">
         <h1>Final Report</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/final_report.pdf"></iframe>
-        </div>
+        <p>Coming later.</p>
       </section>
       <section id="presentation" class="section">
         <h1>Presentation</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/tr102_ppt.pdf"></iframe>
-        </div>
-      </section>
-      <section id="day1" class="section">
-        <h1>Training Report Day 1</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day1.pdf"></iframe>
-        </div>
+        <p>Coming later.</p>
       </section>
 
-      <section id="day2" class="section">
-        <h1>Training Report Day 2</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day2.pdf"></iframe>
-        </div>
+      <section id="week1" class="section">
+        <h1>Training Report Week 1</h1>
+        <div class="week-report"></div>
       </section>
 
-      <section id="day3" class="section">
-        <h1>Training Report Day 3</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day3.pdf"></iframe>
-        </div>
+      <section id="week2" class="section">
+        <h1>Training Report Week 2</h1>
+        <div class="week-report"></div>
       </section>
 
-      <section id="day4" class="section">
-        <h1>Training Report Day 4</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day4.pdf"></iframe>
-        </div>
+      <section id="week3" class="section">
+        <h1>Training Report Week 3</h1>
+        <div class="week-report"></div>
       </section>
 
-      <section id="day5" class="section">
-        <h1>Training Report Day 5</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day5.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day6" class="section">
-        <h1>Training Report Day 6</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day6.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day7" class="section">
-        <h1>Training Report Day 7</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day7.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day8" class="section">
-        <h1>Training Report Day 8</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day8.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day9" class="section">
-        <h1>Training Report Day 9</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day9.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day10" class="section">
-        <h1>Training Report Day 10</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day10.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day11" class="section">
-        <h1>Training Report Day 11</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day11.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day12" class="section">
-        <h1>Training Report Day 12</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day12.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day13" class="section">
-        <h1>Training Report Day 13</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day13.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day14" class="section">
-        <h1>Training Report Day 14</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day14.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day15" class="section">
-        <h1>Training Report Day 15</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day15.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day16" class="section">
-        <h1>Training Report Day 16</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day16.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day17" class="section">
-        <h1>Training Report Day 17</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day17.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day18" class="section">
-        <h1>Training Report Day 18</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day18.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day19" class="section">
-        <h1>Training Report Day 19</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day19.pdf"></iframe>
-        </div>
-      </section>
-
-      <section id="day20" class="section">
-        <h1>Training Report Day 20</h1>
-        <div class="pdf-container">
-          <iframe src="./pdfs/Day20.pdf"></iframe>
-        </div>
+      <section id="week4" class="section">
+        <h1>Training Report Week 4</h1>
+        <div class="week-report"></div>
       </section>
 
       <section id="projects" class="section">
-        <h1>Project</h1>
+        <h1>AI-Powered Government Benefits Assistant</h1>
         <p>
-          During his internship, I worked on the project titled “Plant Disease
-          Detection Using Deep Learning and MobileNet”The primary objective of
-          the project was to leverage modern machine learning and deep learning
-          techniques—particularly Convolutional Neural Networks (CNNs) and
-          transfer learning—for accurate identification of plant diseases across
-          multiple crop species using leaf images. The project began with
-          foundational learning and hands-on experiments with basic neural
-          networks, evolving to advanced image classification by fine-tuning
-          pre-trained models such as EfficientNet-B0 and MobileNetV2. Project
+          The Benefits Assistant is a web app that helps citizens in Punjab
+          find government welfare schemes, scholarships and subsidies they may
+          qualify for. It uses large language models, retrieval-augmented
+          generation (RAG) and an AI agent that asks about a person's situation
+          in plain conversation. For each matching scheme it explains the
+          eligibility rules, the documents needed and the steps to apply on the
+          official portal. It works in Punjabi, Hindi and English, and every
+          scheme in it is checked by hand against official sources.
         </p>
-        <span>
-          Project Link:
+        <p id="live-app">Live app: coming soon</p>
+        <p>
+          Source code:
           <a
-            href="https://github.com/ankur-paul/action-common"
+            href="https://github.com/ankur-paul/ankur-paul.github.io/tree/main/project"
             target="_blank"
-            >https://github.com/ankur-paul/action-common</a
+            >https://github.com/ankur-paul/ankur-paul.github.io/tree/main/project</a
           >
-          <br />
-          Dataset Link:
-          <a
-            href="https://www.kaggle.com/datasets/ankurpaul52/balanced-multi-crop-plant-disease-dataset"
-            >https://www.kaggle.com/datasets/ankurpaul52/balanced-multi-crop-plant-disease-dataset</a
-          >
-        </span>
+        </p>
       </section>
 
       <footer>
@@ -599,27 +375,35 @@
           section.classList.remove("active");
         });
         document.getElementById(id).classList.add("active");
+
+        const week = id.match(/^week(\d)$/);
+        if (week) loadWeek(week[1]);
       }
 
-      let currentIndex = 0;
-      const images = document.querySelectorAll(".gallery img");
-      const captions = document.querySelectorAll(".gallery .caption");
+      // Week N shows pdfs/WeekN.pdf once it exists, so report tickets never edit this file.
+      const weekLoaded = {};
 
-      function showSlide(index) {
-        images.forEach((img, i) => {
-          img.classList.remove("active");
-          captions[i].style.display = "none";
-        });
-        images[index].classList.add("active");
-        captions[index].style.display = "block";
+      async function loadWeek(n) {
+        if (weekLoaded[n]) return;
+        weekLoaded[n] = true;
+
+        const box = document.querySelector(`#week${n} .week-report`);
+        const src = `pdfs/Week${n}.pdf`;
+        let found = false;
+        try {
+          const res = await fetch(src, { method: "HEAD" });
+          found = res.ok;
+        } catch (e) {
+          found = false;
+        }
+
+        if (found) {
+          box.className = "week-report pdf-container";
+          box.innerHTML = `<iframe src="./${src}" title="Training Report Week ${n}"></iframe>`;
+        } else {
+          box.innerHTML = "<p>Report coming soon.</p>";
+        }
       }
-
-      function nextSlide() {
-        currentIndex = (currentIndex + 1) % images.length;
-        showSlide(currentIndex);
-      }
-
-      setInterval(nextSlide, 4000); // Change image every 4 seconds
     </script>
   </body>
 </html>
