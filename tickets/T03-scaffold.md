@@ -1,5 +1,5 @@
 # T03 — App scaffold: Next.js, Tailwind, shadcn, Vitest, i18n, landing, disclaimer
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** — · **Branch:** t03-scaffold
 
 ## Goal
@@ -46,6 +46,19 @@ on it. Decisions: project/PLAN.md §1, §6, §10, §Assumed.
 - Look: one column, max width ~640px, neutral greys + one accent colour, mobile-first, dark mode via
   `prefers-color-scheme`, tap targets ≥ 44px, base text ≥ 16px.
 - Add `vitest.config.ts` with the `@` alias.
+- Done as built:
+  - Next.js 16.4 scaffolds with Cache Components on. Reading the `lang` cookie in the root layout needs
+    `export const instant = false` in `app/layout.tsx` (no static shell; every route is dynamic anyway).
+  - The cookie is set by server actions in `lib/i18n/actions.ts` (`setLang`, `chooseLangAndStart`), so the root
+    layout and `<html lang>` re-render on a switch. `components/lang-sync.tsx` copies the cookie into `ba.lang`, and
+    restores the cookie from `ba.lang` if it is gone. `lib/i18n/server.ts` has `getLang()` for server components.
+  - `t.ts` also exports `LANGS`, `LANG_NAMES`, `isLang` and `makeT` (used by the test for fallback cases).
+    Extra key `common.language` (switcher label).
+  - Added `@next/env` as a direct dependency (for `scripts/load-env.ts`) and `@types/node@^24` (vitest 5 peer).
+    shadcn's `base-nova` preset uses Base UI and the `cn` package (shadcn-ui/cn) instead of clsx + tailwind-merge.
+  - Dark mode: shadcn's `.dark` class block became a `prefers-color-scheme` media query. Accent: teal `oklch(… 170)`.
+  - After a soft navigation Next keeps the previous route in the DOM, hidden. Browser tests must match visible
+    elements only.
 
 ## Tests
 - `tests/i18n.test.ts`: the three message files have identical key sets (deep); `t()` interpolates and falls back.
@@ -56,8 +69,8 @@ header, hint and footer in that language; reload keeps it. `npm test` green, `np
 `npm run build` succeeds, `npm run env:check` lists the four names as missing and exits 1.
 
 ## Done when
-- [ ] Landing and chat shell render in all three languages; language persists across reload
-- [ ] All npm scripts above exist in `package.json`; all listed dependencies installed
-- [ ] `messages/*.json` have the six sections and identical keys; `tests/i18n.test.ts` passes
-- [ ] `npm run build` and `npm run lint` pass; no `.env*` file committed
-- [ ] Committed: `T03: Next.js scaffold with i18n and landing`
+- [x] Landing and chat shell render in all three languages; language persists across reload
+- [x] All npm scripts above exist in `package.json`; all listed dependencies installed
+- [x] `messages/*.json` have the six sections and identical keys; `tests/i18n.test.ts` passes
+- [x] `npm run build` and `npm run lint` pass; no `.env*` file committed
+- [x] Committed: `T03: Next.js scaffold with i18n and landing`
