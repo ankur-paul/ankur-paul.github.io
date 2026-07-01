@@ -1,0 +1,18 @@
+{
+  "common": {
+    "appName": "Benefits Assistant",
+    "disclaimer": "Not an official government service. Always confirm details on the official portal.",
+    "language": "Language"
+  },
+  "landing": {
+    "tagline": "Find government schemes, scholarships and help you may qualify for, in your language.",
+    "choose": "Choose your language"
+  },
+  "chat": {
+    "empty": "Tell me a little about yourself, and I'll find schemes that may help you.",
+    "placeholder": "Type your message…"
+  },
+  "scheme": {},
+  "profile": {},
+  "limits": {}
+}
