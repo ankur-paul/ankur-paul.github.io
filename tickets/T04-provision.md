@@ -1,5 +1,5 @@
 # T04 — (you) Add API keys and Neon database
-**Status:** BLOCKED (needs human: API keys, Vercel login, Neon)
+**Status:** DONE
 **Prereqs:** T03 · **Branch:** t04-provision
 
 ## Goal
@@ -20,6 +20,11 @@ No code. Only `project/.env.local` (gitignored) changes, plus this ticket's Stat
 6. `vercel env pull .env.local`.
 7. Sort out card billing for both providers now (Indian cards can be refused).
 
+Done as built: Vercel project `tr103`, linked with `vercel link --yes --project tr103`; it also connected the
+GitHub repo, and Root Directory was then set to `project` in the dashboard. Neon store `neon-teal-mountain`
+adds ~17 extra Postgres vars besides `DATABASE_URL`. `IP_HASH_SALT` is Config in development, Secret in
+preview and production.
+
 ## Tests
 manual: see Check.
 
@@ -27,6 +32,6 @@ manual: see Check.
 `cd project && npm run env:check` → all four present, exit 0.
 
 ## Done when
-- [ ] `npm run env:check` passes locally
-- [ ] Spend limits set in both consoles
-- [ ] Committed: `T04: provisioned keys and database` (Status DONE only)
+- [x] `npm run env:check` passes locally
+- [x] Spend limits set in both consoles
+- [x] Committed: `T04: provisioned keys and database` (Status DONE only)
