@@ -1,5 +1,5 @@
 # T05 — Scheme and profile schemas, plus validate
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T03 · **Branch:** t05-schemas
 
 ## Goal
