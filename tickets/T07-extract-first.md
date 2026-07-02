@@ -1,5 +1,5 @@
 # T07 — Extraction script and first 30 schemes
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T04, T05 · **Branch:** t07-extract-first
 
 ## Goal
