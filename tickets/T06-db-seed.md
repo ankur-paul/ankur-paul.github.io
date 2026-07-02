@@ -1,5 +1,5 @@
 # T06 — Database schema, seed script and basic scheme detail page
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T04, T05 · **Branch:** t06-db-seed
 
 ## Goal
