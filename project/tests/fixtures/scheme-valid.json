@@ -1,0 +1,37 @@
+{
+  "slug": "sample-scholarship",
+  "name": { "en": "Sample Post-Matric Scholarship for SC Students" },
+  "level": "state",
+  "department": "Department of Social Justice, Empowerment and Minorities, Punjab",
+  "categories": ["education"],
+  "summary": "A made-up test scheme. Pays tuition and a monthly allowance to Scheduled Caste students in Punjab studying after class 10, from families earning up to 2.5 lakh a year.",
+  "benefits": "Full reimbursement of non-refundable fees plus a maintenance allowance of 1,200 rupees a month for day scholars.",
+  "eligibility": {
+    "socialCategory": ["SC"],
+    "maxAnnualFamilyIncome": 250000,
+    "occupation": ["student"],
+    "education": ["class-10"],
+    "punjabDomicile": true,
+    "age": { "min": 15 }
+  },
+  "eligibilityText": "The student must belong to a Scheduled Caste, be a domicile of Punjab, have passed class 10, and be studying in a recognised post-matric course. Total family income from all sources must not exceed Rs 2,50,000 per year.",
+  "documents": [
+    { "name": "Caste certificate", "note": "Issued by the competent authority in Punjab" },
+    { "name": "Income certificate" },
+    { "name": "Punjab domicile certificate" },
+    { "name": "Class 10 marksheet" },
+    { "name": "Aadhaar card" },
+    { "name": "Bank passbook", "note": "Account must be linked to Aadhaar" }
+  ],
+  "steps": [
+    "Register on the scholarship portal with your Aadhaar number.",
+    "Fill in the application and upload the documents.",
+    "Submit the form to your institute for verification.",
+    "Track the status on the portal until the money reaches your bank account."
+  ],
+  "mode": "online",
+  "applyUrl": "https://scholarships.example.org/apply",
+  "sourceUrls": ["https://example.org/schemes/sample-scholarship"],
+  "lastVerified": "2026-11-28",
+  "reviewed": true
+}
