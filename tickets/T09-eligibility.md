@@ -1,5 +1,5 @@
 # T09 — Eligibility engine (match, rank, nextQuestions), test-first
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T05 · **Branch:** t09-eligibility
 
 ## Goal
