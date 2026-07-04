@@ -12,7 +12,16 @@
     "empty": "Tell me a little about yourself, and I'll find schemes that may help you.",
     "placeholder": "Type your message…"
   },
-  "scheme": {},
+  "scheme": {
+    "benefits": "Benefits",
+    "eligibility": "Who can apply",
+    "documents": "Documents needed",
+    "steps": "How to apply",
+    "apply": "Apply on official site",
+    "sources": "Sources",
+    "lastVerified": "Last verified {date}",
+    "notFound": "Scheme not found"
+  },
   "profile": {},
   "limits": {}
 }
