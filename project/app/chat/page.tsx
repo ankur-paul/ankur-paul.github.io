@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { SiteHeader } from "@/components/site-header";
 import { Input } from "@/components/ui/input";
 import { getLang } from "@/lib/i18n/server";
 import { t } from "@/lib/i18n/t";
@@ -10,12 +9,7 @@ export default async function ChatPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-160 flex-1 flex-col">
-      <header className="flex items-center justify-between gap-2 border-b px-4 py-2">
-        <Link href="/" className="flex min-h-11 items-center text-lg font-semibold">
-          {t(lang, "common.appName")}
-        </Link>
-        <LanguageSwitcher current={lang} label={t(lang, "common.language")} />
-      </header>
+      <SiteHeader lang={lang} />
       <main className="flex flex-1 items-center justify-center px-4 py-10">
         <p className="max-w-sm text-center text-lg text-muted-foreground">{t(lang, "chat.empty")}</p>
       </main>

@@ -1,0 +1,30 @@
+import { SchemeSchema, type Scheme } from "../schema/scheme";
+import { sql } from "./client";
+
+// Rows are parsed on the way out, so a row seeded under an older schema fails loudly instead of rendering wrong.
+function toScheme(row: Record<string, unknown>): Scheme {
+  return SchemeSchema.parse(row.data);
+}
+
+export async function getScheme(slug: string): Promise<Scheme | null> {
+  const rows = await sql`select data from schemes where slug = ${slug}`;
+  return rows.length > 0 ? toScheme(rows[0]) : null;
+}
+
+export async function listSchemes(): Promise<Scheme[]> {
+  const rows = await sql`select data from schemes order by slug`;
+  return rows.map(toScheme);
+}
+
+/** Inserts the scheme or replaces the row with the same slug. */
+export async function upsertScheme(s: Scheme): Promise<void> {
+  await sql`
+    insert into schemes (slug, data, level, categories, reviewed, updated_at)
+    values (${s.slug}, ${JSON.stringify(s)}::jsonb, ${s.level}, ${s.categories}, ${s.reviewed}, now())
+    on conflict (slug) do update set
+      data = excluded.data,
+      level = excluded.level,
+      categories = excluded.categories,
+      reviewed = excluded.reviewed,
+      updated_at = excluded.updated_at`;
+}
