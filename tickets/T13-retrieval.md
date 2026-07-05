@@ -1,5 +1,5 @@
 # T13 — Retrieval: chunking, embeddings, search
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T06 · **Branch:** t13-retrieval
 
 ## Goal
