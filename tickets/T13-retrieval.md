@@ -1,5 +1,5 @@
 # T13 — Retrieval: chunking, embeddings, search
-**Status:** IN PROGRESS
+**Status:** DONE
 **Prereqs:** T06 · **Branch:** t13-retrieval
 
 ## Goal
@@ -23,6 +23,23 @@ Decisions: PLAN.md §1 (embeddings), §3.3, §5.1.
 ## Details
 Re-running seed must not duplicate chunks (delete-then-insert per scheme inside one transaction or batch).
 
+Done as built:
+- Model is `gemini-embedding-001`. The key also offers `gemini-embedding-2`, but in `@google/genai` 3.6.1 it folds
+  a list of texts into one embedding, so batching would need a request per text. 001 batches 100 texts a request,
+  takes `RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY` task types, and ranked English, Punjabi and Hindi queries
+  correctly in a probe. Its 768-dim output isn't unit length, so `embed()` normalises it.
+- Chunks start with `<English name> — <section label>` (e.g. "Documents needed"), so the section's topic is in
+  the embedded text too. Empty sections (no documents or steps) give no chunk.
+- `seed.ts` chunks and embeds every scheme before its first write, so a Gemini error leaves the database as it
+  was, and ~70 schemes cost a few requests instead of one each. Rows are replaced by `replaceSchemeChunks()` in
+  `lib/db/queries.ts`, one transaction per scheme.
+- `searchChunks()` with a slug reads that scheme's rows through a materialized CTE instead of the HNSW index,
+  which filters after its search and could return none of a scheme's chunks. `npm run search` also takes `--k`.
+- The Check ran on four throwaway schemes (widow pension, old-age pension, housing, health) because no scheme
+  files exist yet (T07). The widow-pension documents chunk came first for the English, Punjabi and Hindi
+  queries; re-seeding kept 4 chunks per scheme; `--no-embed` left chunks alone. The throwaway schemes were then
+  deleted. Rerun the Check once T07's files are seeded.
+
 ## Tests
 - `tests/retrieval/chunk.test.ts`: sections present, name prefix, long-section splitting.
 
@@ -31,7 +48,7 @@ Re-running seed must not duplicate chunks (delete-then-insert per scheme inside 
 `npm run search -- "ਵਿਧਵਾ ਪੈਨਸ਼ਨ ਲਈ ਕਿਹੜੇ ਕਾਗਜ਼"`: top results are pension-scheme document chunks.
 
 ## Done when
-- [ ] Seed fills `scheme_chunks` with 768-dim embeddings, idempotently
-- [ ] `npm run search` returns relevant chunks for English and Punjabi queries
-- [ ] Chunk tests pass
-- [ ] Committed: `T13: chunking, embeddings and search`
+- [x] Seed fills `scheme_chunks` with 768-dim embeddings, idempotently
+- [x] `npm run search` returns relevant chunks for English and Punjabi queries
+- [x] Chunk tests pass
+- [x] Committed: `T13: chunking, embeddings and search`
