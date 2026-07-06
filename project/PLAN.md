@@ -21,7 +21,7 @@ This is a 4-week training project (TR-103): Mon 1 Dec to Fri 26 Dec 2026. It sho
 | Main LLM | Claude Sonnet 5.5 (`claude-sonnet-5-5`) through `@anthropic-ai/sdk` |
 | Fallback LLM | Gemini through `@google/genai` (current Flash model; confirm the ID when wiring it up) |
 | LLM layer | Our own `lib/llm/` module, with no AI SDK in between. Streams to the browser over SSE |
-| Embeddings | Gemini embedding model, 768 dimensions, stored in pgvector |
+| Embeddings | Gemini `gemini-embedding-001`, 768 dimensions (normalised), stored in pgvector |
 | Database | Neon Postgres (Vercel Marketplace) with pgvector. A Neon dev branch for local work |
 | UI | Tailwind + a few shadcn/ui components, Noto Sans (+ Gurmukhi, Devanagari), mobile-first, dark mode follows the system |
 | Cost guard | 30 messages per IP per hour (stored in Postgres), a message length cap, monthly spend limits in both provider consoles |
@@ -208,7 +208,7 @@ project/
     llm/                     index.ts, anthropic.ts, gemini.ts, types.ts
     agent/                   loop.ts, prompt.ts, tools/*.ts
     eligibility/             match.ts, rank.ts, next-questions.ts
-    retrieval/               embed.ts, search.ts
+    retrieval/               chunk.ts, embed.ts, search.ts
     db/                      client.ts, schema.sql, queries.ts
     schema/                  scheme.ts, profile.ts (zod)
     i18n/                    t.ts
