@@ -1,5 +1,5 @@
 # T16 — LLM module with Claude→Gemini fallback
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T04 · **Branch:** t16-llm
 
 ## Goal
