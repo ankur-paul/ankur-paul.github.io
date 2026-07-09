@@ -28,3 +28,18 @@ export async function upsertScheme(s: Scheme): Promise<void> {
       reviewed = excluded.reviewed,
       updated_at = excluded.updated_at`;
 }
+
+/** Replaces every chunk of a scheme in one transaction, so re-seeding never duplicates or half-writes them. */
+export async function replaceSchemeChunks(
+  slug: string,
+  chunks: { section: string; ord: number; content: string; embedding: number[] }[],
+): Promise<void> {
+  await sql.transaction([
+    sql`delete from scheme_chunks where scheme_slug = ${slug}`,
+    ...chunks.map(
+      (c) => sql`
+        insert into scheme_chunks (scheme_slug, section, ord, content, embedding)
+        values (${slug}, ${c.section}, ${c.ord}, ${c.content}, ${JSON.stringify(c.embedding)}::vector)`,
+    ),
+  ]);
+}
