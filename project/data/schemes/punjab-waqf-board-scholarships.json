@@ -1,0 +1,88 @@
+{
+  "slug": "punjab-waqf-board-scholarships",
+  "name": {
+    "en": "Punjab Waqf Board Scholarships"
+  },
+  "level": "state",
+  "department": "Punjab Waqf Board",
+  "categories": [
+    "education"
+  ],
+  "summary": "Scholarships run by the Punjab Waqf Board for Muslim students who are domiciled in Punjab. There are separate categories for professional courses, graduate and postgraduate courses, meritorious school students, UPSC/SSC coaching and NEET/JEE coaching assistance. Most categories are for students from Economically Weaker Section families with family income below Rs 8 lakh a year.",
+  "benefits": "Professional I (MBBS/MS/MD/BDS/MDS/BVSC/MVSC): Rs 6000/month except MS/MD; Rs 10000/month for MS/MD. Professional II (Engineering/BUMS/BAMS/BSc Agriculture/Horticulture etc): Rs 4500/month. Professional III (LLB/LLM/BSc Nursing/B Pharma etc): Rs 2500/month. Non-Professional (Bachelors and Masters): Rs 1500/month. Meritorious Students (class 10th and 12th pass-outs going on to class 11 or graduation): Rs 1500/month. Coaching for UPSC/SSC: Rs 2000/month. Assistance for NEET/JEE coaching classes: one-time lump sum of up to Rs 50,000, limited to the actual coaching fee on the enrollment slip or Rs 50,000, whichever is less.",
+  "eligibility": {
+    "punjabDomicile": true,
+    "notes": "Applicant must be a Muslim in every category. The conditions below differ by category. Family income below Rs 8 lakh per annum (EWS) is required for Professional I, II and III, Non-Professional, Meritorious Students and NEET/JEE coaching. The income condition does not apply to meritorious students of Govt./Waqf/Waqf aided schools, and no income condition is stated for UPSC/SSC coaching. Professional I, II and III: must be pursuing the listed course and selected through open competition against a Government or Semi-Government quota seat. Non-Professional: for graduate courses, selected by open competitive examination in a Government College/Institution, or more than 90% marks in class 12th (private school), or more than 80% marks (Govt./waqf/waqf aided schools); for postgraduate, at least 65% marks in graduation. Meritorious Students: pursuing class 11 or graduation, with more than 90% marks in class 10th/12th (private school) or more than 80% (Govt./waqf/waqf aided schools). UPSC/SSC coaching: must fall in the merit list of the examination held for the purpose. NEET/JEE coaching: currently in Class 11 or 12, or a Class 12 dropout intending to reappear for NEET/JEE; Medical (PCB) or Non-Medical (PCM) streams only; more than 90% marks in Class 10th (students in Class 11 or 12) or Class 12th (dropouts), or 80% in Class 10th for students from Islamia Schools managed by the Punjab Waqf Board or any government school in Punjab; other requirements as per existing scholarship policy apply."
+  },
+  "eligibilityText": "Applicant should be a Muslim. Applicant should be domicile of Punjab. Professional I (MBBS/MS/MD/BDS/MDS/BVSC/MVSC), Professional II (Engineering Courses/BUMS/BAMS/BSC agriculture/Horticulture etc) and Professional III (LLB/LLM/BSC Nursing/B pharma etc): Applicant should be pursuing any of the above mentioned courses and should have been selected through open competition against a Government or Semi-Government quota seat. Applicant should belong to Economically Weaker Section (EWS)- Family income less than 8 Lakh per annum. Non-Professional Category (Bachelors & Masters): Applicant should be pursuing any Graduate course or PG Course. For graduate course, applicant should either have been selected by open competitive examination in Government College/ Institution or should have more than 90% marks in class 12th (Private school) or more than 80% marks (If student of Govt./waqf/waqf aided schools). For Post Graduation scholarship, Applicant should have at least 65% marks in Graduation. Applicant should belong to Economically Weaker Section (EWS)- Family income less than 8 Lakh per annum. Meritorious Students: Applicant should be pursuing 11th class or Graduation (as applicable). Applicant should have more than 90% marks in class 10th/12th (Private school) or more than 80% marks (If student of Govt./waqf/waqf aided schools). Applicant should belong to Economically Weaker Section (EWS)- Family income less than 8 Lakh per annum. This is not applicable to meritorious students of Govt./Waqf/Waqf aided schools. Coaching for UPSC/SSC: Applicant should fall in the merit list in the examination to be conducted for the purpose. Assistance for Coaching Classes for NEET/JEE: Applicant must be a Muslim and domicile of Punjab which shall be determined based on the certificate issued to this effect by the competent authority as per policy of Punjab Government. Belong to Economically Weaker Section (EWS) with a family income of less than Rs 8 lakh per annum. Other requirements as per existing scholarship policy shall prevail. Currently pursuing Class 11 or 12 (as applicable for the coaching batch) or A Class 12 dropout intending to reappear for NEET/JEE examinations. From Medical (PCB) or Non-Medical (PCM) streams only. The applicant must have secured more than 90% marks in Class 10th (for students presently in Class 11 or 12), or in Class 12th (for dropout candidates). 80% marks in Class 10th for students who have passed Class 10th from Islamia Schools managed by the Punjab Waqf Board or any of government school in Punjab.",
+  "documents": [
+    {
+      "name": "Copy of Aadhaar Card"
+    },
+    {
+      "name": "Domicile certificate",
+      "note": "For NEET/JEE coaching: Domicile/Residence certificate issued by competent authority"
+    },
+    {
+      "name": "Passport size picture",
+      "note": "Listed for all categories except NEET/JEE coaching"
+    },
+    {
+      "name": "Picture of Bank Passbook",
+      "note": "For NEET/JEE coaching: photocopy of the bank passbook"
+    },
+    {
+      "name": "Result sheet/Rank in competitive examination",
+      "note": "Professional I, II and III categories"
+    },
+    {
+      "name": "Result sheet of class 12th or Graduation (as applicable)/Rank sheet in competitive examination",
+      "note": "Non-Professional category"
+    },
+    {
+      "name": "Result sheet of class 10th/12th",
+      "note": "Meritorious Students category"
+    },
+    {
+      "name": "EWS Category certificate",
+      "note": "Not required for UPSC/SSC coaching, or for waqf/Govt./Waqf Aided School students in the Meritorious Students category. For NEET/JEE coaching: Family Income certificate (EWS) issued by the Tehsildar/Competent authority"
+    },
+    {
+      "name": "Proof of selection against Govt./Semi-Govt. quota seat (Letter from College/institute)",
+      "note": "Professional I, II and III categories"
+    },
+    {
+      "name": "Copy of affidavit as per format",
+      "note": "Not listed for UPSC/SSC coaching or NEET/JEE coaching"
+    },
+    {
+      "name": "Coaching enrollment slip",
+      "note": "NEET/JEE coaching only"
+    },
+    {
+      "name": "Coaching payment fee receipt(s)",
+      "note": "NEET/JEE coaching only"
+    },
+    {
+      "name": "Mark sheets of 10th/12th",
+      "note": "NEET/JEE coaching only"
+    },
+    {
+      "name": "Relaxation proof (if applicable)",
+      "note": "NEET/JEE coaching only"
+    }
+  ],
+  "steps": [
+    "Professional I, II, III, Non-Professional and Meritorious Students categories (offline): Download the form.",
+    "Get the affidavit in the requisite format (download link on the source page).",
+    "Attach the requisite documents.",
+    "Submit in the office of the Estate Officer, Punjab Waqf Board.",
+    "UPSC/SSC coaching and NEET/JEE coaching: Punjab Waqf Board will issue advertisements and hold an examination; apply online."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://waqf.punjab.gov.in/users/scholarships"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

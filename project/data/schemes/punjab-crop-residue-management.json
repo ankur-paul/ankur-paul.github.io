@@ -1,0 +1,33 @@
+{
+  "slug": "punjab-crop-residue-management",
+  "name": {
+    "en": "Crop Residue Management (CRM) Scheme"
+  },
+  "level": "central",
+  "department": "Department of Agriculture and Farmers' Welfare, Government of Punjab (Engineering wing), under the Ministry of Agriculture & Farmers Welfare, Government of India (Mechanization & Technology Division)",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "A centrally sponsored scheme, run as part of Rashtriya Krishi Vikas Yojana, that supports Punjab and other states in stopping paddy straw and crop residue burning. It gives subsidy for crop residue management machines, Custom Hiring Centres and paddy straw supply chain projects. It is for farmers, rural entrepreneurs, cooperative societies, FPOs, SHGs and Panchayats.",
+  "benefits": "1) Individual farmers buying crop residue management machines: financial assistance of 50% of machine cost, or the maximum subsidy per machine in Annexure-I, whichever is lower (for example Happy Seeder 9 tine Rs. 81,400; Super Seeder Rs. 1,20,000; Smart Seeder Rs. 1,10,000; mounted straw chopper 5 ft Rs. 72,500; Super SMS Rs. 59,700). 2) Custom Hiring Centres (CHCs): credit-linked back-ended subsidy of 80% of project cost for projects costing up to Rs. 30 lakh; per-machine limits are in Annexure-II (for example tractor 60 HP and above Rs. 9,60,000); the maximum subsidy per project is Rs. 24.00 lakh even if the project cost exceeds Rs. 30 lakh. 3) Paddy straw supply chain projects: credit-linked back-ended subsidy of 65%, only on the capital cost of machines; project cost for subsidy is limited to Rs. 1.00 crore for medium baler projects and Rs. 1.50 crore for big baler projects.",
+  "eligibility": {
+    "notes": "Who can get what depends on the component. Individual machine subsidy (50%): farmers. Custom Hiring Centre subsidy (80%): rural entrepreneurs (rural youth and farmers as entrepreneurs), cooperative societies of farmers, Day-NRLM cluster level federations and Self Help Groups, Farmer Producer Organizations (FPOs) and Panchayats. Paddy straw supply chain subsidy (65%): farmer or group of farmers, rural entrepreneurs, cooperative societies of farmers, FPOs and Panchayats. The Punjab Agriculture Department page also lists registered farmers' groups. Beneficiaries are identified by state/district nodal agencies in a transparent manner, and areas with larger crop residue burning problems may be focused. For tractor-drawn machines, preference may be given to beneficiaries who own a compatible tractor. If applications exceed the target, states should select applications by online lottery rather than first come, first served. Machines must be bought from manufacturers empanelled by the state. A tractor alone cannot be bought under a CHC project; a tractor must come with 2-3 machines/equipment. For supply chain projects with an end-user industry, the beneficiary contributes at least 10% and signs a bilateral agreement with the industry; without an industry, the beneficiary contributes 35%. If a state chooses, CHC proposals costing up to Rs. 10 lakh may be excluded from the credit-linked back-ended subsidy, but cash purchases are then not allowed and all payments must go through banking channels. No income, age, land or category limits are stated in the source."
+  },
+  "eligibilityText": "Eligible beneficiaries: Farmers (financial assistance for procurement of crop residue management machines on individual ownership basis). Establishment of Custom Hiring Centres: Rural Entrepreneurs (Rural youth and farmer as an entrepreneur), Cooperative Societies of Farmers (Agriculture/Horticulture/Makhana etc.), Day-NRLM Cluster Level Federations and Self Help Groups (SHGs), Farmer Producer Organizations (FPOs) and Panchayats. Crop residue/paddy straw supply chain: Farmer or group of Farmers or Rural Entrepreneurs or Cooperative Societies of Farmers or Farmers Producer Organizations (FPOs) & Panchayats. Punjab Department of Agriculture: Individual Farmer/ Panchayats/ Cooperative Societies/ Farmer Producer Organizations/ Registered Farmers' Groups and Rural Entrepreneurs can apply to take the benefits of the schemes.",
+  "documents": [],
+  "steps": [
+    "For individual machines, apply through the state/district nodal agency or the state's online portal; if applications exceed the target, selection is by online lottery.",
+    "For Custom Hiring Centres and paddy straw supply chain projects, submit the project proposal for term loan and subsidy to a bank on the bank's application form along with a project report and other documents.",
+    "The bank appraises the proposal and prepares a project profile-cum-claim form; the loan is disbursed only after the State level project sanctioning committee clears the project.",
+    "The State Department of Agriculture releases 50% of the eligible subsidy as advance to the bank, kept in a borrower-wise Subsidy Reserve Fund Account.",
+    "After you acquire the machines, the State level project sanctioning committee and bank officials physically verify them, and the remaining 50% of the subsidy is released to the bank.",
+    "Subsidy is adjusted back-ended, after the bank loan with interest is repaid."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://agri.punjab.gov.in/dept/engineering",
+    "https://farmech.dac.gov.in/Content/New_Folder/Revised_CRM_Guidelines_2026.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

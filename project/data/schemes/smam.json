@@ -1,0 +1,70 @@
+{
+  "slug": "smam",
+  "name": {
+    "en": "Sub Mission on Agricultural Mechanization (SMAM)"
+  },
+  "level": "central",
+  "department": "Mechanization and Technology Division, Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare, Government of India",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "SMAM is a Government of India scheme that promotes farm mechanization, with a special focus on small and marginal farmers. It gives financial assistance for buying farm machinery and for setting up custom hiring centres. Self Help Groups, user groups and cooperative societies of farmers can also get assistance.",
+  "benefits": "Financial assistance (subsidy) under eight components: (1) buying farm machinery and equipment on an individual ownership basis, as per the assistance norms; (2) setting up Custom Hiring Centres (CHCs); (3) setting up village level Farm Machinery Banks in low-mechanized states; (4) promoting mechanization in the North Eastern Region; (5) per-hectare assistance for mechanized operations to those hiring machinery from custom hiring centres in low-mechanized areas; (6) demonstrations of new machines, post-harvest technologies and Kisan Drones at farmers' fields; (7) skilling in farm mechanization, post-harvest management and Kisan Drones; (8) testing of agricultural machines and equipment. Subsidy on tractors and power tillers is available on approved models under institutional financing, and combine harvesters are also available as per the approved pattern of subsidy. Subsidy is paid directly to the beneficiary's account electronically. The exact subsidy rate for each machine is not given in these sources.",
+  "eligibility": {
+    "notes": "The sources do not state detailed eligibility rules such as age, income, caste or landholding limits. Individual farmers can apply for single implements. Self Help Groups of farmers, user groups and cooperative societies of farmers are also eligible. Entrepreneurs, societies, SHGs and FPOs can apply for Custom Hiring Centre projects. Subsidy on tractors and power tillers is available only on models approved by the department under institutional financing. Components 1 to 5 are centrally sponsored (Centre 60%, State 40%, except North Eastern and Himalayan states at 90:10). Components 6, 7 and 8 are fully funded by the Centre. For detailed conditions, check the SMAM Operational Guidelines. A farmer on the 2025-26 waiting list is not considered in 2026-27 and must apply afresh; a waiting list is valid only for the current financial year."
+  },
+  "eligibilityText": "As an individual farmer may not be in a position to purchase high cost equipment on his own, Self Help Group of farmers (SHGs), user groups, cooperative societies of farmers etc are also made eligible for assistance under the programme. The subsidy on tractors and power tillers is available on the models approved by the department under institutional financing.",
+  "documents": [
+    {
+      "name": "Aadhaar number",
+      "note": "Used for farmer registration and e-KYC verification"
+    },
+    {
+      "name": "Bank details",
+      "note": "Uploaded by the farmer after login; a copy of the Bank Pass Book or crossed cheque may be uploaded by the dealer if the farmer has not done so"
+    },
+    {
+      "name": "Land details/documents",
+      "note": "Uploaded by the farmer after login; may be uploaded by the dealer if not uploaded by the farmer"
+    },
+    {
+      "name": "Caste certificate",
+      "note": "Listed in the dealer module as a certificate to be uploaded if the farmer has not uploaded it"
+    },
+    {
+      "name": "PAN",
+      "note": "For online registration of Society/SHG/FPO for CHC projects"
+    },
+    {
+      "name": "GSTN or PAN",
+      "note": "For online registration of an entrepreneur for CHC projects"
+    },
+    {
+      "name": "Bill and implement details (make, model, serial no., engine no., chassis no.)",
+      "note": "For CHC projects, after project approval"
+    },
+    {
+      "name": "Bank loan documents and loan account details",
+      "note": "For CHC projects in case of back-ended subsidy"
+    }
+  ],
+  "steps": [
+    "Register online on the DBT Farm Machinery portal using your Aadhaar number. You get a unique ID as login ID and a password, and e-KYC is done using Aadhaar.",
+    "After logging in, upload your basic details such as bank, land and other documents.",
+    "Apply for purchase of a single implement under the subsidy scheme. A unique application ID is generated along with a PIN for tracking the application status online.",
+    "View the approved list of registered dealers for the implement, negotiate the sale price and select one dealer.",
+    "Purchase the implement from the selected dealer. The dealer uploads the bill, implement details and joint photographs.",
+    "The manufacturer verifies the bill and implement details, and a Government officer carries out physical verification.",
+    "After verification the subsidy is approved and paid, and you receive SMS alerts at each stage.",
+    "For a Custom Hiring Centre project, apply online to get a unique project ID. After the Government officer approves it, print the permit, buy the implements, and upload the bills and details (plus bank loan documents for back-ended subsidy). The officer verifies the documents and implements, then approves the subsidy."
+  ],
+  "mode": "online",
+  "applyUrl": "https://agrimachinery.nic.in/Index/Index",
+  "sourceUrls": [
+    "https://farmech.dac.gov.in/Home/OverviewHome",
+    "https://farmech.dac.gov.in/Home/Faq",
+    "https://agrimachinery.nic.in/Index/Index"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

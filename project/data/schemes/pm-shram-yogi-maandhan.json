@@ -1,0 +1,42 @@
+{
+  "slug": "pm-shram-yogi-maandhan",
+  "name": {
+    "en": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)"
+  },
+  "level": "central",
+  "department": "Ministry of Labour & Employment, Government of India",
+  "categories": [
+    "pension"
+  ],
+  "summary": "PM-SYM is a voluntary and contributory pension scheme for old age protection and social security of unorganised workers. It is for unorganised workers aged 18 to 40 years with a monthly income of Rs 15,000 or less.",
+  "benefits": "A minimum assured pension of Rs 3000 per month after the beneficiary turns 60. If the beneficiary dies, the spouse gets 50% of the pension as family pension (applicable only to the spouse). Beneficiaries aged 18 to 40 contribute Rs 55 to Rs 200 per month until they turn 60. There is no administrative cost to the beneficiary. If the beneficiary dies before the pension starts, the spouse can continue the scheme by paying regular contributions for the remaining period. Alternatively, the member's contribution is returned to the nominee with interest at savings bank rates.",
+  "eligibility": {
+    "age": {
+      "min": 18,
+      "max": 40
+    },
+    "notes": "The Rs 15,000 or below limit is the worker's own monthly income, not a family income limit. The worker must not be a member of EPFO, NPS or ESIC (organised sector or statutory social security scheme) and must not be an income tax payer. The worker needs an Aadhaar card and a savings bank or Jan Dhan account with IFSC. No separate proof of age or income is needed. Self-certification and the Aadhaar number are the basis for enrolment, and a false declaration may attract a penalty. No minimum educational qualification is required. Workers are those in unorganised occupations such as home-based workers, street vendors, mid-day meal workers, head loaders, brick kiln workers, cobblers, rag pickers, domestic workers, washermen, rickshaw pullers, landless labourers, own account workers, agricultural workers, construction workers, beedi workers, handloom workers, leather workers and audio-visual workers."
+  },
+  "eligibilityText": "Unorganized Worker (UW): entry age between 18 to 40 years; monthly income Rs 15000 or below. Should not be engaged in the organized sector (member of EPFO/NPS/ESIC) or be an income tax payer. He/She should possess an Aadhaar card and a Savings Bank Account / Jan Dhan account number with IFSC. Any unorganized worker in the age group of 18-40 years, whose job is casual in nature, with monthly income less than Rs 15,000/-, who is not covered under any statutory social security scheme such as NPS, ESIC or EPFO and is not an income tax payee.",
+  "documents": [
+    {
+      "name": "Aadhaar card"
+    },
+    {
+      "name": "Savings bank passbook",
+      "note": "Savings Bank Account / Jan Dhan account number with IFSC"
+    },
+    {
+      "name": "Self-certified form",
+      "note": "Along with consent form for auto-debit facility"
+    }
+  ],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6",
+    "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=79&lid=63&page=74"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

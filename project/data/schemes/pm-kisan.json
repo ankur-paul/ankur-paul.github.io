@@ -1,0 +1,30 @@
+{
+  "slug": "pm-kisan",
+  "name": {
+    "en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)"
+  },
+  "level": "central",
+  "department": "Ministry of Agriculture & Farmers Welfare",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "PM-KISAN is a central sector scheme launched in February 2019 to supplement the financial needs of farmers who hold cultivable land. Eligible farming families get income support paid directly into their Aadhaar seeded bank accounts.",
+  "benefits": "Rs 6,000 per year, paid in three equal instalments of Rs 2,000 every four months, transferred through Direct Benefit Transfer (DBT) into the farmer's Aadhaar seeded bank account.",
+  "eligibility": {
+    "occupation": [
+      "farmer"
+    ],
+    "notes": "Cultivable landholding is the primary eligibility criterion. Some exclusions relating to higher income status apply; the sources do not list them. States register and verify the eligibility of farmers. Benefit is paid into Aadhaar seeded bank accounts. The sources state no age, gender, social category, income-limit or landholding-size rules."
+  },
+  "eligibilityText": "Under the PM-KISAN Scheme, cultivable landholding is primary eligibility criteria to receive benefit of the Scheme subject to some certain exclusions relating to higher income status.",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "applyUrl": "https://pmkisan.gov.in/",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2146932",
+    "https://pib.gov.in/PressNoteDetails.aspx?NoteId=153249&ModuleId=3"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

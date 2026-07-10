@@ -1,0 +1,36 @@
+{
+  "slug": "pmfby",
+  "name": {
+    "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)"
+  },
+  "level": "central",
+  "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "PMFBY is a crop insurance scheme launched on 18 February 2016. It protects farmers against crop losses from natural calamities, adverse weather, pests and diseases. It covers both loanee and non-loanee farmers, including tenant farmers and sharecroppers.",
+  "benefits": "Insurance cover against crop loss from pre-sowing to post-harvest. Covered risks include drought, dry spells, floods, inundation, cyclones, hailstorms, lightning, pests and diseases. Prevented sowing claims are up to a maximum of 25% of the sum insured. Crops cut and spread in the field for drying are covered for up to 14 days after harvesting against specified cyclonic and unseasonal rain events. Localized calamities at the individual farm level (hailstorm, landslide, inundation, cloud burst, natural fire) are covered under specified conditions. Farmers pay a maximum premium of 2% of sum insured for Kharif and 1.5% for Rabi foodgrain and oilseed crops, and 5% for commercial/horticultural crops. The Central and State Governments share the remaining premium 50:50, or 90:10 in North-Eastern and Himalayan States/UTs. Claims are transferred electronically into farmers' bank accounts. Not covered: war, nuclear risks, riots, theft, specified post-harvest conditions, losses in non-notified areas, losses outside the crop life cycle, and losses from negligence or man-made or preventable risks.",
+  "eligibility": {
+    "occupation": [
+      "farmer",
+      "tenant farmer",
+      "sharecropper"
+    ],
+    "notes": "Farmers must have an insurable interest, valid land documents or tenure agreements or sowing certificates as per state-specific pre-defined requirements, and apply within the specified timeframe. The crop must be insured and the premium paid to the Insurance Company within predefined timelines. Only crops notified by the State Government are covered: food crops (cereals, millets and pulses), oilseeds and annual commercial horticultural crops. Loanee farmers (active and standard crop loans or KCC) have premiums deducted automatically by banks. Non-loanee farmers (no crop loan, or non-standard KCC-linked loans) can enrol voluntarily. The sources do not say whether Punjab implements the scheme, and Punjab does not appear in the state-wise table in the sources. Check with the local agriculture office or bank before applying."
+  },
+  "eligibilityText": "PMFBY provides inclusive crop insurance coverage to farmers, including tenant farmers and sharecroppers, subject to prescribed eligibility conditions. Farmers must have an insurable interest, valid land documents or tenure agreements or sowing certificates as per state-specific pre-defined requirements, and apply within the specified timeframe. To ensure inclusive risk coverage, PMFBY covers both loanee and non-loanee farmers across the agricultural range. Non-loanee farmers are those without crop loans or with non-standard Kisan Credit Card (KCC)-linked loans. They can voluntarily enroll under PMFBY for crop insurance coverage. Loanee farmers are those who take seasonal crop loans from banks or financial institutions, and their loans or KCCs are active and standard. Their premiums are automatically deducted from the loan amount by the respective banks.",
+  "documents": [
+    {
+      "name": "Valid land documents, tenure agreement or sowing certificate",
+      "note": "As per state-specific pre-defined requirements"
+    }
+  ],
+  "steps": [],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pib.gov.in/PressNoteDetails.aspx?NoteId=159760&ModuleId=3",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2237736"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

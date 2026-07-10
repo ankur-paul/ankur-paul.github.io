@@ -1,0 +1,28 @@
+{
+  "slug": "pm-kusum",
+  "name": {
+    "en": "Pradhan Mantri Kisan Urja Suraksha Evam Utthan Mahabhiyan (PM-KUSUM)"
+  },
+  "level": "central",
+  "department": "Punjab Energy Development Agency (PEDA), under the Ministry of New and Renewable Energy, Government of India",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "PM-KUSUM is a Government of India scheme launched in 2019 by the Ministry of New and Renewable Energy to increase farmers' income and give them energy security through solar power. It has three components covering solar power plants on farmland, standalone off-grid solar pumps, and solarisation of grid-connected agriculture pumps and feeders. In Punjab it is implemented by PEDA.",
+  "benefits": "Component-B (standalone off-grid solar pumps): Government of India and Punjab Government give a subsidy of about 60% (30% + 30%) to general categories and about 80% (30% + 50%) to Scheduled Castes. Component-C-1 (solarisation of grid-connected pumps): Punjab Government provides 81% of the total cost of the solar pump as subsidy, Government of India provides 9%, and the farmer pays 10%. Farmers get benefit for energy exported to PSPCL and energy efficient pumps with BEE rating instead of old pumps. Component-A: solar power plants of 0.5 MW to 2 MW set up by farmers, panchayats, cooperatives and FPOs sell electricity to PSPCL.",
+  "eligibility": {
+    "occupation": [
+      "farmer"
+    ],
+    "notes": "The page does not list detailed eligibility rules. Component-A plants (0.5 MW to 2 MW) can be set up by farmers, panchayats, cooperatives and FPOs (Farmer Producer Organizations), and the electricity is sold to PSPCL. Component-B is for individual farmers who want standalone solar agriculture pumps of up to 7.5 HP in off-grid areas where grid supply is not available, and it targets farmers using diesel pumps. Component-C is for grid-connected agriculture pumps. The Component-C-1 pilot in Punjab covers 200 PSPCL grid-connected agricultural pumps. Subsidy under Component-B is higher for Scheduled Castes. PEDA's Component-B application window ran from 09.09.2024 to 31.08.2025. MNRE has closed PM-KUSUM Scheme 1.0 with effect from 31.12.2025, and new targets for Punjab will be sanctioned after PM-KUSUM 2.0 is launched, so check with PEDA before applying."
+  },
+  "eligibilityText": "Component-A: solar power plants with a capacity of 0.5 MW to 2 MW are to be installed by farmers, panchayats, cooperatives and FPOs (Farmer Producer Organizations), and the electricity is sold to PSPCL. Component-B: individual farmers will be supported to install standalone solar agriculture pumps of capacity up to 7.5 HP in off-grid areas, where grid supply is not available, to provide energy security to farmers using diesel pumps. Component-C: solarisation of grid connected agriculture pumps, enabling farmers to earn additional income by selling surplus power to DISCOMs, and solarisation of agriculture feeders. Note: MNRE, GoI has closed PM-KUSUM Scheme 1.0 with effect from 31.12.2025. The new target allocation for the State of Punjab will be sanctioned by the Ministry after the launch of PM-KUSUM 2.0.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://www.peda.gov.in/pm-kusum.php"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

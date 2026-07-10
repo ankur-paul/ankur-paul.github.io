@@ -1,0 +1,67 @@
+{
+  "slug": "aicte-saksham-scholarship",
+  "name": {
+    "en": "Saksham Scholarship Scheme for Specially-Abled Students"
+  },
+  "level": "central",
+  "department": "All India Council for Technical Education (AICTE), under the MHRD scheme",
+  "categories": [
+    "education"
+  ],
+  "summary": "Saksham is an MHRD scheme run by AICTE to encourage and support specially-abled students to pursue technical education. It offers 1000 scholarships a year, 500 for Degree and 500 for Diploma courses, at AICTE approved institutions.",
+  "benefits": "Per the 2020 AICTE guidelines: Tuition Fee of Rs. 30,000 or at actual, and expenditure on books/equipment/software/laptop/desktop/vehicle/fee paid towards competitive examination application forms/exam/specific equipment/software for visually impaired/speech and hearing disabled, restricted to a ceiling of Rs. 30,000. Plus Rs. 2,000 per month for 10 months each year as incidental charges.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 800000,
+    "minDisabilityPercent": 40,
+    "notes": "Student must be admitted to the 1st year of a Degree/Diploma course in an AICTE approved institution of the respective year through the Centralized Admission process of the State/Central Government. Family income is for the preceding financial year; for a married girl, the income of parents or in-laws, whichever is higher, is considered. Selection is on merit based on the qualifying examination. Total 1000 scholarships per year (500 Degree, 500 Diploma), transferable between Degree and Diploma if no eligible applicant is available. Reservation: 15% SC, 7.5% ST, 27% OBC. Source conflict: a 2025 Uttarakhand Directorate of Technical Education page says students in 1st year or 2nd year (lateral entry) diploma/degree are eligible, with parents' income under Rs 8,00,000 and an award of Rs 50,000 per year. The AICTE guidelines (2020) give a different breakup (Rs 30,000 plus Rs 2,000 per month for 10 months) and mention only 1st year admission. Confirm current rates and eligibility on the AICTE portal."
+  },
+  "eligibilityText": "Specially-abled Student, having disability of not less than 40% and family income not more than 8 lakh per annum during the preceding financial year (in case of married girl, the income of parents/in-laws, whichever is higher will be considered). The candidate should be admitted to 1st year of Degree/Diploma course in any of the AICTE approved Institution of respective year through Centralized Admission process of the State/Central Government. The selection of candidate will be made on merit on the basis of qualifying examination to peruse the respective Technical Degree/Diploma course from any of the AICTE approved institution.",
+  "documents": [
+    {
+      "name": "Mark Sheet of 10th/12th / others as applicable"
+    },
+    {
+      "name": "Annual family Income Certificate for the preceding financial year",
+      "note": "In the prescribed format, issued by an officer not below the rank of Tahsildar"
+    },
+    {
+      "name": "Disability certificate",
+      "note": "Issued by Competent Authority"
+    },
+    {
+      "name": "Admission letter for Diploma/Degree course",
+      "note": "Issued by Directorate of Technical Education"
+    },
+    {
+      "name": "Certificate issued by the Director/Principal/Head of the Institute"
+    },
+    {
+      "name": "Tuition fee receipt"
+    },
+    {
+      "name": "AADHAAR seeded Bank Pass Book in the name of the student",
+      "note": "Showing account number, IFSC code and photograph"
+    },
+    {
+      "name": "Caste Certificate",
+      "note": "For SC/ST/OBC category"
+    },
+    {
+      "name": "AADHAAR card"
+    },
+    {
+      "name": "Declaration by parents",
+      "note": "Duly signed, stating that the information provided by their child is correct and that they will refund the scholarship amount if found false at any stage"
+    }
+  ],
+  "steps": [
+    "Apply through AICTE's online portal."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://aicte.gov.in/sites/default/files/Saksham%20Scheme%20Guidelines.pdf",
+    "https://dte.uk.gov.in/?p=6946"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

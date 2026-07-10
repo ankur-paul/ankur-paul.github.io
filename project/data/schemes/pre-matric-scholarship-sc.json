@@ -1,0 +1,38 @@
+{
+  "slug": "pre-matric-scholarship-sc",
+  "name": {
+    "en": "Pre-Matric Scholarship for Scheduled Caste Students (Classes IX & X)"
+  },
+  "level": "central",
+  "department": "Department of Social Justice and Empowerment, Government of India (implemented in Punjab through DPI (Schools))",
+  "categories": [
+    "education"
+  ],
+  "summary": "A centrally sponsored scholarship for Scheduled Caste students studying in classes IX and X. It supports parents with the cost of schooling so that fewer children drop out and more go on to post-matric education.",
+  "benefits": "As stated in the Punjab scheme document (w.e.f. 1-7-2012): scholarship of Rs. 150 per month for 10 months for day scholars and Rs. 350 per month for 10 months for hostellers. Books and ad hoc grant of Rs. 750 per year for day scholars and Rs. 1000 per year for hostellers. An additional allowance is given to students with disabilities studying in private un-aided recognized schools (the amount is not stated in the source).",
+  "eligibility": {
+    "socialCategory": [
+      "SC"
+    ],
+    "maxAnnualFamilyIncome": 250000,
+    "education": [
+      "Class IX",
+      "Class X"
+    ],
+    "notes": "Student must be a regular, full-time student in class IX or X in a Government school or a school recognized by the Government or a Central/State Board of Secondary Education. Student must not be getting any other centrally-funded pre-matric scholarship. Scholarship is for studies in India only and is awarded by the State/UT where the applicant is domiciled. Income conflict between sources: the Punjab Welfare Department document (w.e.f. 1-7-2012) says parent/guardian income should not exceed Rs. 2.00 lakh per annum, while the newer Department of Social Justice and Empowerment page (guidelines dated 26.01.2024) says Rs. 2.50 lakh per annum from all sources. The newer figure of Rs. 2.50 lakh is used here. The scholarship rates in the benefits come from the older Punjab document and may have been revised."
+  },
+  "eligibilityText": "Punjab Welfare Department document: i) Student should belong to Scheduled Caste. ii) His/her Parent/Guardian's income should not exceed Rs. 2.00 lakh per annum. iii) She/he should not be getting any other Centrally-funded Pre-Matric Scholarship. iv) She/he should be a regular, full time student studying in a Government School or in a School recognized by Govt. or a Central/State Board of Secondary Education. Department of Social Justice and Empowerment page (Component 1: Pre Matric Scholarship for SC students): i. The students should be studying in class IX and X on a full time basis. ii. Students should belong to Scheduled Caste. iii. Their Parent/Guardian's income should not exceed Rs. 2.50 lakh per annum.",
+  "documents": [],
+  "steps": [
+    "Applications are invited on the National Scholarship Portal (NSP) (https://scholarships.gov.in/) in the month of April every year, where the initial registration of the application is done.",
+    "Details of the registered candidate are shared with the State, which allows the applicant to fill the application on the State portal."
+  ],
+  "mode": "online",
+  "applyUrl": "https://scholarships.gov.in/",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/ScSchemes/SCHEME_OF_PRE-MATRIC_SCHOLARSHIP_FOR_SCHEDULED_CASTE_STUDENTS_STUDYING_IN_CLASSES_IX___X_(w.e.f._1-7-2012).pdf",
+    "https://www.dosje.gov.in/schemes-and-services/pre-matric-scholarships-scheme-for-scheduled-castes-others/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

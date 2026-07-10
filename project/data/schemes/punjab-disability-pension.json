@@ -1,0 +1,47 @@
+{
+  "slug": "punjab-disability-pension",
+  "name": {
+    "en": "Financial Assistance to Persons with Disabilities"
+  },
+  "level": "state",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab",
+  "categories": [
+    "pension"
+  ],
+  "summary": "A Punjab Government pension for blind, handicapped, deaf and dumb, and mentally disabled persons who are unable to earn their livelihood. It is for people with a disability whose total annual income is within the limit.",
+  "benefits": "Pension of Rs. 1500 per month (increased from Rs. 750 to Rs. 1500 per month w.e.f. 1 July 2021). The pension is paid through banks.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 60000,
+    "minDisabilityPercent": 50,
+    "notes": "Applies to blind, handicapped, deaf and dumb and mentally retarded persons who are unable to earn their livelihood. The 50% minimum disability applies to handicapped persons; mentally disabled persons are eligible irrespective of disability percentage. The Rs. 60,000 limit is stated as the applicant's 'total annual income' including business, rental or interest income. The applicant's self-declaration must state: not in government or private employment; not self-employed; does not own 2.5 acres or more of Nehri/Chahi land or more than 5 acres of barren/waterlogged-affected land; no more than Rs. 60,000 annual income from any source; no commercial property; not living in a house larger than 200 sq. metres in urban areas; not an Income Tax payee; not registered under the Value Added Tax Act, 2005; not a Professional Tax payee. Land and residence are verified by the Patwari (rural areas) or the Executive Officer of the Municipal Committee (urban areas). For a partially mentally weak/mentally retarded person or handicapped child below 21 years, if the parent, spouse or guardian dies, a near relative can be nominated as guardian/successor and assistance continues without a break; the successor's income is not considered in that case."
+  },
+  "eligibilityText": "Under the scheme, financial assistance is granted to blinds, handicapped, deaf and dumb and mentally retarded persons who are unable to earn their livelihood. Handicapped persons who have less than 50% disability will not be eligible for financial assistance. Mentally disabled persons are, however, eligible irrespective of disability. Total annual income should not be more than Rs. 60,000/- including business or rental or interest income.",
+  "documents": [
+    {
+      "name": "Proof of age (any one)",
+      "note": "Aadhaar card, voter card, voter list, matriculation certificate, or birth certificate issued by Registrar of Birth and Death Department"
+    },
+    {
+      "name": "Disability certificate",
+      "note": "SMO/Civil Surgeon certificate of disability (50%)"
+    },
+    {
+      "name": "Self declaration",
+      "note": "Declaration on employment, land, property, income, tax status and consent to provide Aadhaar, mobile and account numbers, as listed on the source page"
+    }
+  ],
+  "steps": [
+    "Get the application form from the District Social Security Officer, CDPO, Sewa Kendra, the Department website, SDM Office, Anganwadi Centre, Panchayat or B.D.P.O Office.",
+    "Fill in the form and attach the proof of age, the disability certificate and the self declaration.",
+    "Land and residence are verified by the Patwari in rural areas, or by the Executive Officer of the Municipal Committee in urban areas.",
+    "The CDPO verifies the application within one month of receiving it.",
+    "After verification, the pension is sanctioned by the District Social Security Officer (DSSO) and paid through banks."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/financial-assistance-to-persons-with-disabilities-0",
+    "https://sswcd.punjab.gov.in/en/social-security/pensionsfinancial-assistance"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

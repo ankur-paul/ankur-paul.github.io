@@ -1,0 +1,36 @@
+{
+  "slug": "mai-bhago-vidya-scheme",
+  "name": {
+    "en": "Mai Bhago Vidya Scheme"
+  },
+  "level": "state",
+  "department": "Department of Social Security And Women & Child Development, Government of Punjab",
+  "categories": [
+    "education",
+    "women_child"
+  ],
+  "summary": "A Punjab Government scheme that provides free bicycles to girl students studying in Government schools. It aims to encourage enrolment of girl students in schools and to reduce the school dropout rate among girls.",
+  "benefits": "Free bicycles are provided to girl students from 9th class to 12th class in Government schools of Punjab.",
+  "eligibility": {
+    "gender": [
+      "female"
+    ],
+    "education": [
+      "Studying in 9th to 12th class in a Government school"
+    ],
+    "notes": "The girl student must be studying in a Government school in classes 9th to 12th. The source requires a recommendation from the Head of the school."
+  },
+  "eligibilityText": "Girl students from 9th to 12th class studying in Government schools.",
+  "documents": [
+    {
+      "name": "Recommendation of Head of the school"
+    }
+  ],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/node/5578"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

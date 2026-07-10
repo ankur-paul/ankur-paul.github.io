@@ -1,5 +1,5 @@
 # T07 — Extraction script and first 30 schemes
-**Status:** IN PROGRESS
+**Status:** DONE
 **Prereqs:** T04, T05 · **Branch:** t07-extract-first
 
 ## Goal
@@ -30,6 +30,15 @@ Data track: T07 → T08, T11 → T12. Decisions: PLAN.md §7, §3.1.
 - A site that blocks automated fetches: note it in the run output and in `eligibility.notes`
   ("source fetch failed: …"); don't scrape around blocks.
 - `lib/llm` (T16) doesn't exist yet: call the SDK directly here; this script is offline tooling.
+- Done as built: PDF URLs are sent to Claude as `document` blocks (up to 10 MB) instead of skipped, because several
+  Punjab departments publish scheme rules only as PDFs. The fetcher allows legacy TLS renegotiation, which some
+  Punjab government servers need (certificates are still verified). Runs 4 schemes at a time.
+- Done as built: all 30 sources fetched (no `source fetch failed` notes); `npm run validate` gives 30 `ok`.
+  Spot-checked mai-bhago-vidya-scheme, punjab-old-age-pension and pm-yasasvi against their sources: no
+  invented facts.
+- For T08: rules the fields can't express were put in `eligibility.notes` and the field left out, which the matcher
+  reads as "no rule". punjab-old-age-pension has no `age` (women 58+, men 65+) and pm-yasasvi has no
+  `socialCategory` (OBC/EBC/DNT). pm-kisan's sources are two PIB press releases only (no documents or steps).
 
 ## Tests
 - `tests/extract.test.ts`: the HTML-to-text helper (scripts/styles removed, whitespace collapsed, cap applied).
@@ -38,7 +47,7 @@ Data track: T07 → T08, T11 → T12. Decisions: PLAN.md §7, §3.1.
 `npm run extract -- --all` then `npm run validate`: 30 `ok` lines, exit 0. Spot-check 3 files against their sources.
 
 ## Done when
-- [ ] `scripts/sources.ts` has 30 entries with official URLs
-- [ ] `npm run extract` works for one slug and `--all`, and skips existing files
-- [ ] 30 files in `data/schemes/`, all valid, all `reviewed: false`
-- [ ] Committed: `T07: extraction script and first 30 schemes`
+- [x] `scripts/sources.ts` has 30 entries with official URLs
+- [x] `npm run extract` works for one slug and `--all`, and skips existing files
+- [x] 30 files in `data/schemes/`, all valid, all `reviewed: false`
+- [x] Committed: `T07: extraction script and first 30 schemes`
