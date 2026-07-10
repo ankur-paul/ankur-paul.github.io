@@ -1,5 +1,5 @@
 # T16 — LLM module with Claude→Gemini fallback
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T04 · **Branch:** t16-llm
 
 ## Goal
@@ -32,6 +32,29 @@ when Claude fails before its first token. The agent loop (T17) builds on it. Dec
   installed package. Tool input JSON schema from `z.toJSONSchema`.
 - `--force-fallback` makes the Claude adapter throw a fake 529.
 
+- Done as built:
+  - Thinking: `thinking: { type: "between_tools" }` at effort `low` (the request's `effort`, default `low`). No
+    extended thinking, so a history that keeps no thinking blocks is valid on every turn; `between_tools` also
+    allows stripping the progress-note thinking blocks it returns, so the adapter drops them. Adaptive thinking
+    would need those blocks replayed unchanged in the tool loop, which the neutral `Msg` can't carry.
+  - `ToolCallPart` has an optional `geminiSignature`: Gemini 3 rejects its own function calls replayed without
+    their thought signature. Calls Claude made are sent with Google's documented placeholder
+    `skip_thought_signature_validator`. `StopReason` is `end_turn | tool_use | max_tokens | refusal | other`.
+  - `eager_input_streaming` is off: tool inputs are small, and buffered input keeps the API's `strict` validation.
+    Tool calls are emitted once the turn ends with `stop_reason: "tool_use"` (never after `max_tokens` or
+    `refusal`), and only those after the last `fallback` block, as the server-side fallback docs require.
+  - Caching: breakpoint on the system block (covers tools + system) plus top-level auto-caching for the history.
+  - Gemini: `gemini-3.8-flash` (the Flash ID in `@google/genai` 3.6.1), `parametersJsonSchema` from
+    `z.toJSONSchema`, `thinkingLevel` from effort. SDK retries are off (`attempts: 1`): its default of 5 attempts
+    with backoff up to 60 s held a 503 open for minutes. `chat()` applies the 20 s first-event timeout to Gemini
+    too, so a stalled fallback fails with `FirstEventTimeoutError` (provider `gemini`) instead of hanging.
+  - SSE `error` events with no HTTP status (`overloaded_error`, `api_error`, `rate_limit_error`) count as
+    transient, read from the typed `APIError.type`, not from the message.
+  - Checked live on 2026-11-28: both pings pass, and a Claude tool round trip (call, result, final answer)
+    works. A live Gemini tool round trip is not checked yet: Gemini returned 503 (high demand) and then 429
+    (quota exceeded) for the rest of the session. The conversion is unit-tested; the first real check will be
+    `eval:chat` or a forced fallback in T17.
+
 ## Tests
 - `tests/llm/fallback.test.ts` with fake adapters: Claude ok → only Claude used; Claude throws before first event →
   Gemini used, `done.provider === "gemini"`; Claude throws after a text event → error propagates, no Gemini;
@@ -43,7 +66,7 @@ when Claude fails before its first token. The agent loop (T17) builds on it. Dec
 `npm run llm:ping -- "Say hello in Punjabi" --force-fallback` → `provider: gemini`.
 
 ## Done when
-- [ ] `chat()` streams text and tool calls from both providers through one neutral type
-- [ ] Fallback rules behave as in Tests
-- [ ] `llm:ping` works both ways
-- [ ] Committed: `T16: LLM module with Gemini fallback`
+- [x] `chat()` streams text and tool calls from both providers through one neutral type
+- [x] Fallback rules behave as in Tests
+- [x] `llm:ping` works both ways
+- [x] Committed: `T16: LLM module with Gemini fallback`
