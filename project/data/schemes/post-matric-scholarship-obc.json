@@ -1,0 +1,36 @@
+{
+  "slug": "post-matric-scholarship-obc",
+  "name": {
+    "en": "Post Matric Scholarship for OBC"
+  },
+  "level": "central",
+  "department": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India (centrally sponsored scheme run through the Punjab Government)",
+  "categories": [
+    "education"
+  ],
+  "summary": "A centrally sponsored scholarship for Other Backward Classes (OBC) students studying at the post-matriculation or post-secondary stage. It helps them complete their education. The scholarship is awarded by the state where the student is permanently settled.",
+  "benefits": "Annual scholarship per the current guidelines on the Department of Social Justice and Empowerment page (academic allowance + tuition fee = total per annum): Group 1, degree and postgraduate-level professional courses: Rs 10,000 + Rs 10,000 = Rs 20,000. Group 2, other professional courses leading to a degree, diploma or certificate: Rs 8,000 + Rs 5,000 = Rs 13,000. Group 3, graduate and postgraduate courses not covered under Groups 1 and 2: Rs 6,000 + Rs 2,000 = Rs 8,000. Group 4, post-matriculation (post-Class X) non-degree courses: Rs 5,000 + Nil = Rs 5,000. The course group and admissible assistance are decided as per the Scheme Guidelines. The older Punjab Welfare Department note says the value includes maintenance allowance, reader charges for blind students, reimbursement of compulsory non-refundable fees, study tour charges, thesis typing/printing charges and a book allowance for correspondence-course students, at rates of Rs 160 to Rs 740, depending on class and course.",
+  "eligibility": {
+    "socialCategory": [
+      "OBC"
+    ],
+    "maxAnnualFamilyIncome": 250000,
+    "punjabDomicile": true,
+    "notes": "Student must be an Indian national and permanently settled in the state that awards the scholarship (Punjab). Student must have passed Matriculation, Higher Secondary or any higher examination of a recognized University or Board. Student must be pursuing a recognized post-matriculation or post-secondary course in a recognized institution in India, and satisfy other conditions prescribed in the Scheme. The newer Department of Social Justice and Empowerment page (PM-YASASVI) lists OBC, EBC and DNT students as covered, but the social category field only records OBC because EBC and DNT are not options in it. Income limit: the newer page says parents'/guardians' income from all sources must not exceed Rs 2.50 lakh per annum, which is used here. The older Punjab Welfare Department note says employed students whose own income combined with parents'/guardians' income does not exceed Rs 1.00 lac get only reimbursement of compulsorily payable non-refundable fees. This older note also gives rates of Rs 160 to Rs 740 instead of the newer amounts. The newer source is used where the two differ."
+  },
+  "eligibilityText": "The Scholarships will be open to Indian Nationals belonging to other Backward Classes as notified by the Central Govt./State Govt./UT Administration. These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in the recognized Institution. Only those candidates who belong to Other Backward Classes so specified in relation to the State/Union Territory to which the applicant actually belongs, i.e. permanently settled and who have passed the Matriculation or Higher Secondary or any higher examination of a recognized University or Board of Secondary Education will be eligible. Employed students whose income combined with the income of their parents/guardians does not exceed Rs. 1.00 lac shall be eligible for post-matric scholarship to the extent of reimbursement of all compulsorily payable non-refundable fees. (Newer central page: The student must belong to the OBC, EBC or DNT category as specified under the Scheme. The income of the parents/guardians from all sources must not exceed ₹2.50 lakh per annum. The student must be pursuing an eligible course in a recognised institution and satisfy the other prescribed conditions.)",
+  "documents": [],
+  "steps": [
+    "Eligible students apply through the scholarship portal designated by the concerned State Government/UT Administration (for Punjab, the web portal punjabscholarships.gov.in receives online applications).",
+    "Submit the application online along with the required information and certificates, as prescribed.",
+    "The institution verifies the student's admission and eligibility through the portal.",
+    "The State Government/UT Administration processes the application and disburses the scholarship through DBT."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/BCSchemes/PostMatric%20ScholarshipForOBC.pdf",
+    "https://www.dosje.gov.in/schemes-and-services/pm-young-achievers-scholarship-award-scheme-for-vibrant-india-for-obcs-and-others-pm-yasasvi/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

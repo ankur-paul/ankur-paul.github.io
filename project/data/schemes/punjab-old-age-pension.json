@@ -1,0 +1,54 @@
+{
+  "slug": "punjab-old-age-pension",
+  "name": {
+    "en": "Old Age Pension Scheme"
+  },
+  "level": "state",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab",
+  "categories": [
+    "pension"
+  ],
+  "summary": "A Government of Punjab monthly pension for older people with low income. Women aged 58 and above and men aged 65 and above can apply. Applications are verified by the CDPO and sanctioned by the District Social Security Officer.",
+  "benefits": "Pension of Rs. 1500 per month (raised from Rs. 750 with effect from 1 July 2021). It is paid through banks. Government fee and facilitation fee are both NIL.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 60000,
+    "notes": "Age rule depends on gender: women must be 58 years or above, men must be 65 years or above. Total annual income must not be more than Rs. 60,000, including business, rental or interest income. Land: an applicant with at most 2.5 acre Nehri/Chahi land, or at most 5 acre Barani land, or 5 acre land in a waterlogged area (including husband and wife) is also eligible, as per the revenue department (Patwari) report. The two Punjab pages word the waterlogged-land rule differently: one says 'or', the other says 'and'. Check with the District Social Security Officer. A self-declaration is required stating that the applicant is not in government or private employment, is not self-employed, and has no commercial property. It also states that the applicant does not live in a house larger than 200 sq. metres in an urban area, is not an Income Tax payee, is not registered under the Value Added Tax Act 2005, is not a Professional Tax payee, and has annual income of no more than Rs. 60,000 from any source. Verification of land and residence is done by the Patwari in rural areas and by the Executive Officer of the Municipal Committee in urban areas."
+  },
+  "eligibilityText": "Under the scheme, pension is granted to women of 58 years of age and above and to men of 65 years of age and above. Total annual income should not be more than Rs. 60,000/- including business or rental or interest income. The applicant having maximum 2.5 acre Nehri/Chahi land or maximum 5 acre barani land ownership or 5 acre land in waterlogged area (including husband & wife) is also eligible for pension as per report of revenue department (Patwari).",
+  "documents": [
+    {
+      "name": "Identity proof of applicant",
+      "note": "Aadhaar Card / e-Aadhaar (current date), Voter ID Card, Passport, Driving License, PAN Card (the source indicates more options exist)"
+    },
+    {
+      "name": "Address proof of applicant",
+      "note": "Passport, Voter Card, Aadhaar Card / e-Aadhaar (current date), Address Certificate (Central/State Govt. or PSU) (the source indicates more options exist)"
+    },
+    {
+      "name": "Proof of date of birth / age",
+      "note": "Aadhaar Card, or Voter Card, Voter list, Birth certificate (issued by Registrar of Birth and Death Department) or Matriculation Certificate; any one proof of age"
+    },
+    {
+      "name": "Bank passbook"
+    },
+    {
+      "name": "Self-declaration",
+      "note": "Declaration on employment, property, income and tax status, and consent to share Aadhaar, mobile and account number, as listed on the department page"
+    }
+  ],
+  "steps": [
+    "Sewa Kendra: Visit your nearest Sewa Kendra, take a token at the counter, give the required documents to the operator, and pay the applicable fees.",
+    "Connect Portal: Open connect.punjab.gov.in, register and create your profile, apply online and upload the required documents, then pay the applicable fees and submit the application.",
+    "Doorstep Service Delivery (DSD): Call 1076 to check the required documents, schedule an appointment, and keep your documents ready. The DSD operator will visit your home to provide the service.",
+    "After the application is received, the CDPO verifies it within one month and the District Social Security Officer sanctions the pension."
+  ],
+  "mode": "both",
+  "applyUrl": "https://connect.punjab.gov.in",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/old-age-pension-0",
+    "https://sswcd.punjab.gov.in/en/social-security/pensionsfinancial-assistance",
+    "https://punjab.gov.in/wp-content/uploads/2025/09/Old-Age-Pension-Scheme.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

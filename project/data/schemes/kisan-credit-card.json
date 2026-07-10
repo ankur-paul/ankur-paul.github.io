@@ -1,0 +1,47 @@
+{
+  "slug": "kisan-credit-card",
+  "name": {
+    "en": "Kisan Credit Card (KCC)"
+  },
+  "level": "central",
+  "department": "Ministry of Agriculture & Farmers Welfare, Government of India (credit delivered through banks; interest subvention under Department of Financial Services / RBI instructions)",
+  "categories": [
+    "agriculture",
+    "jobs_loans"
+  ],
+  "summary": "The Kisan Credit Card gives farmers timely and adequate bank credit under a single window for cultivation and other farm needs. It covers owner cultivators, tenant farmers, oral lessees, share croppers, and Self Help Groups or Joint Liability Groups of farmers. It is run by commercial banks, RRBs, small finance banks and cooperatives.",
+  "benefits": "Credit for crop cultivation, post-harvest expenses, produce marketing, farmer household consumption needs, working capital for farm assets and allied activities, and investment credit for agriculture and allied activities. Comes with an ATM-enabled RuPay card, one-time documentation, built-in cost escalation in the limit and any number of drawals within the limit. Marginal farmers can get a flexible limit of Rs 10,000 to Rs 50,000 (Flexi KCC) based on land holding and crops grown. Loans up to Rs 3 lakh are provided under KCC; collateral-free limit was raised from Rs 1 lakh to Rs 1.60 lakh in February 2019, and loans above Rs 1.6 lakh up to Rs 3 lakh are collateral-free where a tri-partite agreement among borrower, milk union and bank is in place. Under the Modified Interest Subvention Scheme for 2025-26, short term crop loans and allied activity loans up to Rs 3 lakh carry a lending rate of 7% per annum, with an additional 3% prompt repayment incentive, so farmers repaying on time pay 4% per annum. Small and marginal farmers can get interest subvention for up to six more months after harvest against negotiable warehouse receipts for produce stored in WDRA-accredited warehouses.",
+  "eligibility": {
+    "occupation": [
+      "Owner cultivator farmer",
+      "Tenant farmer",
+      "Oral lessee",
+      "Share cropper"
+    ],
+    "notes": "Individual or joint borrowers who are owner cultivators, tenant farmers, oral lessees and share croppers are eligible, as are Self Help Groups (SHGs) or Joint Liability Groups (JLGs) of farmers including tenant farmers and share croppers. KCC is also available to Animal Husbandry and Fisheries farmers for working capital needs (extended in 2019). For interest subvention benefits, Aadhaar seeding and authentication (e-KYC) is mandatory. A farmer can receive interest subvention through multiple KCC accounts only up to an overall limit of Rs 3 lakh, and for a specific land parcel through only one KCC account (the one with the highest sanctioned loan if there are several). The 2025-26 interest subvention sub-limit is Rs 2 lakh per farmer for those involved only in animal husbandry, dairy, fisheries, bee keeping etc. Banks decide the credit limit and the validity period of the card."
+  },
+  "eligibilityText": "All Farmers - Individuals / Joint borrowers who are owner cultivators; Tenant Farmers, Oral Lessees & Share Croppers; Self Help Groups (SHGs) or Joint Liability Groups of Farmers including tenant farmers, share croppers etc. The farmers eligible under the KCC scheme include small farmers, marginal farmers, share croppers, oral lessee and tenant farmers. The Self Help Groups (SHGs) or Joint Liability Groups (JLGs) are also eligible for availing benefits under the said scheme.",
+  "documents": [
+    {
+      "name": "Copy of land record",
+      "note": "To be submitted along with the one-page form and details of the crop sown"
+    },
+    {
+      "name": "Aadhaar",
+      "note": "Aadhaar seeding and authentication (e-KYC) is mandatory to get interest subvention benefits under the scheme"
+    }
+  ],
+  "steps": [
+    "Get the simple one-page form: cut it out from the advertisement published in leading newspapers, or download it from the websites of Scheduled Commercial Banks, the Department of Agriculture, Cooperation & Farmers Welfare (www.agricoop.gov.in) or the PM-KISAN portal (www.pmkisan.gov.in).",
+    "Fill in the form. Basic data is taken from the bank's record under PM KISAN, so only a copy of the land record and details of the crop sown need to be filled in.",
+    "Submit the form to the bank branch, or have a Common Service Centre (CSC) fill it up and transmit it to the concerned bank branch."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pib.gov.in/FactsheetDetails.aspx?Id=148600",
+    "https://financialservices.gov.in/agriculture-credit",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13270"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

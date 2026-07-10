@@ -1,0 +1,59 @@
+{
+  "slug": "punjab-dependent-children-assistance",
+  "name": {
+    "en": "Financial Assistance to Dependent Children"
+  },
+  "level": "state",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab",
+  "categories": [
+    "pension",
+    "women_child"
+  ],
+  "summary": "A Punjab Government scheme that gives monthly financial assistance to children below 21 years of age. It covers children whose mother, father or both have died, whose parents are regularly absent from home, or whose parents are physically or mentally unable to look after the family. It is for families with a total annual income of up to Rs. 60,000.",
+  "benefits": "Pension of Rs. 1500 per month. The source says the rate under all the state pension schemes was increased from Rs. 750 to Rs. 1500 per month from 1 July 2021. It is paid through banks. If the mother, father or guardian dies, a near relative can be nominated as guardian or successor and the assistance continues without a break.",
+  "eligibility": {
+    "age": {
+      "max": 20
+    },
+    "maxAnnualFamilyIncome": 60000,
+    "notes": "Age: the child must be below 21 years. The child's mother or father or both have passed away, or the parents are regularly absent from home, or have become physically or mentally incapacitated to look after the family. Total annual income must not be more than Rs. 60,000, including business, rental or interest income. Applicants give a self declaration that includes: not in government or private employment; not self employed; not owning 2.5 acres or more of Nehri/Chahi land or more than 5 acres of barren/waterlogged land; no more than Rs. 60,000 annual income from any source; no commercial property; not living in a house larger than 200 sq. metres in urban areas; not an Income Tax payee; not registered under the Value Added Tax Act, 2005; not a professional tax payee."
+  },
+  "eligibilityText": "Under the scheme, financial assistance is granted to the children below the age of 21 years, whose mother/father or both have passed away or parents regularly absent from home or have become physically/mentally incapacitated to look after the family. Total annual income should not be more than Rs. 60,000/- including business or rental or interest income.",
+  "documents": [
+    {
+      "name": "Aadhaar card",
+      "note": "Any one proof of age from the listed documents"
+    },
+    {
+      "name": "Voter card",
+      "note": "Any one proof of age from the listed documents"
+    },
+    {
+      "name": "Voter list",
+      "note": "Any one proof of age from the listed documents"
+    },
+    {
+      "name": "Matriculation certificate",
+      "note": "Any one proof of age from the listed documents"
+    },
+    {
+      "name": "Birth certificate issued by Registrar of Birth and Death Department",
+      "note": "Any one proof of age from the listed documents"
+    }
+  ],
+  "steps": [
+    "Get the application form from the District Social Security Officer, Child Development Project Officer (CDPO), Sewa Kendra, Department Website, SDM Office, Anganwadi Centre, Panchayat or B.D.P.O Office.",
+    "Fill in the form and attach one proof of age of the child (Aadhaar card, voter card, voter list, matriculation certificate or birth certificate issued by the Registrar of Birth and Death Department).",
+    "Provide the self declaration required with the application.",
+    "In rural areas the Patwari verifies land and residence; in urban areas the Executive Officer, Municipal Committee (EO/MC) verifies land/property and residence.",
+    "The CDPO verifies the application within one month of receiving it.",
+    "After verification, the District Social Security Officer (DSSO) sanctions the pension, which is paid through banks."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/financial-assistance-to-dependent-children-0",
+    "https://sswcd.punjab.gov.in/en/social-security/pensionsfinancial-assistance"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

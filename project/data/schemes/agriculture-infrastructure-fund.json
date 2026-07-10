@@ -1,0 +1,93 @@
+{
+  "slug": "agriculture-infrastructure-fund",
+  "name": {
+    "en": "Agriculture Infrastructure Fund (AIF)",
+    "hi": "कृषि अवसंरचना कोष"
+  },
+  "level": "central",
+  "department": "Department of Agriculture & Farmers Welfare, Government of India",
+  "categories": [
+    "agriculture",
+    "jobs_loans"
+  ],
+  "summary": "The Agriculture Infrastructure Fund is a Government of India financing facility of ₹1 lakh crore for agriculture infrastructure projects. It gives loans through banks and other lending institutions with interest subvention and credit guarantee support. It is for farmers, FPOs, agri-entrepreneurs, start-ups, cooperatives, SHGs and similar eligible entities.",
+  "benefits": "Interest subvention of 3% per annum on loans up to ₹2 crore per project (the loan amount can be higher, but the benefit is limited to ₹2 crore), with a cap of 9% on the rate of interest. Interest subvention is available for a maximum of 7 years. Credit guarantee cover under CGTMSE for loans up to ₹2 crore, with the fee paid by the Government for a maximum of 7 years, so no collateral is required for such loans. Repayment period up to 7 years including a moratorium of 6 months to 2 years. There is no capital or margin subsidy under this scheme, but it can be combined with other central or state capital subsidy or subvention schemes. Benefits are credited to your loan account by the bank after the Ministry releases the claimed amount.",
+  "eligibility": {
+    "notes": "Eligible entities: Agricultural Produce Market Committee, Agri-Entrepreneur, Central sponsored Public-Private Partnership Project, Farmer, Farmer Producers Organization, Federation of FPOs, Joint Liability Groups, Local Body sponsored Public-Private Partnership Project, Marketing Cooperative Society, Multipurpose Cooperative Society, National Federations of Cooperatives, Primary Agricultural Credit Society, Self Help Group, Federations of Self Help Groups, Start-Up, State Agencies, State Federations of Cooperatives, State sponsored Public-Private Partnership Project. PSUs are not directly eligible, but projects sponsored by them under PPP are eligible. Minimum owner's contribution is 10% of fixed project cost. Working capital loans are not eligible. Secondary processing units integrated with primary processing units are eligible for projects sanctioned on or after 29-August-2024; standalone secondary processing units are not eligible. A private sector entity (such as a farmer, agri-entrepreneur or start-up) can have a maximum of 25 projects, each in a location with a separate LGD code; this limit does not apply to state agencies, national and state federations of cooperatives, federations of FPOs and federations of SHGs. Credit guarantee is restricted to loans up to ₹2 crore per beneficiary. Participating lending institutions decide borrower selection criteria under their own policy, based on project viability. The project must be an eligible project/asset under the AIF Scheme Guidelines."
+  },
+  "eligibilityText": "Agricultural Produce Market Committee / Agri-Entrepreneur / Central sponsored Public-Private Partnership Project / Farmer / Farmer Producers Organization / Federation of FPOs / Joint Liability Groups / Local Body sponsored Public-Private Partnership Project / Marketing Cooperative Society / Multipurpose Cooperative Society / National Federations of Cooperatives / Primary Agricultural Credit Society / Self Help Group / Federations of Self Help Groups / Start-Up / State Agencies / State Federations of Cooperatives / State sponsored Public-Private Partnership Project are eligible entities under the Scheme. Minimum owner's contribution required is 10% of fixed project cost. Loan for working capital is not eligible in AIF. PSUs are directly not eligible under the scheme, but projects sponsored by them under PPP are eligible. For a private sector entity, such as farmer, agri entrepreneur, start-up there will be a limit of maximum of 25 such projects.",
+  "documents": [
+    {
+      "name": "Bank's loan application form / Customer Request Letter for AIF Loan, duly filled and signed"
+    },
+    {
+      "name": "Passport size photographs of the promoter/partners/director"
+    },
+    {
+      "name": "Identity proof",
+      "note": "Voter ID card/PAN card/Aadhaar card/Driving license"
+    },
+    {
+      "name": "Address proof",
+      "note": "Residence: Voter ID card/Passport/Aadhaar card/Driving license/Electricity Bill/Latest property Tax Bill. Business Office/Registered Office: Electricity Bill/Latest Property Tax Receipt/Certificate of Incorporation in case of Companies/Certificate of Registration in case of partnership Firms"
+    },
+    {
+      "name": "Proof of registration",
+      "note": "Company: Article of Association. Partnership: Certificate of Registration of Firm with Registrar of Firm. MSMEs: Certificate of Registration with District Industries Centre (DIC)/Udyog Aadhar copy. Others: as applicable"
+    },
+    {
+      "name": "Income Tax Return for last three years",
+      "note": "If available"
+    },
+    {
+      "name": "Audited Balance Sheet of last 3 years",
+      "note": "If available"
+    },
+    {
+      "name": "GST Certificate",
+      "note": "If applicable"
+    },
+    {
+      "name": "Land ownership / lease records"
+    },
+    {
+      "name": "ROC Search Report of the Company"
+    },
+    {
+      "name": "KYC documents of the promoter/firm/company"
+    },
+    {
+      "name": "Copy of bank statement for last one year",
+      "note": "If available"
+    },
+    {
+      "name": "Repayment track record of existing loans (Loan Statement)"
+    },
+    {
+      "name": "Net Worth Statements of promoter"
+    },
+    {
+      "name": "Detailed Project Report (DPR)"
+    },
+    {
+      "name": "Local authority permissions, layout plans/estimates, building sanction",
+      "note": "As applicable"
+    }
+  ],
+  "steps": [
+    "Go to the AIF portal and register with your mobile phone number and Aadhaar number to receive an OTP and generate your login credentials.",
+    "Fill in the loan application form available on the portal and upload a copy of your Detailed Project Report (DPR).",
+    "The Central PMU at the Ministry verifies your application; you receive an SMS when it is verified.",
+    "After verification, the application is automatically received by the lending institution you chose on the portal.",
+    "Contact your bank and complete the necessary formalities; the lending institution appraises the project and decides whether to sanction the loan based on project viability.",
+    "After loan disbursal, the Government of India releases interest subvention and credit guarantee fee to the lending institution on its claim, and the bank credits the benefit to your loan account."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://agriinfra.dac.gov.in/Home/MainFeatures",
+    "https://agriinfra.dac.gov.in/Home/FAQs",
+    "https://agriinfra.dac.gov.in/Home/CheckList"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

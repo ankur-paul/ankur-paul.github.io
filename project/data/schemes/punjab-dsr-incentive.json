@@ -1,0 +1,37 @@
+{
+  "slug": "punjab-dsr-incentive",
+  "name": {
+    "en": "Direct Seeding of Rice (DSR) Incentive"
+  },
+  "level": "state",
+  "department": "Department of Agriculture and Farmers' Welfare, Government of Punjab",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "A Punjab Government scheme that encourages farmers to sow paddy directly, without transplanting, to protect against the continuous fall in the underground water level. Farmers who sow paddy directly get an incentive per acre.",
+  "benefits": "Incentive of Rs.1500 per acre for farmers who sow paddy directly (without transplanting). The amount is transferred directly to the farmer's bank account through the DSR portal.",
+  "eligibility": {
+    "occupation": [
+      "farmer"
+    ],
+    "notes": "The farmer must sow paddy directly (without transplanting). The incentive is paid per acre of land under direct sowing. Fields are checked: in 2023 the first verification of direct sowing was done in farmers' fields from 26 June to 15 July. The portal shows the farmer's personal and bank details as registered on the grain procurement/e-mandi portal. The dates and portal link in the source are for the 2023 season, so check with the nearest agriculture office for the current season."
+  },
+  "eligibilityText": "An incentive amount of Rs.1500/- per acre is given to the farmer who would sow paddy directly (without transplanting). Farmers who do direct sowing of paddy will get the benefit of Rs 1500 per acre subsidy from the Punjab government.",
+  "documents": [],
+  "steps": [
+    "Open the DSR portal link (https://agrimachinerypb.com/home/DSR23, the 2023 link) and enter your Aadhaar number.",
+    "Check your personal and bank details, which are shown as registered on the grain procurement/e-mandi portal.",
+    "Enter details of the land under direct sowing: district, tehsil/sub-tehsil, village, khewat and khasra number, and the area under direct sowing (kanal/marla or bigha).",
+    "Edit the details if needed within the allowed period (in 2023 this was up to 24 June 2023).",
+    "Your direct-sown fields are then verified by visits to the fields (in 2023, from 26 June to 15 July).",
+    "For more information, contact your nearest agriculture office."
+  ],
+  "mode": "online",
+  "applyUrl": "https://agrimachinerypb.com/home/DSR23",
+  "sourceUrls": [
+    "https://agri.punjab.gov.in/dept/inputs",
+    "https://tarntaran.nic.in/farmers-who-do-direct-sowing-of-paddy-will-get-the-benefit-of-rs-1500-per-acre-subsidy-from-the-punjab-government-dr-harpal-singh-pannu-farmers-to-give-preference-to-direct-sowing-of-paddy-chief-ag/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

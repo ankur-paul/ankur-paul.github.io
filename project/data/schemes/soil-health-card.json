@@ -1,0 +1,31 @@
+{
+  "slug": "soil-health-card",
+  "name": {
+    "en": "Soil Health Card Scheme"
+  },
+  "level": "central",
+  "department": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture & Farmers Welfare, Government of India (implemented in Punjab by the Department of Agriculture and Farmers' Welfare, Government of Punjab)",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "The Soil Health Card Scheme helps State Governments issue soil health cards to all farmers in the country. The card tells a farmer the nutrient status of the soil on their holding and how much of each nutrient to apply to improve soil health and fertility. Since 2022-23 the scheme has been part of Rashtriya Krishi Vikas Yojana (RKVY) as the 'Soil Health & Fertility' component.",
+  "benefits": "Farmers get a printed Soil Health Card for each holding, reporting the soil's status on 12 parameters: N, P, K (macro-nutrients); S (secondary nutrient); Zn, Fe, Cu, Mn, Bo (micro-nutrients); and pH, EC, OC (physical parameters). The card also gives fertilizer recommendations, dosage of nutrients and the soil amendments needed for the farm. Cards are generated on the Soil Health Card portal, and farmers can use the card to decide which crops to grow and which fertilizers to apply.",
+  "eligibility": {
+    "occupation": [
+      "farmer"
+    ],
+    "notes": "The sources say cards are to be issued to all farmers and state no age, income, category or landholding limit for receiving a card. Conflict between sources on how often a card is issued: one PIB factsheet says every two years in the objectives and once in every three years in the key features, while the 2025 PIB release says soil samples are generally taken twice a year, after Rabi and Kharif harvest or when there is no standing crop. Separate rule for setting up Village Level Soil Testing Labs (not for receiving a card): the 2023 guideline says the entrepreneur should be a youth aged 18 to 27 years, and SHGs and Farmer Producer Organisations can also enrol. An older factsheet said village youth and farmers up to 40 years could set up soil health labs. The newer 2023 guideline is the more recent source."
+  },
+  "eligibilityText": "The scheme has been introduced to assist State Governments to issue soil health cards to all farmers in the country. The aim is to issue soil health cards every two years to all farmers. The scheme will cover all the parts of the country.",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "applyUrl": "https://soilhealth.dac.gov.in/",
+  "sourceUrls": [
+    "https://pib.gov.in/FactsheetDetails.aspx?Id=148602",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2104403",
+    "https://agri.punjab.gov.in/dept/inputs"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

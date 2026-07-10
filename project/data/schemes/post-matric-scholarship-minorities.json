@@ -1,0 +1,59 @@
+{
+  "slug": "post-matric-scholarship-minorities",
+  "name": {
+    "en": "Post Matric Scholarship for Minorities"
+  },
+  "level": "central",
+  "department": "Ministry of Minority Affairs, Government of India (implemented in Punjab through the state government)",
+  "categories": [
+    "education"
+  ],
+  "summary": "A scholarship for meritorious students from economically weaker families of the notified minority communities (Sikhs, Muslims, Christians, Buddhists, Jains and Parsis). It helps them study from Class XI onwards, including technical and vocational courses. It is 100% funded by the Ministry of Minority Affairs, Government of India.",
+  "benefits": "Admission and tuition fee at actuals, up to a ceiling per year: Class XI and XII Rs. 7,000; technical and vocational courses of XI and XII level (courses of one or more years) Rs. 10,000; undergraduate and postgraduate Rs. 3,000 (same for hosteller and day scholar). Maintenance allowance for 10 months in an academic year: Class XI and XII including technical and vocational courses Rs. 380 per month (hosteller) or Rs. 230 per month (day scholar); other undergraduate and postgraduate courses Rs. 570 per month (hosteller) or Rs. 300 per month (day scholar); M.Phil and Ph.D. (for researchers not awarded any fellowship by a university or other authority) Rs. 1,200 per month (hosteller) or Rs. 550 per month (day scholar). The money is transferred directly to the student's bank account (DBT).",
+  "eligibility": {
+    "socialCategory": [
+      "Minority"
+    ],
+    "maxAnnualFamilyIncome": 200000,
+    "punjabDomicile": true,
+    "notes": "The student must belong to a notified minority community: Muslims, Sikhs, Christians, Buddhists, Jains or Zoroastrians (Parsis). The student must have secured not less than 50% marks or equivalent grade in the previous final examination. The student must be regular in attendance (the school decides the yardstick). Scholarship is not given to more than two students from a family (counted across all Ministry of Minority Affairs scholarship schemes together). A student can get only one scholarship out of all Central Government scholarships meant for SC/ST/OBC/minority, and cannot take benefits of any other scheme for the same purpose. For renewal, the student must have secured 50% marks in the previous year's examination, in the same course and the same institute or school. Studies are covered from Class XI and XII level (including technical and vocational courses, polytechnics and ITIs) upwards; courses of less than one year and certificate courses are not covered. The number of scholarships is fixed and limited, and fresh selection gives preference to lower family income. A student is entitled to a scholarship under the quota of the State where he or she resides, whatever the place of study. At least 30% of scholarships are earmarked for girl students. Aadhaar number is required (alternative identification documents are allowed if the student does not have Aadhaar). The Punjab and Central sources agree on the Rs. 2 lakh income limit and the rates."
+  },
+  "eligibilityText": "Scholarship is awarded to the students who are studying in Govt. or private schools, colleges, universities etc. and who have secured not less than 50% marks in the previous final examination. The annual income of the parents/guardian from all sources does not exceed Rs. 2 lacs. The student should be resident of Punjab State and regular in attendance. Scholarship will not be given to more than two students in a family. (Central scheme: Scholarship will be awarded to the students who have secured not less than 50% marks or equivalent grade in the previous final examination and the annual income of whose parents/guardians from all sources does not exceed Rs.2.00 lakh.) The objective is to award scholarships to meritorious students belonging to economically weaker sections of minority community (Sikhs, Muslims, Christians, Buddhists, Jains and Parsis).",
+  "documents": [
+    {
+      "name": "Income certificate of parent/guardian",
+      "note": "Issued by a competent authority in the State/UT Government"
+    },
+    {
+      "name": "Community certificate",
+      "note": "Self-certified by the student if 18 years of age or older; otherwise certified by the parent/guardian"
+    },
+    {
+      "name": "Aadhaar number",
+      "note": "If the student does not have Aadhaar, details of alternative identification documents can be provided"
+    },
+    {
+      "name": "Bank account details",
+      "note": "Account must be in the student's own name, operational and KYC-complete; Aadhaar-seeded account is used for payment"
+    },
+    {
+      "name": "Proof of 50% marks in previous year's examination",
+      "note": "Needed for renewal applicants"
+    }
+  ],
+  "steps": [
+    "Apply online on the National Scholarship Portal at www.scholarships.gov.in; applying online is mandatory.",
+    "Students of all institutions apply online to the concerned institute registered on the portal.",
+    "Enter the bank/branch and complete account number correctly in the online form.",
+    "The application is verified by the institute and the designated authorities and approved by the State Government.",
+    "The scholarship amount of approved students is transferred electronically to their bank accounts."
+  ],
+  "mode": "online",
+  "applyUrl": "https://www.scholarships.gov.in",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/PDF/PostMatric.pdf",
+    "https://www.minorityaffairs.gov.in/WriteReadData/RTF1984/1671710006.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

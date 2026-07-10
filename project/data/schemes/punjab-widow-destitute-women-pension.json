@@ -1,0 +1,76 @@
+{
+  "slug": "punjab-widow-destitute-women-pension",
+  "name": {
+    "en": "Financial Assistance to Widows and Destitute Women (Widow/Destitute Pension Scheme)"
+  },
+  "level": "state",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab",
+  "categories": [
+    "pension",
+    "women_child"
+  ],
+  "summary": "A Government of Punjab pension scheme that gives monthly financial assistance to widows and destitute women below 58 years of age, and to unmarried women above 30 years of age. The family's total annual income must not be more than Rs. 60,000.",
+  "benefits": "Pension of Rs. 1500 per month (raised from Rs. 750 to Rs. 1500 per month from 1 July 2021). Pension is paid through banks.",
+  "eligibility": {
+    "gender": [
+      "female"
+    ],
+    "maxAnnualFamilyIncome": 60000,
+    "notes": "Age rule: widows/destitute women must be below 58 years; unmarried women must be above 30 years. No other age limit is stated, so the age is not set as a single range. Income of Rs. 60,000 a year includes business, rental or interest income; the source says 'total annual income' and does not say whose income is counted. The state pension page (which covers all state pension schemes) says the applicant gives a self declaration that: she is not in government or private employment; she is not self-employed; she does not own 2.5 acres or more of Nehri/Chahi land or more than 5 acres of barren/waterlogged-affected land; she has no more than Rs. 60,000 annual income from any source; she has no commercial property; she does not live in a house larger than 200 sq. metres in an urban area; she is not an Income Tax payee, not registered under the Value Added Tax Act 2005 and not a Professional Tax payee. Residence and land are verified by the Patwari (rural areas) or the Executive Officer of the Municipal Committee (urban areas). The sources do not state a Punjab residence rule. 'Destitute' women include divorced women and women whose husband is missing or disabled, as seen from the documents list. Source conflict: the PDF service sheet says no form is needed, while the department page says application forms are available at various offices."
+  },
+  "eligibilityText": "Financial assistance is granted to Widows/Destitute Women of the age below 58 years and unmarried women above the age of 30 years. Total annual income should not be more than Rs. 60,000/- including business or rental or interest income.",
+  "documents": [
+    {
+      "name": "Identity proof of applicant",
+      "note": "Aadhaar Card / e-Aadhaar (current date), Voter ID Card, Passport, Driving License, PAN Card, or other listed proof"
+    },
+    {
+      "name": "Address proof of applicant",
+      "note": "Passport, Voter Card, Aadhaar Card / e-Aadhaar (current date), Address Certificate (Central/State Govt. or PSU), or other listed proof"
+    },
+    {
+      "name": "Proof of date of birth",
+      "note": "Aadhaar Card, or Voter Card, Voter list, Birth certificate (issued by Registrar of Birth and Death) or Matriculation Certificate; any one proof of age"
+    },
+    {
+      "name": "Bank passbook"
+    },
+    {
+      "name": "Death certificate of husband",
+      "note": "Only if applying as a widow; the department page also asks for a self declaration"
+    },
+    {
+      "name": "Judgment of court or panchayat / divorce deed",
+      "note": "Only if applying as a divorced destitute woman"
+    },
+    {
+      "name": "Copy of FIR",
+      "note": "Only if applying as a destitute woman whose husband is missing"
+    },
+    {
+      "name": "UDID card / proof of disability",
+      "note": "Only if applying as a destitute woman whose husband is disabled"
+    },
+    {
+      "name": "Self declaration",
+      "note": "As described on the department's pension page (see eligibility notes)"
+    }
+  ],
+  "steps": [
+    "Sewa Kendra: visit your nearest Sewa Kendra, take a token at the counter, give the required documents to the operator, and pay the applicable fees (the Govt. fee and facilitation fee are both NIL).",
+    "Connect Portal: open connect.punjab.gov.in, register and create your profile, apply online and upload the required documents, pay the applicable fees and submit the application.",
+    "DSD (doorstep delivery): call 1076 to check the required documents, schedule an appointment and keep your documents ready; the DSD operator will visit your home to provide the service.",
+    "Application forms are also available at the District Social Security Officer, CDPO, Sewa Kendra, department website, SDM Office, Anganwadi Centre, Panchayat and B.D.P.O Office.",
+    "The CDPO verifies the application within one month of receiving it, and then the DSSO sanctions the pension.",
+    "Processing time: Sewa Kendra within 33 days, Connect Portal within 31 days, DSD within 33 days. Helpline: 1100; WhatsApp: 98555 01076."
+  ],
+  "mode": "both",
+  "applyUrl": "https://connect.punjab.gov.in",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/financial-assistance-to-widows-and-destitute-women-1",
+    "https://sswcd.punjab.gov.in/en/social-security/pensionsfinancial-assistance",
+    "https://punjab.gov.in/wp-content/uploads/2025/09/Widow-Destitute-pension-scheme.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

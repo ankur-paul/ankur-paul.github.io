@@ -1,0 +1,51 @@
+{
+  "slug": "merit-cum-means-scholarship-minorities",
+  "name": {
+    "en": "Merit-Cum-Means Based Scholarship for Students Belonging to Minority Communities (Professional and Technical Courses)"
+  },
+  "level": "central",
+  "department": "Ministry of Minority Affairs, Government of India",
+  "categories": [
+    "education"
+  ],
+  "summary": "A Central Sector scholarship (100% funded by the Ministry of Minority Affairs, Government of India) for poor and meritorious students from minority communities. It helps them pursue professional and technical courses at degree and post-graduate level. Minority communities covered are Muslims, Sikhs, Christians, Buddhists, Jains and Parsis (Zoroastrians).",
+  "benefits": "Course fee: Rs. 20,000 per annum or actual, whichever is less (same for hosteller and day scholar). Maintenance allowance (for 10 months): Rs. 10,000 per annum (Rs. 1,000 per month) for hostellers and Rs. 5,000 per annum (Rs. 500 per month) for day scholars. Total Rs. 30,000 for a hosteller and Rs. 25,000 for a day scholar. Full course fee is reimbursed for students of the 85 listed premier institutes (such as IITs and IIMs). Money is paid directly into the student's bank account (Direct Benefit Transfer).",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 250000,
+    "punjabDomicile": true,
+    "notes": "Student must belong to a notified minority community (Muslim, Sikh, Christian, Buddhist, Jain or Parsi/Zoroastrian). Must have secured not less than 50% marks (or equivalent grade) in the previous final examination. Must be pursuing a degree and/or post-graduate level technical or professional course (e.g. technical, nursing, pharmacy, management) at a recognized institution. Must be a resident of Punjab (the Punjab Welfare Department page states this; a student is entitled to the quota of the State/UT where he or she resides, wherever he or she studies) and regular in attendance. Scholarship is not given to more than two students from a family (counted together across all three minority scholarship schemes of the Ministry). A student can receive only one Central Government scholarship meant for SC/ST/OBC/minority, and cannot take benefits under any other scheme for the same purpose. Students admitted without a competitive exam need at least 50% in the last qualifying exam (higher secondary/graduation) for a fresh scholarship. Renewal needs 50% marks in the previous year's exam (each semester/trimester) in the same course and same institute. Awards are limited in number and selected on merit; 30% are earmarked for girl students. Income of parents/guardian from all sources must not exceed Rs. 2.50 lakh per year. Aadhaar number must be provided (alternative ID documents are allowed if the student has no Aadhaar)."
+  },
+  "eligibilityText": "Scholarship is given to students to pursue degree and/or post graduate level courses from Technical, Professional, Nursing, Pharmacy, Management etc institutions. Scholarship is awarded to the students who have secured not less than 50% marks in the previous final examination and the annual income of the parents/guardian from all sources does not exceed Rs. 2.50 lacs. A student should be resident of Punjab State and regular in attendance. Scholarship will not be given to more than two students in a family. (Ministry of Minority Affairs scheme guidelines: Scholarship will be awarded to the students who have secured not less than 50% marks or equivalent grade in the previous final examination and the annual income of whose parents/guardians from all sources does not exceed Rs.2.50 lakh. Muslims, Sikhs, Christians, Buddhists, Jain and Zoroastrians (Parsis) have been notified as minority communities.)",
+  "documents": [
+    {
+      "name": "Income Certificate of parent/guardian",
+      "note": "Issued by a Competent Authority in the State/UT Government"
+    },
+    {
+      "name": "Community Certificate",
+      "note": "Self-certified by the student if 18 years of age or older; otherwise certified by the parent/guardian"
+    },
+    {
+      "name": "Aadhaar number",
+      "note": "If the student has no Aadhaar, alternative identification documents can be given as per Gazette Notification No. 1137 dated 21.04.2017 (Aadhaar enrolment ID slip or copy of enrolment request, plus one of: photo bank passbook, ration card, PAN card, passport, school-issued photo identity certificate, driving licence, or other document specified by the State)"
+    },
+    {
+      "name": "Bank account details",
+      "note": "Account must be in the student's name and active until the scholarship is paid; correct IFS Code needed"
+    }
+  ],
+  "steps": [
+    "Apply online on the National Scholarship Portal at www.scholarships.gov.in (online application is mandatory for all students).",
+    "Fill in the online form with your Aadhaar number and correct bank details (account in the student's own name).",
+    "The application goes to the concerned institute registered on the portal and is then verified and approved by the State Government.",
+    "The scholarship amount of approved students is transferred electronically to their bank account (Direct Benefit Transfer)."
+  ],
+  "mode": "online",
+  "applyUrl": "https://www.scholarships.gov.in",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/PDF/Meritcummeans.pdf",
+    "https://www.minorityaffairs.gov.in/WriteReadData/RTF1984/1671710015.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

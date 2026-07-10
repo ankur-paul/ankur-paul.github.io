@@ -1,0 +1,56 @@
+{
+  "slug": "pm-kisan-maandhan",
+  "name": {
+    "en": "Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)"
+  },
+  "level": "central",
+  "department": "Ministry of Agriculture & Farmers Welfare",
+  "categories": [
+    "pension",
+    "agriculture"
+  ],
+  "summary": "PM-KMY is a voluntary and contributory old-age pension scheme for land-holding small and marginal farmers. Farmers pay a small monthly amount into a pension fund during their working years and receive a fixed monthly pension after turning 60. The Central Government contributes an equal amount to the fund.",
+  "benefits": "Assured pension of Rs. 3,000 per month after the age of 60. If a subscriber dies while receiving the pension, the spouse gets a family pension of 50% of that amount, i.e. Rs. 1,500 per month. The Central Government contributes an equal amount to the pension fund. Monthly contribution is Rs. 55 to Rs. 200 depending on age at entry. Farmers can also choose to pay contributions from their PM-KISAN benefits through an auto-debit mandate.",
+  "eligibility": {
+    "age": {
+      "min": 18,
+      "max": 40
+    },
+    "occupation": [
+      "farmer"
+    ],
+    "maxLandholdingAcres": 4.94,
+    "notes": "Open to small and marginal farmers with cultivable land holdings of up to 2 hectares (about 4.94 acres) who are listed in state/UT land records as of 1 August 2019. The age range of 18 to 40 years is the range of farmers who contribute monthly until they turn 60; the source describes it as the age at entry. The pension is paid at 60 provided the farmer meets the scheme's exclusion criteria, which are not detailed in the source. The family pension applies only to the spouse, and only if the spouse is not already a beneficiary of the scheme. The scheme is voluntary and contributory."
+  },
+  "eligibilityText": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible for benefits under the scheme. Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60. Once they reach the age of 60, enrolled farmers receive a monthly pension of Rs. 3,000, provided they meet the scheme's exclusion criteria.",
+  "documents": [
+    {
+      "name": "Aadhaar number",
+      "note": "Information required at registration"
+    },
+    {
+      "name": "Bank account number and IFSC/MICR code",
+      "note": "Information required at registration"
+    },
+    {
+      "name": "Mobile number",
+      "note": "Information required at registration"
+    },
+    {
+      "name": "Farmer's / spouse's name and date of birth",
+      "note": "Information required at registration"
+    }
+  ],
+  "steps": [
+    "Visit the nearest Common Service Centre (CSC) or contact the Nodal Officer (PM-Kisan) appointed by the State or UT Government. Registration can also be completed on the official web portal www.pmkmy.gov.in.",
+    "Provide the farmer's / spouse's name and date of birth, bank account number, IFSC/MICR code, mobile number and Aadhaar number at the time of registration.",
+    "Pay the monthly contribution (Rs. 55 to Rs. 200 depending on entry age) until age 60. To pay from PM-KISAN benefits instead, sign and submit an enrolment-cum-auto-debit-mandate form."
+  ],
+  "mode": "both",
+  "applyUrl": "http://www.pmkmy.gov.in/",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2053142"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

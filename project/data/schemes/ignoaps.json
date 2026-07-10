@@ -1,0 +1,31 @@
+{
+  "slug": "ignoaps",
+  "name": {
+    "en": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)"
+  },
+  "level": "central",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab (under the National Social Assistance Programme, Ministry of Rural Development, Government of India)",
+  "categories": [
+    "pension"
+  ],
+  "summary": "IGNOAPS is an old age pension under the National Social Assistance Programme of the Government of India. In Punjab it is run by the Department of Social Security and Women & Child Development. It is for persons aged 60 years or above who belong to a Below Poverty Line (BPL) household.",
+  "benefits": "Pension of Rs. 200 per month for persons aged 60 to 79 years. Pension of Rs. 500 per month for persons aged 80 years and above. The NSAP FAQ says these are the central amounts, that State Governments may add to them, and that pension is credited to the beneficiary's bank or post office account where feasible.",
+  "eligibility": {
+    "age": {
+      "min": 60
+    },
+    "bpl": true,
+    "notes": "The applicant must belong to a household living below the poverty line according to the criteria prescribed by the Government of India. The Punjab page says the scheme applies to BPL persons and to persons covered in the Socio Economic Caste Census 2011 (SECC). The NSAP FAQ refers to BPL lists (BPL Census 2002 list) and does not mention SECC, so check with the District Social Security Officer which list applies. Pension is not limited to one person per family: all persons aged 60 or above in a BPL family are eligible. The NSAP FAQ says Annapurna beneficiaries remain excluded from IGNOAPS for the present and continue to get Annapurna benefits. Pension stops on the death of the beneficiary, and no nominee receives it. There is no cut-off date for applying: a person may apply when they turn 60."
+  },
+  "eligibilityText": "The eligible age for IGNOAPS is 60 years. The pension is Rs. 200 per month for persons between 60 years and 79 years. For persons who are 80 years and above, the pension is Rs. 500/- per month. Scheme is applicable for persons belonging to Below Poverty Line (BPL) category and for those persons who cover in Socio Economic Caste Census 2011 (SECC). (NSAP FAQ: The age of the applicant (male or female) should be 60 years or above. The applicant should belong to a household living below the poverty line according to the criteria prescribed by the Govt. of India.)",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/indira-gandhi-national-old-age-pension-schemes-ignoaps-0",
+    "https://nsap.dord.gov.in/circular.do?method=aboutus",
+    "https://nsap.dord.gov.in/circular.do?method=faq"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

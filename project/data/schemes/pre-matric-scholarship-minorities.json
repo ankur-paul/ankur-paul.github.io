@@ -1,0 +1,38 @@
+{
+  "slug": "pre-matric-scholarship-minorities",
+  "name": {
+    "en": "Pre-Matric Scholarships for Minorities"
+  },
+  "level": "central",
+  "department": "Ministry of Minority Affairs, Government of India (proposals in Punjab go to the Welfare Department)",
+  "categories": [
+    "education"
+  ],
+  "summary": "A 100% Centrally Sponsored Scheme of the Ministry of Minority Affairs that gives scholarships to school students at pre-matric level. It aims to encourage parents to send their children to school and to lighten their financial burden. The Punjab Welfare Department page describes it for students of classes 1 to 10.",
+  "benefits": "Admission fee for class VI to X: Rs. 500 per year, subject to actuals (hostellers and day-scholars). Tuition fee for class VI to X: Rs. 350 per month, subject to actuals (hostellers and day-scholars). Maintenance allowance, payable for not more than 10 months in an academic year: Class I to V - hostellers Nil, day-scholars Rs. 100 per month; Class VI to X - hostellers Rs. 600 per month subject to actuals, day-scholars Rs. 100 per month.",
+  "eligibility": {
+    "socialCategory": [
+      "Minority"
+    ],
+    "maxAnnualFamilyIncome": 100000,
+    "education": [
+      "Class 1 to 10 in Govt. or private school"
+    ],
+    "punjabDomicile": true,
+    "notes": "Student should have secured not less than 50% marks in the previous examination. Student should be regular in attendance. Annual income of parents from all sources must not exceed Rs. 1 lakh. Scholarship will not be given to more than two students from a family. The Punjab page does not list which minority communities are covered. A separate Ministry of Minority Affairs page lists a notice about discontinuation of coverage of classes I to VIII under this scheme from 2022-23, but its details are not given in the sources, while the Punjab Welfare Department page still describes classes 1 to 10. Please confirm current class coverage with the school or the Welfare Department."
+  },
+  "eligibilityText": "Scholarship is awarded to the students who are studying from 1st to 10th class in Govt. or private schools. Student should have secured not less then 50% marks in the previous examination and the annual income of parents from all sources does not exceed Rs. 1 lac. The student should be resident of Punjab State and regular in attendance. Scholarship will not be given to more than two students from a family.",
+  "documents": [],
+  "steps": [
+    "Students studying at elementary, middle and high school level apply through their schools.",
+    "The school sends the demand along with the duly filled application forms to the concerned District Education Officer.",
+    "The District Education Officer consolidates the demand of the district and forwards the proposal in soft and hard copy to the Welfare Department."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/PDF/PreMatric.pdf",
+    "https://www.minorityaffairs.gov.in/WriteReadData/RTF1984/1675947946.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

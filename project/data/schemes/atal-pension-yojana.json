@@ -1,0 +1,34 @@
+{
+  "slug": "atal-pension-yojana",
+  "name": {
+    "en": "Atal Pension Yojana (APY)"
+  },
+  "level": "central",
+  "department": "Pension Fund Regulatory and Development Authority (PFRDA)",
+  "categories": [
+    "pension"
+  ],
+  "summary": "Atal Pension Yojana is a voluntary, contribution-based pension scheme of the Government of India. It is meant for all Indian citizens, especially the poor, the under-privileged and workers in the unorganised sector. Subscribers contribute until age 60 and then receive a guaranteed minimum monthly pension.",
+  "benefits": "After age 60, the subscriber receives a Central Government guaranteed minimum pension of Rs. 1000, Rs. 2000, Rs. 3000, Rs. 4000 or Rs. 5000 per month until death, depending on the contributions made for the chosen pension amount. After the subscriber's death, the spouse receives the same pension amount until the spouse's death. After the death of both, the nominee receives the pension wealth accumulated till the subscriber's age 60. The subscriber must pay the prescribed contribution from the age of joining until age 60 to get these benefits.",
+  "eligibility": {
+    "age": {
+      "min": 18,
+      "max": 40
+    },
+    "notes": "Open to Indian citizens (NRIs who meet the conditions can also open an account). The person must have a savings bank account or post office savings bank account. From 1 October 2022, anyone who is or has been an income-tax payer (Income-tax Act, 1961) on the date of application cannot open a new APY account. Subscribers who joined on or before 30 September 2022 can continue even if they are income-tax payers, and a subscriber who becomes a taxpayer after joining can continue. Income below the taxable limit does not bar eligibility. A person can join up to their 40th birthday. A minor cannot open an account. Only one APY account is allowed per person, but eligible family members aged 18-40 can each open their own. If the subscriber is a taxpayer, a spouse who is not a taxpayer and meets the other conditions can open an account. Government/PSU employees and existing NPS subscribers can also join. Nominee details are mandatory. Aadhaar is desirable but not mandatory at enrolment, and details must be submitted later if not given at enrolment. The scheme is open to Indian citizens only; if a subscriber stops being a citizen, the account is closed."
+  },
+  "eligibilityText": "APY is available to all Indian citizens with savings bank account in banks or Department of Posts. The minimum age of joining APY is 18 years and maximum age is 40 years. Provided that from 1st October, 2022, any citizen who is or has been an income-tax payer, is not eligible to join APY. (i) The age of an individual should be between 18 and 40 years. (ii) He / She should have a savings bank account/ post office savings bank account. (iii) From 1st October, 2022, any Indian citizen who is or has been an income-tax payer under the Income-tax Act, 1961, as on the date of application will not be eligible to open a new APY account.",
+  "documents": [],
+  "steps": [
+    "Fill out the APY Registration Form, which is available at bank branches and post offices.",
+    "Submit the filled form to the corresponding bank branch or post office where you hold your savings account (or open a savings account there if you do not have one).",
+    "Alternatively, join online through eAPY."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy",
+    "https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "punjab-micro-irrigation",
+  "name": {
+    "en": "Micro-Irrigation Scheme"
+  },
+  "level": "state",
+  "department": "Department of Soil & Water Conservation, Government of Punjab",
+  "categories": [
+    "agriculture"
+  ],
+  "summary": "The Micro-Irrigation Scheme of the Punjab Department of Soil & Water Conservation gives subsidy for drip and sprinkler irrigation systems on agriculture or horticulture land. It aims at efficient use of irrigation water. Individuals, communities and organizations can apply through an online portal at any time of the year.",
+  "benefits": "Subsidy @80% to farmers for Micro Irrigation (drip and sprinklers), made up of CSS RKVY 45% (60:40 sharing) and RIDF-20 35%, with an additional 10% for SF/MF/SC/Women. The farmer pays the beneficiary share after the estimate is approved. A technical sanction letter states the tentative total cost, the subsidy amount and the farmer's share. After successful installation and commissioning, payment is released by the Divisional Soil Conservation Officer: to the firm/supplier if the farmer pays only the beneficiary share, to the farmer if the farmer pays 100%, or to the farmer's bank loan account if the farmer takes a 100% bank loan.",
+  "eligibility": {
+    "notes": "Assistance can be availed by an individual, community, Govt or non-Govt organization, board, corporation, industry, institute etc. on land under agriculture/horticulture. Beneficiaries are selected on a first-come-first-served basis. An eligible individual must furnish proof of Aadhaar number or undergo Aadhaar registration. Depending on the crop, a farmer can get assistance for sprinkler as well as drip irrigation, but not both for a crop on the same plot/field. The beneficiary must submit documents such as land record and map at their own expense, deposit the beneficiary share after estimate approval, and bear all additional electrical and mechanical works at their own cost. The extra 10% subsidy is for SF/MF/SC/Women; the source does not define these abbreviations."
+  },
+  "eligibilityText": "Assistance can be availed by Individual/Community/Govt or Non Govt organization/ Board/Corporation/Industry/Institute etc on land under agriculture/horticulture. Enlisting of the beneficiaries shall be open round the year facilitating submission of applications by beneficiaries any time for availing the benefit of financial assistance under the scheme. The beneficiary shall be selected on first-come-first-served basis. An individual eligible to receive the benefits under the scheme is required to furnish proof of possession of Aadhaar Number or undergo Aadhaar registration. Depending upon the type of crop, a farmer can avail assistance for sprinkler as well as drip irrigation, however, assistance for both sprinkler and drip irrigation will not be available for a crop on the same plot/field being cultivated by the farmer.",
+  "documents": [
+    {
+      "name": "Land record",
+      "note": "To be submitted by the beneficiary at their own expense"
+    },
+    {
+      "name": "Map",
+      "note": "To be submitted by the beneficiary at their own expense"
+    },
+    {
+      "name": "Proof of Aadhaar number or Aadhaar registration"
+    }
+  ],
+  "steps": [
+    "Log in and apply directly at the online Micro Irrigation portal.",
+    "Give written consent to avail of the scheme to the Divisional Soil Conservation Officer, who processes the request as per the guidelines.",
+    "Receive the technical estimate sanction letter showing the tentative total cost, subsidy amount and farmer's share.",
+    "Deposit the beneficiary share with the Divisional Soil Conservation Officer after the estimate is approved.",
+    "Implementation starts after the technical sanction letter is issued; the approved firm delivers and installs the material.",
+    "The material is inspected on site by the Soil Conservation Officer with the farmer and the firm's representative; any deficiencies must be rectified within 7 days.",
+    "After successful installation and commissioning, the Divisional Soil Conservation Officer releases the payment."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://tupkasinchayee.punjab.gov.in/aboutus",
+    "https://tupkasinchayee.punjab.gov.in/home/instructions"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

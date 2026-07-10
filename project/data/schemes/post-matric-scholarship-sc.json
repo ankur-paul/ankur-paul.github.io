@@ -1,0 +1,32 @@
+{
+  "slug": "post-matric-scholarship-sc",
+  "name": {
+    "en": "Post Matric Scholarship for SC Students"
+  },
+  "level": "central",
+  "department": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India (centrally sponsored; implemented in Punjab through DPI (College); Director, Technical Education & Industrial Training; Director, Research and Medical Education; and DPI (SE))",
+  "categories": [
+    "education"
+  ],
+  "summary": "A centrally sponsored scholarship that gives financial help to Scheduled Caste students studying at the post-matriculation or post-secondary stage so they can complete their education. It is for studies in India only. Applications from students are received online on the punjabscholarships.gov.in portal.",
+  "benefits": "Scholarship for the complete duration of the course. The value includes maintenance allowance, provision for students with disabilities, reimbursement of compulsory non-refundable fees, study tour charges, thesis typing/printing charges and book allowance for students pursuing correspondence courses. Rates of scholarship (Hosteller / Day Scholar): Group I Rs. 1200 / Rs. 550; Group II Rs. 820 / Rs. 530; Group III Rs. 570 / Rs. 300; Group IV Rs. 380 / Rs. 230. The rate varies from Rs. 230 to Rs. 1200 depending on the class and course of study. The Book Bank Scheme for SC students in Medical, Engineering, Veterinary, Agriculture and Polytechnics etc. has been merged with this scheme from 2003-04.",
+  "eligibility": {
+    "socialCategory": [
+      "SC"
+    ],
+    "education": [
+      "Post-matriculation or post-secondary stage"
+    ],
+    "notes": "The Punjab page says the parents'/guardians' income from all sources must not exceed 'Rs. 2.50 per annum'; the unit (for example lakh) is not stated, so no income limit has been entered. Please check the exact limit before applying. The Punjab page's objective also mentions Scheduled Tribe students, but the scheme title and the central page refer to SC students only. Scholarships are for studies in India only. Awardees are selected by the State/UT to which the applicant actually belongs (where permanently settled or domiciled, as per the State's domicile terms). Applies to current beneficiaries as well as fresh admissions."
+  },
+  "eligibilityText": "The object of the scheme is to provide financial assistance to the Scheduled Caste and Scheduled Tribe students studying at Post Matriculation or Post Secondary stage to enable them to complete their education. These scholarships are available for studies in India. Scholarships are paid to the students whose parents/guardians income from all sources does not exceed Rs. 2.50 per annum. Awardees are selected by the State Government/Union Territory to which the applicant actually belongs (i.e. the State/UT in which permanently settled or domiciled, as per the terms of domicile decided by the State). This is applicable to all the students who are currently beneficiaries of the scheme as well as fresh admissions.",
+  "documents": [],
+  "steps": [],
+  "mode": "online",
+  "sourceUrls": [
+    "https://welfare.punjab.gov.in/Static/PDF/ScSchemes/POST_MATRIC_SCHOLARSHIP_TO_SCHEDULED_CASTE_STUDENTS.pdf",
+    "https://www.dosje.gov.in/schemes-and-services/post-matric-scholarship-for-sc-students/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}
