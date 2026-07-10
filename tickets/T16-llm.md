@@ -1,5 +1,5 @@
 # T16 — LLM module with Claude→Gemini fallback
-**Status:** IN PROGRESS
+**Status:** DONE
 **Prereqs:** T04 · **Branch:** t16-llm
 
 ## Goal
@@ -50,6 +50,10 @@ when Claude fails before its first token. The agent loop (T17) builds on it. Dec
     too, so a stalled fallback fails with `FirstEventTimeoutError` (provider `gemini`) instead of hanging.
   - SSE `error` events with no HTTP status (`overloaded_error`, `api_error`, `rate_limit_error`) count as
     transient, read from the typed `APIError.type`, not from the message.
+  - Checked live on 2026-11-28: both pings pass, and a Claude tool round trip (call, result, final answer)
+    works. A live Gemini tool round trip is not checked yet: Gemini returned 503 (high demand) and then 429
+    (quota exceeded) for the rest of the session. The conversion is unit-tested; the first real check will be
+    `eval:chat` or a forced fallback in T17.
 
 ## Tests
 - `tests/llm/fallback.test.ts` with fake adapters: Claude ok → only Claude used; Claude throws before first event →
@@ -64,5 +68,5 @@ when Claude fails before its first token. The agent loop (T17) builds on it. Dec
 ## Done when
 - [x] `chat()` streams text and tool calls from both providers through one neutral type
 - [x] Fallback rules behave as in Tests
-- [ ] `llm:ping` works both ways
-- [ ] Committed: `T16: LLM module with Gemini fallback`
+- [x] `llm:ping` works both ways
+- [x] Committed: `T16: LLM module with Gemini fallback`
