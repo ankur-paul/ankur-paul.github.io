@@ -1,5 +1,5 @@
 # T06 — Database schema, seed script and basic scheme detail page
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T04, T05 · **Branch:** t06-db-seed
 
 ## Goal
@@ -31,6 +31,18 @@ so T13 and T20 only use them. Decisions: PLAN.md §3.3, §6, §7.
   "Who can apply", "Documents needed", "How to apply", "Apply on official site", "Sources", "Last verified {date}",
   "Scheme not found").
 - Status badge, checklist and "Ask about this scheme" are T19, not here.
+- Done as built:
+  - The per-file check moved from `scripts/validate.ts` to `lib/schema/scheme-file.ts` (`checkSchemeFile`,
+    `listSchemeFiles`), so validate and seed share it. The seed's pure part is `planSeed()` in `lib/db/seed.ts`.
+  - Seed: any invalid file stops it before it writes anything. Unreviewed files are skipped and listed, and the
+    run exits 1, unless `--allow-unreviewed` is given.
+  - `scripts/*.ts` run as CommonJS under tsx (no top-level await), so the DB scripts wrap their work in `main()`.
+  - `migrate.ts` strips `--` comments from `schema.sql` and runs it one statement at a time, since Neon's HTTP
+    driver takes one statement per query.
+  - The page sets `export const instant = false`: it blocks on the DB read, so an unknown slug gets a real 404
+    (behind Suspense it would stream with a 200). It has its own translated `not-found.tsx`.
+  - English scheme text on the page carries `lang="en"`, and the name uses the UI language when the file has it.
+  - The chat page's header became `components/site-header.tsx`, shared with the scheme page.
 
 ## Tests
 - `tests/db/seed.test.ts`: the seed's file-loading and reviewed-filter logic (pure part, no DB).
@@ -40,7 +52,7 @@ so T13 and T20 only use them. Decisions: PLAN.md §3.3, §6, §7.
 open http://localhost:3000/scheme/sample-scholarship: every section shows; `/scheme/nope` → not-found page.
 
 ## Done when
-- [ ] Migration creates all four tables and is safe to re-run
-- [ ] Seed upserts files and refuses unreviewed ones without the flag
-- [ ] `/scheme/[slug]` renders from the DB in all three UI languages
-- [ ] Committed: `T06: database, seed and scheme page`
+- [x] Migration creates all four tables and is safe to re-run
+- [x] Seed upserts files and refuses unreviewed ones without the flag
+- [x] `/scheme/[slug]` renders from the DB in all three UI languages
+- [x] Committed: `T06: database, seed and scheme page`
