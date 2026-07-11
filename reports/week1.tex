@@ -1,0 +1,72 @@
+% week1.tex: Week 1 report. Build with `make week1` (writes ../pdfs/Week1.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportweek{1}
+
+\reporttopic{Project Planning, Setup and Scheme Data}
+
+\reportsection{Objective}
+To plan the training project, a web app that helps people in Punjab find the government schemes,
+scholarships and pensions they may qualify for, in Punjabi, Hindi or English. The goal for the week was to set
+up the app, the database and the report pipeline, and to collect the first 30 schemes as checked data.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote the project plan: the screens (landing, chat and scheme detail), the data model, how eligibility
+    is decided, the AI agent and its tools, and a four-week schedule. I split the work into small tickets so
+    each piece could be built and checked on its own.
+  \item Restructured the training website for TR-103 and made a \textbf{LaTeX} template for the weekly
+    reports that matches the layout of my old Day reports.
+  \item Set up the app with \textbf{Next.js}, \textbf{TypeScript}, \textbf{Tailwind} and \textbf{Vitest}: a
+    landing page with three language buttons, an empty chat page, a disclaimer footer, and interface text in
+    all three languages.
+  \item Created a \textbf{Vercel} project and a \textbf{Neon Postgres} database, and added the API keys for
+    Claude and Gemini.
+  \item Defined the scheme and user profile formats with \textbf{Zod}, and wrote a validate script that
+    checks every scheme file against them.
+  \item Wrote the database schema, a seed script that loads the scheme files into the database, and a scheme
+    detail page that shows the benefits, eligibility, documents, steps and an ``Apply on official site''
+    button.
+  \item Wrote an extraction script that fetches a scheme's official pages and asks \textbf{Claude} to fill in
+    the scheme format, using only facts from the source text.
+  \item Extracted the first 30 schemes: 12 education, 8 pension and 10 agriculture, from Punjab departments
+    and central schemes open to Punjab residents. I then reviewed every file against its source.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned to get structured output from Claude: the model returns JSON that must match a schema, so a
+    bad answer fails validation instead of slipping into the data.
+  \item Found that keeping eligibility as structured fields, checked by code, is safer than letting the AI
+    decide who qualifies. The AI will only explain the results.
+  \item Learned how Next.js handles a language cookie in the root layout, and how to keep the cookie and the
+    browser's saved language in sync.
+  \item Ended the week with 30 reviewed scheme files, a working app shell, a database and a report build.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Several Punjab departments publish scheme rules only as PDFs, so the extraction script had to send
+    PDFs to Claude as documents instead of skipping them.
+  \item Some Punjab government servers use an old TLS setup, and fetching their pages failed until I allowed
+    legacy renegotiation (certificates are still checked).
+  \item Some rules don't fit the fields, such as an old age pension at 58 for women and 65 for men. These went
+    into a notes field so the code never applies a wrong rule.
+  \item Neon's HTTP driver runs one SQL statement per query, so the migration script runs the schema one
+    statement at a time.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Extract and review the remaining 40 schemes, for about 70 in total.
+  \item Build the eligibility matching (match, rank and the next questions to ask) test-first.
+  \item Write a set of test personas and an evaluation that checks the matches.
+  \item Split the schemes into chunks, embed them with Gemini, and add search over them.
+\end{itemize}
+
+\reportend
+
+\end{document}
