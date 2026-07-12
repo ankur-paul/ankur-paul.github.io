@@ -1,5 +1,5 @@
 # T11 — Remaining ~40 schemes
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T07 · **Branch:** t11-extract-rest
 
 ## Goal
