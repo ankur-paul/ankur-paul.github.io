@@ -1,0 +1,134 @@
+{
+  "slug": "national-overseas-scholarship-sc",
+  "name": {
+    "en": "National Overseas Scholarship Scheme for SC etc. Candidates"
+  },
+  "level": "central",
+  "department": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment, Government of India",
+  "categories": [
+    "education"
+  ],
+  "summary": "A Central Sector scholarship that helps low-income students pursue Master's or Ph.D. courses abroad. It is meant for students from Scheduled Castes, Denotified, Nomadic and Semi-Nomadic Tribes, Landless Agricultural Labourers and Traditional Artisans. 125 fresh awards are given each selection year, subject to availability of funds.",
+  "benefits": "Annual Maintenance Allowance of 15,400 US Dollars (USA and other countries except UK) or 9,900 Great Britain Pounds (UK). Annual Contingency Allowance of 1,500 US Dollars (USA and other countries except UK) or 1,100 Great Britain Pounds (UK). Tuition fees, medical insurance premium (actual as charged) and visa fees (actual, in Indian Rupees). Incidental Journey Allowance and Equipment Allowance of 20 US Dollars each, or the equivalent in Indian Rupees. Economy-class air passage booked through authorised agents. Financial assistance runs for the sanctioned course duration or up to 3 years for a Master's degree and 4 years for a Ph.D., whichever is earlier. No assistance is provided for spouse or children. Awardees may supplement their allowances through Research/Teaching Assistantship.",
+  "eligibility": {
+    "age": {
+      "max": 35
+    },
+    "maxAnnualFamilyIncome": 800000,
+    "notes": "Target groups: Scheduled Castes, Denotified, Nomadic and Semi-Nomadic Tribes, Landless Agricultural Labourers and Traditional Artisans (slots: 115, 6 and 4 respectively out of 125). Landless agricultural labourer means an individual and family members who do not own any property, land or business and whose main livelihood is manual labour on agricultural land. Traditional artisans are individuals and families who earn their livelihood through traditional artisanal practices. 30% of awards are earmarked for women candidates. Age limit: guidelines say not more than 35 years on 1 April of the selection year, while the FAQ says below 35; the guidelines wording is used here. Income: guidelines say gross annual family income from all sources must not exceed Rs. 8 lakh for the last completed financial year (FY 2025-26 for selection year 2026-27); the FAQ says less than Rs. 8 lakh. Family for income purposes means the candidate, parents, siblings below 18 years, spouse and children below 18 years; for married women, income of in-laws, spouse and children below 18 years is counted. Income certificate must come from a Revenue Officer not below Tehsildar. If family income is above Rs. 2.5 lakh (Old Tax Regime) or Rs. 3.0 lakh (New Tax Regime), ITR acknowledgement is needed at the time of applying and full ITRs with the CPC intimation order before the final award letter. Education: at least 60% marks or equivalent grade in the qualifying exam (Bachelor's degree for Master's courses, Master's degree for Ph.D.); bachelor's level courses are not covered; all semester marksheets are needed or the application is rejected. Must hold an unconditional offer of admission from a foreign institution in the top 500 of the latest QS World University Rankings (second-round priority rules apply). Must submit Aadhaar. Not eligible: candidates already staying, studying or having completed studies abroad using any other scholarship or own funds; those already holding the qualification at the same level (Master's/Ph.D.); those on an F-1 visa for the USA (J-1 required); those applying for India-related culture, heritage, history or social studies topics. An award can be given only once, and not more than two children of the same parents are eligible (the second child is considered only if slots remain in the last cycle). Slots are capped at 10% per State; the State that issued the caste certificate is treated as the candidate's State. Employed candidates need a No Objection Certificate from the employer. FAQ states the course start date at the foreign university must be after the portal opening date, otherwise the application is ineligible. Eligible groups other than SC cannot be expressed in the fixed social-category list, so no social category filter is set. Punjab domicile is not required by the source."
+  },
+  "eligibilityText": "Objective: to facilitate low income students belonging to the Scheduled Castes, Denotified, Nomadic and Semi-Nomadic Tribes, Landless Agricultural Labourers and Traditional Artisans category to obtain higher education viz., Master degree or Ph.D. courses by studying abroad. Minimum Qualification: at least 60% marks or equivalent grade in the qualifying examination. In case of Ph.D courses, the qualifying exam would be Master's Degree and for Master's Degree courses, the qualifying examination would be Bachelor's Degree. Age: Not more than 35 (Thirty Five) years, as on first day of April for selection year. Income Ceiling: Gross annual family income from all sources shall not exceed Rs. 8.00 lakh per annum in the last completed financial year. The income certificate should be issued by a Revenue Officer not below the rank of Tehsildar. Family: the candidate applying for scholarship, his/her parents and siblings below the age of 18 years, his/her spouse and also children below the age of 18 years. In case of married women, income of the in-laws and her spouse and children below the age of 18 years will be considered. Not more than two children of the same parents/guardians will be eligible for scholarship under the scheme. Candidates having unconditional offer of admission to top 500 ranked foreign Institutes/Universities as per the latest available QS World University Rankings will be selected. Candidates already staying or studying or having completed studies abroad in any course by utilizing any other scholarship from Central Government, State Government, other agency, or through own funds are not eligible to apply under NOS. Bachelors Level courses in any discipline are not covered under the Scheme. 30% of the awards for each year shall be earmarked for women candidates.",
+  "documents": [
+    {
+      "name": "10th Board Certificate",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Caste Certificate",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Photo",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Scanned Signature",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Current address proof / permanent address proof (if different from current address)",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Qualifying Degree/Provisional Certificate",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Mark sheet of qualifying examination",
+      "note": "All semester marksheets are required; if only CGPA is given, a university-authenticated formula for converting CGPA to marks is required"
+    },
+    {
+      "name": "Valid document regarding admission in foreign university (application, registration or admission related document)",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Income documents of all family members",
+      "note": "Income certificate from a Revenue Officer not below the rank of Tehsildar, as per Clause 5 of the guidelines"
+    },
+    {
+      "name": "NOC from employer, if applicant is employed; Gap Certificate if there is a gap of more than 6 months after completing the qualifying degree",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Income Tax Return Acknowledgement document or copy of assessment order accepting the ITR filed",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Aadhar Card",
+      "note": "Required at application stage"
+    },
+    {
+      "name": "Attestation form",
+      "note": "After selection, on issue of the Provisional Award Letter"
+    },
+    {
+      "name": "Self Declaration/Undertaking regarding total annual family income",
+      "note": "After selection, on issue of the Provisional Award Letter"
+    },
+    {
+      "name": "Self declaration regarding any pending case/non-conviction of offence",
+      "note": "After selection, on issue of the Provisional Award Letter"
+    },
+    {
+      "name": "Copy of Passport",
+      "note": "After selection, on issue of the Provisional Award Letter"
+    },
+    {
+      "name": "Two bonds on at least Rs. 100 non-judicial stamp paper executed before a Notary Public for two sureties",
+      "note": "After verification of originals, for the Confirmation of Award Letter"
+    },
+    {
+      "name": "Solvency certificates for both sureties",
+      "note": "For the Confirmation of Award Letter"
+    },
+    {
+      "name": "Health certificate",
+      "note": "For the Confirmation of Award Letter"
+    },
+    {
+      "name": "Two copies of Passport and VISA",
+      "note": "For the Confirmation of Award Letter"
+    },
+    {
+      "name": "Undertaking/declaration on non-judicial stamp paper that the awardee has not acquired the qualification for which selected and has not obtained any other scholarship",
+      "note": "To be submitted on Rs. 10 non-judicial stamp paper sworn before a Notary Public"
+    },
+    {
+      "name": "Date on which the awardee wishes to undertake the air journey to join the foreign university",
+      "note": "For the Confirmation of Award Letter"
+    },
+    {
+      "name": "Complete ITR(s) of self and other family members with CPC intimation order under Section 143(1)",
+      "note": "Needed before the final award letter if gross family income is above Rs. 2.5 lakh (Old Tax Regime) or Rs. 3.0 lakh (New Tax Regime)"
+    }
+  ],
+  "steps": [
+    "Check that you meet the eligibility conditions and obtain an unconditional offer of admission from a top 500 QS-ranked foreign university for a Master's or Ph.D. course.",
+    "Apply online on the NOS portal (www.nosmsje.gov.in) when it opens: the first round in April/May for 40 days and the second round in September/October for 40 days. A further 4 days are given for corrections after each window.",
+    "Upload all documents listed in Annexure I with the application. Incomplete applications are rejected.",
+    "Your application is scrutinised and placed before the Selection-cum-Screening Committee. Merit is decided by the QS rank of the university that gave your offer, and results are published on the portal.",
+    "If selected, submit the documents required after the Provisional Award Letter, including the Aadhaar ID if not given earlier, and the ITRs with CPC order if applicable.",
+    "The admission offer is verified through the Indian Mission abroad, and a Confirmation of Award Letter is issued after original documents are verified in person at the Ministry.",
+    "Complete the bonds, solvency certificates and other formalities within six months of the Confirmation of Award Letter, arrange your visa, and join the university within one year or two intake deferrals, whichever is earlier, from the Provisional Award Letter.",
+    "Submit your joining report to the Indian Mission abroad so that assistance can be released after the Final Award Letter."
+  ],
+  "mode": "online",
+  "applyUrl": "http://nosmsje.gov.in/",
+  "sourceUrls": [
+    "https://www.dosje.gov.in/organisation/national-overseas-scholarship/",
+    "https://durwo6bhtjtqt.cloudfront.net/wp-content/uploads/2026/10/NOS-Scheme-guidelines-2026-27-Eng.pdf",
+    "https://durwo6bhtjtqt.cloudfront.net/wp-content/uploads/2026/11/FAQs-under-NOS.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

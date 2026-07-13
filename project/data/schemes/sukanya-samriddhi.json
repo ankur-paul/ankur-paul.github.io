@@ -1,0 +1,47 @@
+{
+  "slug": "sukanya-samriddhi",
+  "name": {
+    "en": "Sukanya Samriddhi Yojana"
+  },
+  "level": "central",
+  "department": "Ministry of Finance, Government of India (accounts at India Post offices and designated banks)",
+  "categories": [
+    "women_child"
+  ],
+  "summary": "Sukanya Samriddhi Yojana (SSY) is a small savings scheme of the Government of India, launched on 22 January 2015 under the Beti Bachao, Beti Padhao campaign. Parents or legal guardians open a savings account for their Indian girl child. It is meant to meet the education and marriage expenses of a girl child.",
+  "benefits": "Deposits earn interest at rates notified by the Government (currently 8.2% per annum), credited at the end of each financial year. The Government guarantees the principal and the interest. Minimum initial deposit is ₹250, later deposits are in multiples of ₹50 with at least ₹250 deposited in a financial year, and the annual cap is ₹1,50,000 (excess earns no interest and is returned). Deposits can be made for up to 15 years from account opening. Deposits qualify for tax benefits under Section 80C of the Income Tax Act, 1961. Up to 50% of the balance at the end of the preceding financial year can be withdrawn for education once the account holder turns 18 or passes the tenth standard, whichever is earlier. The account matures 21 years after opening and keeps earning Post Office Savings Account interest if not closed at maturity. The account can be transferred anywhere in India.",
+  "eligibility": {
+    "age": {
+      "max": 10
+    },
+    "gender": [
+      "female"
+    ],
+    "notes": "The account is for an Indian girl child and can be opened from her birth until she turns 10 years old. She must be a resident Indian from the time of opening the account until maturity or closure. Only one SSY account is permitted per girl child, and a family can open accounts for a maximum of two girl children. More than two accounts are allowed for twins or triplets, with an affidavit and the relevant birth certificates. The account is opened and managed by a parent or legal guardian until the girl turns 18. Premature closure is not permitted within the first five years. The source does not state any Punjab residence rule. Sources differ on documents: the January 2026 PIB note lists Aadhaar and PAN or Form 60, while the January 2025 PIB release lists identity proof and residence proof as per RBI KYC guidelines."
+  },
+  "eligibilityText": "Parents or legal guardians can open an account for their Indian girl child at any India Post office or branch of any Public Sector Bank and authorised Private Sector Banks (HDFC Bank, Axis Bank, ICICI Bank and IDBI Bank). The account may be opened anytime from the birth of the girl child until she attains the age of 10 years. Only one SSY account is permitted per girl child, and a family can open accounts for a maximum of two girl children. However, more than two accounts are allowed in cases of twins or triplets, subject to submission of an affidavit along with the relevant birth certificates. Any girl child who is a resident Indian from the time of opening the account till the time of maturity/closure is eligible for the scheme.",
+  "documents": [
+    {
+      "name": "Sukanya Samriddhi Account Opening Form",
+      "note": "Available at banks/post offices"
+    },
+    {
+      "name": "Birth certificate of girl child"
+    },
+    {
+      "name": "Aadhaar Number issued by the Unique Identification Authority of India"
+    },
+    {
+      "name": "Permanent Account Number or Form 60 as defined in the Income Tax Rules",
+      "note": "The earlier January 2025 PIB release instead lists identity proof and residence proof as per RBI KYC guidelines"
+    }
+  ],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2094807"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

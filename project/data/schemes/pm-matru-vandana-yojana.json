@@ -1,0 +1,63 @@
+{
+  "slug": "pm-matru-vandana-yojana",
+  "name": {
+    "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY)"
+  },
+  "level": "central",
+  "department": "Ministry of Women and Child Development, Government of India (implemented in Punjab through Anganwadi centres under the Punjab Department of Social Security, Women and Child Development)",
+  "categories": [
+    "women_child",
+    "health"
+  ],
+  "summary": "A maternity benefit scheme that gives cash support to pregnant and lactating women. It helps cover wage loss and improves health and nutrition for mother and child. It covers the first child, and the second child if it is a girl.",
+  "benefits": "₹5,000 for the first child in two instalments: ₹3,000 on registration of pregnancy and at least one ante-natal check-up within 6 months from the LMP date, and ₹2,000 after the child's birth is registered and the child has received the first cycle of BCG, OPV, DPT and Hepatitis-B (or equivalent). ₹6,000 in one instalment after the birth of a second child, if it is a girl. Janani Suraksha Yojana (JSY) incentives continue to be available, so on average a woman gets about ₹6,000 with JSY. A free meal through the local Anganwadi during pregnancy and for six months after childbirth is also envisaged. Money is paid by Direct Benefit Transfer to the woman's Aadhaar-seeded bank or post office account.",
+  "eligibility": {
+    "age": {
+      "min": 19,
+      "max": 55
+    },
+    "gender": [
+      "female"
+    ],
+    "notes": "Age: the Punjab Government release (June 2024) says women aged 19 and above. The PIB backgrounder (Aug 2025) says 18 years 7 months to 55 years. 19 is used as the minimum, with 55 as the maximum from PIB. The woman must meet at least one of these criteria: belongs to SC or ST; has 40% or more disability or full disability; holds a BPL ration card; is a PM-JAY (Ayushman Bharat) beneficiary; holds an e-Shram card; is a PM-Kisan Samman Nidhi beneficiary; holds a MGNREGA job card; has net family income below Rs. 8 lakh per year; is a pregnant or lactating Anganwadi worker, helper or ASHA; holds an NFSA ration card (PIB list only); or belongs to any other category notified by the Central Government. Because these are alternatives, no social category, income or disability limit is set above. Not entitled: pregnant women and lactating mothers in regular employment with the Central Government, a State Government or a public sector undertaking, or who receive similar benefits under any law. Benefit is for the first living child; the second child qualifies only if it is a girl, and registration during that pregnancy is mandatory. Benefits are given only on the basis of the woman's Aadhaar number (the form also allows an Aadhaar enrolment ID or alternate ID where Aadhaar is not yet available). Application timing differs between sources: the PIB backgrounder says apply within 90 days of pregnancy from LMP and 270 days from child birth (as recorded in the MCP card); the Mission Shakti guidelines (2022) say apply at any time but not later than 730 days of pregnancy, counted from the LMP date in the MCP card. Check with the Anganwadi centre. In case of miscarriage or still birth, the woman is treated as a fresh beneficiary in any future pregnancy."
+  },
+  "eligibilityText": "Pregnant women between 18 years 7 months to 55 years (PIB); women aged 19 and above (Punjab Government). Applicable to first child; second child only if it is a girl. Socially and economically disadvantaged sections are eligible: women belonging to scheduled castes and scheduled tribes; women who are partially (40%) or fully disabled (Divyang Jan); women holder of BPL ration card; women beneficiaries under Pradhan Mantri Jan Arogya Yojana (PMJAY) under Ayushman Bharat; women holding e-Shram card; women farmers who are beneficiaries under Kisan Samman Nidhi; women holding MGNREGA job card; women whose net family income is less than Rs. 8 lakh per annum; pregnant and lactating AWWs/AWHs/ASHAs; any other category as may be prescribed by the Central Government. All pregnant women and lactating mothers in regular employment with the central Government or State Government or public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force shall not be entitled to benefits under PMMVY. The benefit is available to a woman for the first two living children provided the second child is a girl. For availing benefits for second child, registration during the pregnancy shall be mandatory. Benefits can be availed only on the basis of the Aadhaar Number of Beneficiary.",
+  "documents": [
+    {
+      "name": "Mother and Child Protection (MCP) card",
+      "note": "Copy; shows LMP date and, for the second instalment, the child's first-cycle immunisation"
+    },
+    {
+      "name": "Aadhaar card",
+      "note": "If no Aadhaar yet, give the Aadhaar enrolment ID or slip with an alternate photo ID (for example voter ID, ration card, passport, driving licence, PAN card or MGNREGS job card)"
+    },
+    {
+      "name": "Bank or post office passbook page showing name, account number and bank name",
+      "note": "Account should be Aadhaar-seeded for payment"
+    },
+    {
+      "name": "Eligibility proof",
+      "note": "For example BPL card, caste certificate, disability certificate, or other proof for the category you qualify under"
+    },
+    {
+      "name": "Child birth registration or certificate",
+      "note": "Needed for the second instalment"
+    }
+  ],
+  "steps": [
+    "Register at your Anganwadi Centre or approved health facility. In Punjab, Anganwadi workers fill the application forms at Anganwadi centres. You can also apply online on the PMMVY portal, or through the UMANG platform.",
+    "Submit Form 1-A (registration and claim for first instalment) with a copy of the MCP card, your Aadhaar (or alternate ID), your mobile number and your bank or post office account details, with your written consent and signed undertaking.",
+    "If your account is not Aadhaar-seeded, or you have no Aadhaar, the Anganwadi worker, ASHA or ANM helps with account opening, Aadhaar seeding or Aadhaar enrolment.",
+    "After the birth, submit the claim form for the second instalment (Form 1-C) with the child's birth registration and the MCP card showing the first cycle of immunisation.",
+    "Payment is credited by Direct Benefit Transfer to your account, preferably within 30 days of a complete claim. Track status on the PMMVY portal or call the helpline 14408; you can also contact your Anganwadi Centre, Child Development Project Officer or District Programme Officer."
+  ],
+  "mode": "both",
+  "applyUrl": "https://pmmvy.wcd.gov.in/",
+  "sourceUrls": [
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/matru-vandana-yojana/",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025825619601.pdf",
+    "https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

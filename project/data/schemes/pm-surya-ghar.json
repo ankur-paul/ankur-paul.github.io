@@ -1,0 +1,36 @@
+{
+  "slug": "pm-surya-ghar",
+  "name": {
+    "en": "PM Surya Ghar: Muft Bijli Yojana"
+  },
+  "level": "central",
+  "department": "Ministry of New and Renewable Energy",
+  "categories": [
+    "housing_food"
+  ],
+  "summary": "A Government of India scheme that gives households a subsidy for installing solar panels on their rooftops, so they can get free electricity. It is for households that own a house with a suitable roof and have a valid electricity connection.",
+  "benefits": "Subsidy on rooftop solar installation, covering up to 40% of the cost of installing solar panels. By average monthly electricity consumption: 0-150 units (1-2 kW plant) gets Rs. 30,000 to Rs. 60,000; 150-300 units (2-3 kW) gets Rs. 60,000 to Rs. 78,000; above 300 units (above 3 kW) gets Rs. 78,000. Collateral-free, low-interest loans at around 7% interest are available for residential rooftop solar systems up to 3 kW. Households can earn extra income by selling surplus power to DISCOMs.",
+  "eligibility": {
+    "notes": "The household must be an Indian citizen. The household must own a house with a roof that is suitable for installing solar panels. The household must have a valid electricity connection. The household must not have availed any other subsidy for solar panels. The PSPCL page says solar applications with subsidy can only be made at the PM Surya Ghar National Portal."
+  },
+  "eligibilityText": "The household must be an Indian citizen. The household must own a house with a roof that is suitable for installing solar panels. The household must have a valid electricity connection. The household must not have availed any other subsidy for solar panels.",
+  "documents": [],
+  "steps": [
+    "Step 1: Visit the official website.",
+    "Step 2: Provide personal details for registration.",
+    "Step 3: Login with Consumer Number & Mobile Number.",
+    "Step 4: Apply for the Rooftop Solar as per the form.",
+    "Step 5: Fill out the online application form.",
+    "Step 6: Await DISCOM approval and then install the plant with a registered vendor.",
+    "Step 7: Once installation is over, submit the plant details and apply for net meter.",
+    "Step 8: After net meter installation and DISCOM inspection, obtain the commissioning certificate from the portal.",
+    "Step 9: Submit bank details and a cancelled cheque. Receive subsidy within 30 days."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024812373601.pdf",
+    "https://distribution.pspcl.in/returns/module.php?to=PSPCLRoofTopSolar"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

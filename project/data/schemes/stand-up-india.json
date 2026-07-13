@@ -1,0 +1,36 @@
+{
+  "slug": "stand-up-india",
+  "name": {
+    "en": "Stand-Up India Scheme"
+  },
+  "level": "central",
+  "department": "Department of Financial Services, Ministry of Finance, Government of India",
+  "categories": [
+    "jobs_loans",
+    "women_child"
+  ],
+  "summary": "Stand-Up India promotes entrepreneurship among women and Scheduled Caste (SC) and Scheduled Tribe (ST) entrepreneurs. It helps them get bank loans to set up new (greenfield) enterprises in manufacturing, services, trading or activities allied to agriculture. Loans are given through Scheduled Commercial Banks.",
+  "benefits": "Bank loan, either a composite loan (working capital and term loan) or a term loan, above Rs. 10 lakh and up to Rs. 1 crore (up to 85% of the project cost, per the latest Cabinet release; earlier sources say between Rs. 10 lakh and Rs. 1 crore). Credit guarantee coverage of 85% of the loan amount with a standard guarantee fee of 0.50% (Cabinet release). Repayment of up to seven years including a moratorium of 18 months. Margin money of up to 15% of the project cost, which can be provided in convergence with eligible Central/State Government schemes, while the borrower brings at least 10% of the project cost as own contribution. Collateral-free coverage through the Credit Guarantee Fund for Stand-Up India (CGFSI). Handholding support (training, mentorship, help filling loan applications) through a network of more than 8,000 agencies via the Stand-Up India portal.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "notes": "Open to SC and/or ST and/or women entrepreneurs; it is not restricted to one gender or one social category (women of any category, and SC/ST entrepreneurs, can apply). The source says 'above 18 years of age'. Loans are only for greenfield projects, meaning the beneficiary's first-time venture in manufacturing, services, trading or activities allied to agriculture. Crop loans and land improvement such as canals, irrigation and wells are excluded from agri-allied activities. For non-individual enterprises, at least 51% of the shareholding and controlling stake must be held by an SC/ST and/or woman entrepreneur. The borrower must not be in default to any bank or financial institution. The borrower must contribute at least 10% of the project cost. Source conflict: the 2023 PIB explainer says the scheme was extended till 2025, and the Department of Financial Services page says it runs up to 31.03.2025. The newer Cabinet release (11 Nov 2026) approves continuation up to 31.03.2031. The Cabinet release describes loans as 'above Rs. 10 lakh and up to Rs. 1 crore', while older sources say 'between Rs. 10 lakh and Rs. 1 crore'."
+  },
+  "eligibilityText": "SC/ST and/or women entrepreneurs, above 18 years of age. Loans under the scheme are available for only green field projects. Green field signifies, in this context, the first-time venture of the beneficiary in manufacturing, services or the trading sector and activities allied to agriculture. In case of non-individual enterprises, 51% of the shareholding and controlling stake should be held by either SC/ST and/or Women Entrepreneur. Borrowers should not be in default to any bank/financial institution.",
+  "documents": [],
+  "steps": [
+    "Apply directly at a branch of a Scheduled Commercial Bank.",
+    "Or apply online through the Stand-Up India portal (www.standupmitra.in); you can also apply for the loan on www.jansamarth.in.",
+    "Or apply through the Lead District Manager (LDM)."
+  ],
+  "mode": "both",
+  "applyUrl": "https://www.standupmitra.in/",
+  "sourceUrls": [
+    "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-stand-up-india-scheme/",
+    "https://financialservices.gov.in/index.php/stand-india-scheme-supi",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc202345178201.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

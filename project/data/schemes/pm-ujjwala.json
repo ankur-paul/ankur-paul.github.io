@@ -1,0 +1,73 @@
+{
+  "slug": "pm-ujjwala",
+  "name": {
+    "en": "Pradhan Mantri Ujjwala Yojana (PMUY)"
+  },
+  "level": "central",
+  "department": "Ministry of Petroleum and Natural Gas",
+  "categories": [
+    "housing_food",
+    "women_child"
+  ],
+  "summary": "PMUY gives deposit-free LPG connections to adult women from poor and deprived households that would otherwise cook with firewood, coal or cow-dung cakes. The connection is issued in the woman's name. It is a Government of India scheme run through the oil marketing companies and LPG distributors.",
+  "benefits": "A deposit-free LPG connection with no installation charges, covering a 14.2 kg or 5 kg cylinder, domestic pressure regulator, 1.2 m Suraksha hose pipe and DGCC booklet, plus a free first refill and a free stove (hotplate). The beneficiary pays nothing to the distributor for these. Government of India cash assistance is Rs. 1600 for a 14.2 kg connection or Rs. 1150 for a 5 kg connection. The Union Cabinet has approved a targeted subsidy of Rs. 300 per 14.2 kg cylinder for up to 9 refills per year (pro-rated for a 5 kg cylinder) for PMUY beneficiaries during FY 2025-26.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "gender": [
+      "female"
+    ],
+    "notes": "The applicant must be an adult woman (18 years or more), and the connection can only be issued in her name. A male member cannot apply, even if the household has no adult woman. The household must belong to at least one of these categories: SC households, ST households, Pradhan Mantri Awas Yojana (Gramin), Most Backward Classes, Antyodaya Anna Yojana (AAY), Tea and Ex-Tea Garden tribes, Forest Dwellers, people residing in Islands and River Islands, SECC households (AHL TIN), or a poor household as per the 14-point declaration. The household must not already have an LPG connection, including one in the name of any family member listed in the family composition document. A PNG connection holder cannot get a PMUY connection. An SC/ST applicant who cannot produce a caste certificate can still be enrolled if she meets the other criteria. Aadhaar of the applicant and of all adult family members listed in the ration card or family composition document is required, and biometric Aadhaar authentication (eKYC) is mandatory. Sources differ slightly: the FAQ says eligibility is based on a signed deprivation declaration and that there are no separate SC/ST/MBC/Forest Dweller categories under the current scheme, while the About page lists these categories. The newer PIB note says a self-declaration sufficed for most Ujjwala 2.0 cases. Check with your LPG distributor which applies to you."
+  },
+  "eligibilityText": "Adult woman belonging to any of the following categories: SC Households; ST Households; Pradhan Mantri Awas Yojana (Gramin); Most Backward Classes; Antyodaya Anna Yojana (AAY); Tea and Ex-Tea Garden tribes; Forest Dwellers; People residing in Islands and River Islands; SECC Households (AHL TIN); Poor Household as per 14-point declaration. Applicant must have attained 18 years of age. There should not be any other LPG connections in the same household.",
+  "documents": [
+    {
+      "name": "Application/KYC form in the standard format",
+      "note": "With recent photograph and signature of the applicant"
+    },
+    {
+      "name": "Aadhaar card of the applicant",
+      "note": "Proof of identity; also serves as proof of address if the connection is needed at the Aadhaar address"
+    },
+    {
+      "name": "Aadhaar cards of all adult family members listed in the ration card or family composition document"
+    },
+    {
+      "name": "Proof of address",
+      "note": "Needed only if the current address differs from the Aadhaar address; submit one document from the approved list in the KYC form"
+    },
+    {
+      "name": "Bank account details with passbook copy or cancelled cheque",
+      "note": "Used to transfer LPG subsidy through DBTL"
+    },
+    {
+      "name": "Latest ration card or other State/Central Government family composition document",
+      "note": "Where the State portal has updated family details, a self-signed printout from it can be submitted instead of a ration card"
+    },
+    {
+      "name": "Deprivation declaration in support of poor household, signed by the applicant, in the standard format"
+    },
+    {
+      "name": "Self-declaration in the standard format for proof of address and family composition",
+      "note": "Only for migrant applicants"
+    }
+  ],
+  "steps": [
+    "Check that you are an adult woman from an eligible household with no existing LPG connection in the household.",
+    "Apply online through the application form at https://pmuy.gov.in (no fee for self-submission), or visit a nearby CSC centre for help (a charge of Rs. 20 applies if submitted through a CSC).",
+    "Or apply offline by submitting the application directly to your nearest LPG distributorship of the oil marketing companies.",
+    "Submit the KYC form, deprivation declaration and the required documents.",
+    "Complete the pre-installation inspection at your premises and the biometric Aadhaar authentication (eKYC), carried out by the LPG distributor.",
+    "Receive the connection, first refill and stove free of cost. Check application status with the distributor or on toll-free number 1800 266 6696."
+  ],
+  "mode": "both",
+  "applyUrl": "https://pmuy.gov.in",
+  "sourceUrls": [
+    "https://pmuy.gov.in/about.html",
+    "https://pmuy.gov.in/faq.html",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc202588603301.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

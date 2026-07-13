@@ -1,0 +1,27 @@
+{
+  "slug": "ayushman-bharat-pm-jay",
+  "name": {
+    "en": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)"
+  },
+  "level": "central",
+  "department": "Ministry of Health and Family Welfare (National Health Authority); in Punjab run by the State Health Agency, Department of Health and Family Welfare",
+  "categories": [
+    "health"
+  ],
+  "summary": "AB PM-JAY is a Government of India health assurance scheme that gives cashless hospital cover for secondary and tertiary care to poor and vulnerable families, broadly the bottom 40% of the population. It has been expanded to cover senior citizens aged 70 and above regardless of income.",
+  "benefits": "Health cover of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation, cashless at the point of care, at empanelled public and private hospitals across India (portable across States/UTs). Covers up to 3 days of pre-hospitalisation and 15 days of post-hospitalisation expenses, including diagnostics and medicines, plus free drugs, food and lodging during hospital stay. Pre-existing conditions are covered from day one. No limit on family size, age or gender. The package covered 1,949 procedures across 27 specialties (Sept 2024 document); a revised package with 1,961 procedures is mentioned in a March 2025 PIB release. Senior citizens aged 70+ get a new distinct card: those already in AB PM-JAY families get an additional top-up of ₹5 lakh per year for their exclusive use; others get ₹5 lakh per year on a family basis.",
+  "eligibility": {
+    "notes": "The sources state no income, age, gender, caste, occupation or area limits for the main scheme (the PIB document says there are no restrictions on family size, age or gender). Families were initially identified from the Socio-Economic Caste Census (SECC) 2011 using 6 deprivation and 11 occupational criteria for rural and urban areas, and the beneficiary base was revised to 12 crore families in January 2022. States/UTs may use other databases to verify beneficiaries, and many have expanded the beneficiary base at their own cost, so whether a particular family is covered depends on being identified as a beneficiary. Since March 2024, ASHAs, Anganwadi Workers, Anganwadi Helpers and their families are also eligible. All senior citizens aged 70 and above are eligible irrespective of income or socio-economic status (approved by the Union Cabinet on 11 September 2024; the March 2025 PIB release gives 29 October 2024 as the date of expansion). Seniors already covered by CGHS, ECHS or Ayushman CAPF can choose to continue with that scheme or opt for AB PM-JAY; seniors with private health insurance or ESI can also avail AB PM-JAY. Punjab note: the State Health Agency page describes a separate state scheme, Mukh Mantri Sehat Yojana (MMSY), giving cashless treatment up to ₹10 lakh per family per year to all bona fide residents of Punjab with no income cap; its rules are different from AB PM-JAY and are not covered in this record."
+  },
+  "eligibilityText": "Prioritising the poorest 40% of the population based on the Socio-Economic Caste Census 2011. The eligibility criteria for the beneficiary families were initially identified from the Socio-Economic Caste Census (SECC) of 2011 on the basis of 6 deprivation and 11 occupational criteria across rural and urban areas respectively. PM-JAY imposes no restrictions on family size, age, or gender. In March 2024, the eligibility criteria under the scheme were expanded to include 37 lakh ASHAs, Anganwadi Workers and Anganwadi Helpers and their families. Free health coverage of up to ₹5 lakh per family for all senior citizens aged 70 and above, regardless of income.",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "sourceUrls": [
+    "https://sha.punjab.gov.in/shapunjab/about-us.php",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024923400001.pdf",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2116209"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

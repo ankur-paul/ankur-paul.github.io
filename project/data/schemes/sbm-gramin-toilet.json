@@ -1,0 +1,29 @@
+{
+  "slug": "sbm-gramin-toilet",
+  "name": {
+    "en": "Swachh Bharat Mission (Gramin) - Incentive for Individual Household Latrine (IHHL)"
+  },
+  "level": "central",
+  "department": "Department of Drinking Water and Sanitation, Ministry of Jal Shakti, Government of India",
+  "categories": [
+    "housing_food"
+  ],
+  "summary": "Swachh Bharat Mission (Gramin) is a Government of India rural sanitation programme. Under it, new eligible rural households get a financial incentive to build an individual household toilet. The aim is for everyone to use a toilet and for villages to stay Open Defecation Free.",
+  "benefits": "Incentive of Rs. 12,000 for construction of an Individual Household Latrine (IHHL) for each new eligible household. The source says this amount includes a water storage facility for hygiene, handwashing and cleanliness. It is an incentive to motivate households and is not a reimbursement of the toilet's cost. Any additional requirement may be borne by the beneficiary.",
+  "eligibility": {
+    "area": [
+      "rural"
+    ],
+    "notes": "Eligibility is based on household type, and a household qualifies if it is either BPL or one of the identified APL groups. The SBM(G) Phase II FAQ lists these groups: all Below Poverty Line (BPL) households; and identified Above Poverty Line (APL) households, which are Scheduled Castes/Scheduled Tribes, small and marginal farmers, landless labourers with homestead, households having a physically handicapped person, and women headed households. Only new eligible households get the incentive. Ineligible APL households are encouraged to build toilets from their own resources. Because these groups are alternatives, no single income, caste, gender or disability-percentage limit is set here. The sources give no age, income, landholding size or disability percentage limit. Phase II is stated to run from 2020-21 to 2024-25. The earlier Phase I FAQ described the same incentive for BPL and select APL households, with the amount split between Centre (Rs. 7,200) and State (Rs. 4,800)."
+  },
+  "eligibilityText": "Incentive of Rs.12,000/- for construction of IHHL will be continued for all new eligible households: 1. All Below Poverty Line (BPL) households 2. Identified Above Poverty Line (APL) households which include: a. Scheduled Castes/Scheduled Tribes b. Small and marginal farmers c. Landless labourers with homestead d. Households having physically handicapped person e. Women headed households. All new ineligible APL households will be encouraged to construct toilets from their own resources.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://swachhbharatmission.ddws.gov.in/faq",
+    "https://pib.gov.in/FactsheetDetails.aspx?Id=148579"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

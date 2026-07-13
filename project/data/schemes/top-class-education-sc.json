@@ -1,0 +1,50 @@
+{
+  "slug": "top-class-education-sc",
+  "name": {
+    "en": "Central Sector Scholarship of Top Class Education for SC Students"
+  },
+  "level": "central",
+  "department": "Department of Social Justice and Empowerment, Ministry of Social Justice and Empowerment",
+  "categories": [
+    "education"
+  ],
+  "summary": "A central scholarship that promotes quality education among Scheduled Caste (SC) students by giving financial support for studies beyond Class XII. It is for SC students admitted to notified institutions such as IITs, NITs, IIMs, AIIMS and NLUs, and awards are limited to the slots allotted to each institution.",
+  "benefits": "Full tuition fee and non-refundable charges (up to Rs.2 lakh per annum in private institutions), plus an Academic Allowance of Rs.86,000 in the first year and Rs.41,000 per year thereafter. The scholarship is paid by Direct Benefit Transfer (DBT) into the student's Aadhaar-seeded bank account.",
+  "eligibility": {
+    "socialCategory": [
+      "SC"
+    ],
+    "maxAnnualFamilyIncome": 800000,
+    "notes": "Student must be admitted to a full-time prescribed course (beyond Class XII) in a notified institution, subject to the slots allotted. Only first-year students admitted in the current academic year can apply for Fresh Scholarship. Scholarships are awarded on inter-se merit based on the course's admission criteria. If students tie for the last slot, the one with lower family income is preferred. 30 percent of slots are reserved for eligible SC girl students; unused reserved slots may go to eligible boys on merit. Benefit is limited to two siblings per family, and an affidavit is required. A student cannot simultaneously receive a similar scholarship from the Central or State Government. An Aadhaar-seeded bank account is mandatory. Students who do not get a slot may apply under the Post-Matric Scholarship Scheme if eligible."
+  },
+  "eligibilityText": "SC students with annual family income up to Rs.8.00 lakh, admitted in a full-time prescribed course in a notified institution, subject to the allotted slots. Only first-year students admitted during the current academic year are eligible for Fresh Scholarship.",
+  "documents": [
+    {
+      "name": "Valid SC Certificate"
+    },
+    {
+      "name": "Income Certificate",
+      "note": "Self-employed parents: certificate by a Revenue Officer not below Tehsildar. Salaried parents: employer certificate and Revenue Officer certificate for other income."
+    },
+    {
+      "name": "Aadhaar"
+    },
+    {
+      "name": "Aadhaar-seeded bank account details"
+    },
+    {
+      "name": "Admission details, admission rank and fee details as prescribed on NSP"
+    }
+  ],
+  "steps": [
+    "Submit the application online through the National Scholarship Portal (NSP).",
+    "The institute verifies the application and documents, ensures slot limits are followed, and forwards eligible applications on NSP. The last date for institute verification is 31 October every year or any other date notified by DBT Mission."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://www.dosje.gov.in/schemes-and-services/central-sector-scholarship-of-top-class-education-for-sc-students/",
+    "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018_FAQ.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

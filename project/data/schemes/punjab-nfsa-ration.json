@@ -1,0 +1,34 @@
+{
+  "slug": "punjab-nfsa-ration",
+  "name": {
+    "en": "Smart Ration Card Scheme"
+  },
+  "level": "state",
+  "department": "Government of Punjab (Food, Civil Supplies and Consumer Affairs; listed on the Punjab DBT portal)",
+  "categories": [
+    "housing_food"
+  ],
+  "summary": "The Smart Ration Card Scheme gives food grains to needy Punjab families who are selected through a digital scoring process. It covers households under the National Food Security Act (NFSA) ration system. A special drive was launched to issue 10 lakh new ration cards to the most deserving families.",
+  "benefits": "Wheat: 35 kg per family per month to AAY households, and 5 kg per member per month to others (PH). The DBT portal describes this as food grains at a subsidized price. The Chief Minister's launch press release says 5 kg of free wheat per member per month after e-KYC under the NFSA. New ration card beneficiaries also get a one-time 'Meri Rasoi' kit: 2 kg pulses, 2 kg sugar, 1 kg salt, 200 grams turmeric powder and one litre mustard oil. The Punjab Cabinet (23 Feb 2026) also cleared a food programme to give wheat, sugar, mustard oil and salt to NFSA families through the Public Distribution System from April.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 60000,
+    "notes": "The DBT portal says household income of less than 60,000 but does not state whether this is per year or per month; it is treated here as per year. Land limit: fertile land up to 2.5 acres or barren land up to 5 acres. Families were selected through digital data, impartial scoring criteria and door-to-door verification by the District Administration. Selected families are told by SMS, IVRS messages and letters. Every family member must complete e-KYC at the nearest ration depot or authorised dealer to get the full benefits and keep receiving free wheat. The sources differ on wheat: the DBT portal says subsidized price, and the press release says free wheat under the NFSA."
+  },
+  "eligibilityText": "Distribution of food grains at subsidized price to beneficiaries with household income of less than 60,000 and owning fertile land upto 2.5 acres or barren land upto 5 acres.",
+  "documents": [],
+  "steps": [
+    "Apply online or through a Sewa Kendra or Common Service Centre (CSC). Applications were taken in a special campaign launched in July.",
+    "The District Administration does door-to-door verification of applicants.",
+    "Families in the final beneficiary list are told by SMS on their registered mobile numbers, and also by IVRS messages and letters.",
+    "Check your application status by logging into the portal you applied through, using your application number.",
+    "Every family member visits the nearest ration depot or authorised dealer to complete e-KYC and get the benefits."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://dbt.punjab.gov.in/page/pagescheme/?sid=OA==",
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/cm-bhagwant-singh-mann-launches-smart-ration-card-scheme-to-benefit-10-lakh-beneficiaries/",
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/punjab-cabinet-led-by-cm-bhagwant-singh-mann-clears-landmark-punjab-govt-food-programme-to-provide-wheat-sugar-oil-salt-to-40-lakh-nfsa-families/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

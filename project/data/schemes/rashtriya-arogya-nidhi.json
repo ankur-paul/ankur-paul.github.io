@@ -1,0 +1,68 @@
+{
+  "slug": "rashtriya-arogya-nidhi",
+  "name": {
+    "en": "Rashtriya Arogya Nidhi (RAN)"
+  },
+  "level": "central",
+  "department": "Ministry of Health and Family Welfare",
+  "categories": [
+    "health"
+  ],
+  "summary": "Rashtriya Arogya Nidhi is a central sector umbrella scheme that gives one-time financial assistance to poor patients living below the State/UT wise threshold poverty line. It is for patients with life-threatening diseases relating to heart, kidney, liver, cancer, etc. who are treated at Super Specialty Government hospitals/institutes.",
+  "benefits": "One-time financial assistance for treatment. Under RAN the assistance is up to Rs. 15 lakhs. Under the Health Minister's Cancer Patient Fund it is up to Rs. 15 lakhs for cancer treatment at Regional Cancer Centres, Tertiary Care Cancer Centres and State Cancer Institutes. For specified rare diseases it is up to Rs. 20 lakhs. One source also mentions the Health Minister's Discretionary Grant (HMDG) of up to Rs. 1.25 lakhs.",
+  "eligibility": {
+    "bpl": true,
+    "notes": "Patient must live below the State/UT wise threshold poverty line and have a life-threatening disease relating to heart, kidney, liver, cancer, etc. Treatment must be at a Government hospital/institute with super specialty facilities (cancer treatment at Regional Cancer Centres, Tertiary Care Cancer Centres or State Cancer Institutes under the cancer fund). Assistance is one-time. It is for diseases/treatment not covered under PM-JAY Ayushman Bharat. PM-JAY beneficiaries based on the SECC database are covered for treatment not included in PM-JAY. NFSA beneficiaries with an AAY Ration Card or PHH Ration Card are eligible. Source conflict: the PIB release (July 2023) lists three components (RAN, Health Minister's Cancer Patient Fund, rare diseases), while the AIIMS Bhubaneswar page lists two (RAN and Health Minister's Discretionary Grant)."
+  },
+  "eligibilityText": "Poor patients living below State/UT wise threshold poverty line and suffering from life threatening diseases relating to heart, kidney, liver, cancer, etc. for treatment at any of Super Specialty Government hospitals/institutes. PM-JAY beneficiaries based on the SECC database (for treatment not included in PM-JAY Ayushman Bharat). NFSA beneficiaries having AAY Ration Card & PHH Ration Card are eligible under this scheme.",
+  "documents": [
+    {
+      "name": "Ration card",
+      "note": "Online application"
+    },
+    {
+      "name": "Aadhaar Card",
+      "note": "Online application"
+    },
+    {
+      "name": "Filled-in application form",
+      "note": "Online application"
+    },
+    {
+      "name": "All investigation reports",
+      "note": "Online application"
+    },
+    {
+      "name": "Low Income Certificate of the family from all sources",
+      "note": "Manual application"
+    },
+    {
+      "name": "Translated copy of Ration Card in Hindi/English, if it is in regional language",
+      "note": "Manual application"
+    },
+    {
+      "name": "Copy of Aadhaar Card",
+      "note": "Manual application"
+    },
+    {
+      "name": "Filled-in application form along with Hospital Estimation",
+      "note": "Manual application"
+    }
+  ],
+  "steps": [
+    "Online: Ayushman Mitra verifies the patient's details and eligibility through the BIS portal. Once eligible, a token number is generated and automatically forwarded to the Nodal Officer's ID.",
+    "Online: The Nodal Officer forwards the application to the Inhouse Technical Committee for approval.",
+    "Online: After Technical Committee approval it goes to the Medical Superintendent, and after the Medical Superintendent's approval to the Financial Advisor for final approval.",
+    "Online: Once the Financial Advisor approves, treatment can be started.",
+    "Manual: The patient submits the filled-in application form along with Hospital Estimation at the Medical Superintendent's office.",
+    "Manual: After the Medical Superintendent countersigns, the Nodal Officer (RAN) sends the application to the Ministry for approval.",
+    "Manual: Once approved, the sanction order comes to the hospital with a copy to the applicant stating the amount and validity period. The patient may then incur the expenditure and apply for reimbursement at the hospital within the validity period."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1941461",
+    "https://aiimsbhubaneswar.nic.in/schemes/umbrella-scheme-rashtriya-arogya-nidhi-ran/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

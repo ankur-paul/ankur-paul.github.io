@@ -1,0 +1,48 @@
+{
+  "slug": "punjab-mawan-dheeyan-satkar-yojana",
+  "name": {
+    "en": "Mukh Mantri Mawan Dheeyan Satkar Yojna"
+  },
+  "level": "state",
+  "department": "Department of Social Security, Women and Child Development, Government of Punjab",
+  "categories": [
+    "women_child"
+  ],
+  "summary": "A Punjab state scheme that gives monthly cash assistance directly to women's bank accounts through Direct Benefit Transfer. It is meant to give women independent financial security and covers around 97% of women in Punjab.",
+  "benefits": "₹1,000 per month to women in the General Category (all other women) and ₹1,500 per month to women from Scheduled Castes, transferred directly into the beneficiary's bank account (DBT). Existing social security pensioners continue to receive their pension in addition to the full benefit under this scheme.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "gender": [
+      "female"
+    ],
+    "punjabDomicile": true,
+    "notes": "Woman must be registered as a voter in Punjab and have a valid Aadhaar card reflecting Punjab residency along with a valid Voter ID issued by the Election Commission of India. There is no restriction on the number of eligible women in a family who can get the benefit. Women already receiving social security pensions (such as old-age or widow pension) still get the full benefit under this scheme in addition to their pension. Amount depends on category: ₹1,500 per month for Scheduled Caste women, ₹1,000 per month for all other women."
+  },
+  "eligibilityText": "Women aged 18 years or above, registered as a voter in Punjab and possessing a valid Aadhaar card reflecting Punjab residency along with a valid Voter ID issued by the Election Commission of India, shall be eligible to be enrolled as a beneficiary under the scheme. There will be no restriction on the number of eligible women in a family who may avail benefits under the scheme, and existing social security pensioners will also continue to receive full financial benefits under this scheme in addition to their pensions.",
+  "documents": [
+    {
+      "name": "Aadhaar card reflecting Punjab residency"
+    },
+    {
+      "name": "Voter ID issued by the Election Commission of India"
+    },
+    {
+      "name": "Bank account",
+      "note": "Benefit is transferred directly into the beneficiary's bank account; the government will help women activate bank accounts if needed."
+    }
+  ],
+  "steps": [
+    "Go to the nearest Anganwadi centre to complete the registration formalities (as described by beneficiaries in the July 2026 press release).",
+    "Get help from family members or from the government's outreach and enrolment support with documentation, activating the bank account and registration, if needed."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/cm-bhagwant-singh-mann-led-punjab-cabinet-clears-mukh-mantri-mawan-dheeyan-satkar-yojna-over-97-women-to-receive-10001500-monthly/",
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/over-3722-crore-directly-transferred-to-women-beneficiaries-under-mukh-mantri-mawan-dheeyan-satkar-yojna-through-dbt-dr-baljit-kaur/",
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/bhagwant-mann-govts-mawan-dheeyan-satkar-yojana-empowers-women-even-beyond-100-years-of-age/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "nmmss",
+  "name": {
+    "en": "National Means-cum-Merit Scholarship Scheme (NMMSS)"
+  },
+  "level": "central",
+  "department": "Ministry of Education, Government of India",
+  "categories": [
+    "education"
+  ],
+  "summary": "NMMSS supports meritorious students from economically weaker sections so they continue their education beyond Class VIII up to Class XII. Fresh scholarships go to eligible Class IX students who qualify in the selection examination held by the State/UT Government. Students study in state government, government-aided or local body schools.",
+  "benefits": "₹12,000 per annum, transferred directly to the student's bank account through DBT. The scholarship is continued from Classes X to XII through renewal, subject to the prescribed academic requirements.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 350000,
+    "notes": "Student must be studying in a Government, Government-aided or local body school. To appear in the selection test, the student must have scored at least 55% marks or equivalent grade in the Class VII examination (relaxed by 5 percentage points for SC/ST students). Fresh scholarships are for Class IX students who qualify in the selection examination conducted by the State/UT Government. Renewal for Classes X to XII is subject to the prescribed academic requirements. Students of any community can apply. The income limit applies to parental income from all sources. Applications must be verified at school/institute level and then at domicile district level; a rejected application gets no scholarship. For 2026-27 the last date to apply was extended to October 31, 2026 (school verification by November 15, 2026 and district verification by November 30, 2026)."
+  },
+  "eligibilityText": "Students belonging to any community studying in Government, Government-aided or local body schools and fulfilling the Scheme guidelines are eligible to apply for the scholarship. Students whose parental income from all sources is not more than Rs. 3,50,000/- per annum are eligible to avail the scholarship. The students must have scored minimum of 55% marks or equivalent grade in Class VII examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",
+  "documents": [
+    {
+      "name": "Income Certificate of Parent/Guardian",
+      "note": "Issued by the Competent Authority in the State/UT. Given to the school/institute for verification of a fresh application; not uploaded on the portal."
+    },
+    {
+      "name": "Caste Certificate",
+      "note": "Given to the school/institute for verification of a fresh application; not uploaded on the portal."
+    }
+  ],
+  "steps": [
+    "Complete the One-Time Registration (OTR) on the National Scholarship Portal (NSP).",
+    "Apply for fresh or renewal scholarship online on the National Scholarship Portal (NSP) at www.scholarships.gov.in. No documents need to be uploaded.",
+    "Fill in the application form (fields marked with a red asterisk are mandatory). You can use 'Save Draft' and edit until you click 'Submit'.",
+    "Enter the bank IFSC code and savings account number correctly. Link the account with Aadhaar and keep it active until the scholarship is paid.",
+    "Submit the application. An Application ID is sent by SMS; keep it for renewal in later years.",
+    "Give the Income Certificate and Caste Certificate to the school/institute for verification of your online application.",
+    "The application is verified at school/institute level and then at domicile district level within the timeline on NSP.",
+    "Check your application status under 'Student Login' > 'Check Your Status'."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2317657",
+    "https://Scholarships.Gov.In/public/schemeGuidelines/NMMSS_FAQ.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

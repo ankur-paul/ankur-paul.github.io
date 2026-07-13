@@ -1,0 +1,32 @@
+{
+  "slug": "janani-suraksha-yojana",
+  "name": {
+    "en": "Janani Suraksha Yojana"
+  },
+  "level": "central",
+  "department": "National Health Mission, Ministry of Health & Family Welfare, Government of India (implemented in Punjab through the Department of Health & Family Welfare, Punjab)",
+  "categories": [
+    "women_child",
+    "health"
+  ],
+  "summary": "Janani Suraksha Yojana (JSY) is a centrally sponsored safe motherhood scheme under the National Health Mission. It gives cash assistance to poor pregnant women who deliver in government health institutions, to reduce maternal and newborn deaths. ASHA workers link pregnant women with the health system.",
+  "benefits": "Punjab Health Department manual: an incentive of Rs. 700 to pregnant women with less than 2 children for ante natal care and delivery in a Govt. institution, residing in a rural area. NHM page, for High Performing States (states not named as Low Performing States): mother's package of Rs. 700 in rural areas and Rs. 600 in urban areas. A separate ASHA package is paid for the ASHA's work: Rs. 600 in rural areas (Rs. 300 for ANC component and Rs. 300 for facilitating institutional delivery) and Rs. 400 in urban areas (Rs. 200 for ANC component and Rs. 200 for facilitating institutional delivery). The total package is Rs. 1300 rural and Rs. 1000 urban.",
+  "eligibility": {
+    "gender": [
+      "female"
+    ],
+    "bpl": true,
+    "maxLandholdingAcres": 0,
+    "notes": "PLACEHOLDER"
+  },
+  "eligibilityText": "PLACEHOLDER",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=841&lid=309",
+    "https://health.punjab.gov.in/sites/default/files/manual12_The%20manner%20of%20execution%20of%20subsidy%20programmes%2Cincluding%20the%20amounts%20allocated%20and%20the%20d.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

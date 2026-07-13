@@ -1,0 +1,29 @@
+{
+  "slug": "punjab-free-bus-travel-women",
+  "name": {
+    "en": "Free Bus Travel for Women in Punjab"
+  },
+  "level": "state",
+  "department": "Director State Transport, Government of Punjab (Punjab Roadways / Punbus and PRTC)",
+  "categories": [
+    "women_child"
+  ],
+  "summary": "Women in Punjab can travel free in ordinary buses of Punjab Roadways/Punbus and PRTC. The facility was introduced by the Government of Punjab from 1 April 2021 for all women in the Punjab area.",
+  "benefits": "Free travel in ordinary buses of Punjab Roadways/Punbus and PRTC for all women in Punjab.",
+  "eligibility": {
+    "gender": [
+      "female"
+    ],
+    "notes": "The source says free travel is for all women in the Punjab area and applies to ordinary buses. It states no age, income, category or other limits. The Director State Transport page gives the start date as 01-04-2021, while a 2024 press release speaks of the Mann government's spending over 28 months from March 2022; the sources do not explain this difference. Separately, persons with disability of more than 40% can travel at 50% of the normal fare, on producing a card issued by the district CMO certifying the percentage of disability."
+  },
+  "eligibilityText": "From 01-04-2021 free traveling in ordinary buses for all women in Punjab area.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://punjabroadways.punjab.gov.in/en/concessional-services/",
+    "https://ipr.punjab.gov.in/en/press-releases/hq-press-releases/free-bus-travel-facility-for-women/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

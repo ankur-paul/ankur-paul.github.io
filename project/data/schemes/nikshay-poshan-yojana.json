@@ -1,0 +1,27 @@
+{
+  "slug": "nikshay-poshan-yojana",
+  "name": {
+    "en": "Ni-kshay Poshan Yojana (Nutritional Support to TB patients)"
+  },
+  "level": "central",
+  "department": "Ministry of Health & Family Welfare (Central TB Division), Government of India",
+  "categories": [
+    "health"
+  ],
+  "summary": "Ni-kshay Poshan Yojana gives nutritional support to TB patients while they are on anti-TB treatment. It is a centrally sponsored scheme under the National Health Mission and runs in all States and UTs. All notified TB patients are beneficiaries.",
+  "benefits": "Rs. 1,000 per month per patient for the entire duration of treatment (raised from Rs. 500 per month, as announced on 7 October 2024). The 2024 press release says TB patients will now receive nutritional support of Rs. 3,000 to Rs. 6,000. Support is paid through Direct Benefit Transfer, preferably into Aadhaar-enabled bank accounts, or given in kind as a food basket. Patients with BMI below 18.5 at diagnosis are also to get Energy Dense Nutritional Supplementation for the first two months of treatment. Payments are made in instalments on notification and at follow-up points.",
+  "eligibility": {
+    "notes": "The patient must be registered/notified on the Ni-kshay portal, whether treated in the public or private sector. The older scheme document covers TB patients notified on or after 1 April 2018, and existing patients under treatment on 1 April 2018 whose remaining treatment was at least one month (only full remaining months were paid). For children without bank accounts, money goes to the parent's or guardian's account. Patients without a bank account or Aadhaar number are helped by health staff to open an account (preferably under Jan Dhan) and enrol for Aadhaar. Rate conflict: the older Central TB Division scheme document gives Rs. 500 per month, while the PIB press release of 7 October 2024 raises it to Rs. 1,000 per month, so the newer rate is used here. The press release says Energy Dense Nutritional Supplementation is for patients with BMI below 18.5 kg/m2 at diagnosis. Some states give support in kind as a food basket instead of cash."
+  },
+  "eligibilityText": "All notified TB patients are beneficiaries of the scheme. All TB patients notified on or after 1st April 2018 including all existing TB patients under treatment are eligible to receive incentives. The patient must be registered/notified on the NIKSHAY portal.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2062928",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026324833001.pdf",
+    "https://tbcindia.mohfw.gov.in/wp-content/uploads/2023/05/6851513623Nutrition-support-DBT-Scheme-details.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

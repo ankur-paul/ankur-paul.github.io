@@ -1,0 +1,66 @@
+{
+  "slug": "pmegp",
+  "name": {
+    "en": "Prime Minister's Employment Generation Programme (PMEGP)"
+  },
+  "level": "central",
+  "department": "Ministry of Micro, Small and Medium Enterprises (implemented by Khadi and Village Industries Commission, State KVIC Directorates, State KVIBs, District Industries Centres and banks)",
+  "categories": [
+    "jobs_loans"
+  ],
+  "summary": "PMEGP is a credit-linked subsidy scheme that helps people set up new micro enterprises in rural and urban areas. It gives a government subsidy (margin money) on a bank loan. It is meant for individuals, including unemployed youth and traditional artisans, who want to start self-employment ventures.",
+  "benefits": "Margin money (subsidy) on the project cost for a new unit, with the applicant contributing the rest. General Category: beneficiary contributes 10%; subsidy is 15% of project cost in urban areas and 25% in rural areas. Special Category (SC/ST/OBC/Minorities/Women/Ex-servicemen/Physically handicapped/NER/Hill and Border areas etc.): beneficiary contributes 5%; subsidy is 25% in urban areas and 35% in rural areas. The 2025 PIB factsheet also lists Transgenders and Aspirational Districts in the Special Category. Maximum project cost admissible for subsidy is Rs. 50 lakh for manufacturing and Rs. 20 lakh for business/service sector. Banks sanction 90% of project cost (General) or 95% (Special) as term loan and working capital. Repayment ranges from 3 to 7 years after an initial moratorium. For a 2nd loan to upgrade an existing PMEGP/REGP/MUDRA unit: beneficiary contributes 10% and the subsidy is 15% (20% for NER and Hill States). Maximum cost admissible for upgradation is Rs. 1 crore for manufacturing (maximum subsidy Rs. 15 lakh, or Rs. 20 lakh for NER and Hill states) and Rs. 25 lakh for business/service (maximum subsidy Rs. 3.75 lakh, or Rs. 5 lakh for NER and Hill states). Applicants who need training can get a free 2-day Entrepreneurship Development Programme (EDP) training, per the PIB factsheet.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "notes": "The source says 'any individual, above 18 years of age'. There is no income ceiling. For projects costing above Rs. 10 lakh in manufacturing or above Rs. 5 lakh in business/service, the applicant must be at least VIII standard pass. Only new projects sanctioned specifically under PMEGP get assistance. Existing units (under PMRY, REGP or any other Government of India or State Government scheme) and units that have already availed a government subsidy under any other scheme are not eligible. Projects without capital expenditure are not eligible. Only one person from one family can get assistance; 'family' means self and spouse. Cost of land cannot be included in the project cost. Activities on the negative list or prohibited by local authorities are not covered. Business/trading activities are allowed only in limited forms (for example outlets selling Khadi and village industry products, or retail outlets backed by manufacturing/service facilities). For a 2nd loan to upgrade an existing PMEGP/REGP/MUDRA unit: the subsidy claimed must have been adjusted after the 3-year lock-in period, the first loan must have been repaid in the stipulated time, and the unit must be profit making with good turnover and potential for growth. Applicants with at least 10 days (offline) or 60 hours (online) of EDP, skill development or vocational training need not repeat EDP training. Priority is given to persons affected by natural calamities in areas declared as disaster-affected. The Delhi KVIB source (older) lists the Special Category without Transgenders and Aspirational Districts, which the newer 2025 PIB factsheet adds; the newer list applies."
+  },
+  "eligibilityText": "Any individual, above 18 years of age. There will be no income ceiling for assistance for setting up projects under PMEGP. For setting up of project costing above Rs.10 lakh in the manufacturing sector and above Rs. 5.00 lakh in the business/service sector, the beneficiaries should possess at least VIII standard pass educational qualification. Assistance under the Scheme is available only for new projects sanctioned specifically under the PMEGP. Existing Units (under PMRY, REGP or any other scheme of Government of India or State Government) and the units that have already availed Government Subsidy under any other scheme of Government of India or State Government are not eligible. Projects without Capital Expenditure are not eligible for Financing under the scheme. Only one person from one family is eligible for obtaining financial assistance for setting up of projects under PMEGP. The 'Family' includes self and spouse. For upgradation of existing PMEGP/REGP/MUDRA units: Margin Money (Subsidy) claimed under PMEGP has to be successfully adjusted on the completion of lock in period of 3 years. First loan under PMEGP/MUDRA/REGP has to be successfully repaid in stipulated time. The unit is profit making with good turnover and having potential for further growth in turnover and profit with modernisation/upgrading the technology.",
+  "documents": [
+    {
+      "name": "Aadhaar number",
+      "note": "Mandatory and authenticated with the UIDAI database. If no Aadhaar has been assigned, furnish the Aadhaar enrolment number. Where Aadhaar has not been issued in certain areas (NER, J&K etc.), alternate identification such as PAN card is offered."
+    },
+    {
+      "name": "Photo"
+    },
+    {
+      "name": "Caste Certificate"
+    },
+    {
+      "name": "Special Category Certificate",
+      "note": "Wherever required"
+    },
+    {
+      "name": "Rural Area certificate"
+    },
+    {
+      "name": "Project Report"
+    },
+    {
+      "name": "Education / EDP / Skill Development training certificate"
+    },
+    {
+      "name": "Any other applicable document"
+    }
+  ],
+  "steps": [
+    "Apply only online through the PMEGP Portal run by KVIC; manual applications are not allowed.",
+    "Choose the separate online application form for setting up a new unit or for upgradation of an existing unit.",
+    "Register with your Aadhaar number (authenticated with UIDAI) and receive a User ID and Password on your registered mobile number to track your application.",
+    "Fill in all information in the application form on the portal.",
+    "Upload your photo and the required documents as per the eligibility criteria for the first and second tranche of assistance.",
+    "Check the self-assessed score generated from the information you filled in.",
+    "Make the final submission and get the unique Application ID.",
+    "Download and print the acknowledgment as proof of submission; the application and documents are electronically forwarded to the representatives of your preferred implementing agency.",
+    "The implementing agency appraises the proposal using the scoring model and forwards it to the bank; the bank sanctions the loan and the subsidy is routed through the bank to the beneficiary's account."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://www.pib.gov.in/FactsheetDetails.aspx?Id=149117",
+    "https://dkvib.delhi.gov.in/sites/default/files/2022-11/salient-features-of-revised-ppmegp.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

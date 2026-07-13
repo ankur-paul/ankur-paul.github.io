@@ -1,0 +1,26 @@
+{
+  "slug": "punjab-free-electricity",
+  "name": {
+    "en": "Punjab Free Electricity (Free Power to Domestic and Agricultural Pumpset Consumers)"
+  },
+  "level": "state",
+  "department": "Department of Power (Power Reforms Wing), Government of Punjab / Punjab State Power Corporation Limited (PSPCL)",
+  "categories": [
+    "housing_food",
+    "agriculture"
+  ],
+  "summary": "The Government of Punjab provides free or subsidised electricity to certain consumer categories in the state. Domestic consumers using electricity for residential purposes get a free monthly allowance of units, and agricultural pumpset consumers get free power.",
+  "benefits": "Domestic consumers (residential use only) get up to 600 units bi-monthly / 300 units monthly of free electricity, along with fixed charges, meter rental and Government levies/taxes. If consumption is above 600 units bi-monthly / 300 units monthly: (1) SC, Non-SC BPL, Backward Class (BC) and Freedom Fighter category consumers pay only for the units consumed in excess of 600 units bi-monthly / 300 units monthly, along with all fixed charges, meter rentals and Government levies/taxes. The excess is billed as per the applicable slabs of monthly tariff above 300 units. (2) All other domestic consumers pay energy charges for their entire consumption as per the applicable slabs of monthly tariff, along with fixed charges, meter rentals and Government levies/taxes. Free power is also provided to all Agricultural Pumpset (AP) consumers. Separately, the tariff table lists the first 2000 kWh as free for Sri Harmandir Sahib and Sri Durgiana Mandir.",
+  "eligibility": {
+    "notes": "The free units apply to domestic consumers using electricity for residential purposes only. SC, Non-SC BPL, Backward Class (BC) and Freedom Fighter category domestic consumers are treated differently from other domestic consumers if their consumption exceeds 600 units bi-monthly / 300 units monthly: they pay only for the excess units, while other domestic consumers pay for their entire consumption at slab rates. Free power is available to all Agricultural Pumpset (AP) consumers. The source does not describe any income, age or other limits."
+  },
+  "eligibilityText": "The State Government is committed to provide free/subsidized power to the various categories of consumers in the State as per below: a) Free power to all AP consumers; b) Upto 600 units bi-monthly/300 units monthly of free electricity alongwith fixed charges, meter rental and Government levies/taxes to all domestic consumers (using electricity for residential purpose only) belonging to Scheduled Caste (SC), Non-SC BPL, Backward Class (BC), Freedom Fighter category. In case, their consumption is more than 600 units bi-monthly/300 units monthly then they will pay only for the units consumed in excess of 600 units bi-monthly/300 units monthly along-with all fixed charges, meter rentals and Government levies/taxes. The electricity consumption in excess of 600 units bi-monthly/300 units monthly shall be billed as per the applicable slabs of monthly tariff above 300 units; c) Upto 600 units bi-monthly/300 units monthly of free electricity alongwith Fixed Charges, Meter rental and Government levies/taxes to all the domestic consumers (other than those mention in (b) above) using electricity for residential purpose only. In case their consumption is more than 600 units bi-monthly/300 units monthly, these consumers shall pay energy charges for their entire consumption as per applicable slabs of monthly tariff alongwith fixed charges, meter rentals Government levies/taxes.",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "sourceUrls": [
+    "https://docs.pspcl.in/docs/cecommercial2520250329183150228.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

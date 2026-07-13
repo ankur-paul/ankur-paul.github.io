@@ -1,0 +1,70 @@
+{
+  "slug": "pmay-urban",
+  "name": {
+    "en": "Pradhan Mantri Awas Yojana-Urban 2.0 (PMAY-U 2.0)"
+  },
+  "level": "central",
+  "department": "Ministry of Housing and Urban Affairs, Government of India",
+  "categories": [
+    "housing_food",
+    "jobs_loans"
+  ],
+  "summary": "PMAY-U 2.0 is a Government of India housing scheme for urban areas. It gives financial assistance to urban poor and middle-class families to construct, purchase or rent an affordable house. It is meant for EWS, LIG and MIG families living in urban areas who do not own a pucca house anywhere in India.",
+  "benefits": "Benefits depend on which of the four verticals you choose. (1) Beneficiary Led Construction (BLC): assistance to eligible EWS families to build a new house on their own land. Landless families may be given land rights (pattas) by the State. (2) Affordable Housing in Partnership (AHP): assistance to EWS families to own a house in a project built with public or private agencies. Private-sector projects give the assistance through Redeemable Housing Vouchers. (3) Affordable Rental Housing (ARH): rental housing for working women, industrial workers, urban migrants, the urban poor and other eligible EWS/LIG families. (4) Interest Subsidy Scheme (ISS): 4% interest subsidy on home loans up to ₹25 lakh for EWS/LIG/MIG families, paid in five yearly instalments, with a maximum subsidy of ₹1.80 lakh (actual release). The subsidy is on the first ₹8 lakh of the loan for a tenure of up to 12 years. For BLC and AHP the Central assistance for 'All other States' is ₹1.50 lakh per unit, with a State share of at least ₹1.00 lakh per unit, and the beneficiary pays the rest (minimum beneficiary share is 25% of house or project cost). Central assistance for BLC and AHP is released in three instalments of 40:40:20 linked to construction progress. A Technology Innovation Grant applies only to projects that use innovative construction technology.",
+  "eligibility": {
+    "maxAnnualFamilyIncome": 900000,
+    "area": [
+      "urban"
+    ],
+    "notes": "Income limits differ by vertical. BLC and AHP are for EWS households (annual income up to ₹3 lakh). ISS covers EWS up to ₹3 lakh, LIG ₹3 lakh to ₹6 lakh and MIG ₹6 lakh to ₹9 lakh. ARH is for EWS/LIG families. The ₹9 lakh figure is the highest limit, which applies to ISS only. States/UTs may redefine the EWS income limit with the Ministry's concurrence. The family (husband, wife, unmarried sons and/or unmarried daughters) must not own a pucca house in any part of India, in the name of any family member. A family that has been allotted a house under any Central, State/UT or Local Self Government housing scheme in the last 20 years is not eligible. Only one vertical can be availed. A family whose parents were given a pucca house under earlier housing schemes will be considered only after other eligible families. Houses sanctioned under PMAY-U that were curtailed by CSMC after 31.12.2023 will not be sanctioned again to those beneficiaries. Families with a pucca house in a rural area who migrated to the city are excluded. Beneficiaries may avail PMAY-G or PMAY-U 2.0 depending on their jurisdiction. Aadhaar or Aadhaar Virtual ID is needed for all eligible beneficiaries, including family members. BLC needs own land with ownership proof, or a land patta from the State. BLC houses must be 30-45 sqm carpet area and new construction only, with no enhancement, extension or renovation of an existing house. ISS needs loan up to ₹25 lakh, house value up to ₹35 lakh, carpet area up to 120 sqm and loan tenure of at least 5 years. ISS applies to home loans sanctioned and disbursed on or after 01.09.2024. ISS is not given for land purchase alone or for repairs and additions to an existing house. Houses built under the scheme must be in the name of the female head of the household or jointly with the male head and his wife (exceptions apply, for example widowers, unmarried, separated persons and transgender persons). A five-year lock-in applies and the house cannot be sold, transferred or rented out. Preference is given to widows, single women, persons with disabilities, senior citizens, transgenders, SC/ST, minorities and other weaker sections. Special focus groups are Safai Karmi, street vendors (PM SVANidhi), PM Vishwakarma artisans, Anganwadi workers, building and construction workers, and slum/chawl residents. States/UTs may fix a cut-off date for residence in the urban area. NRIs are not eligible (the scheme is for citizens of India)."
+  },
+  "eligibilityText": "The PMAY-U 2.0 scheme is open to families belonging to the Economically Weaker Section (EWS), Low Income Group (LIG), and Middle Income Group (MIG) segments who do not own a pucca house anywhere in the country. EWS households: Annual income up to ₹3 lakh. LIG households: Annual income from ₹3 lakh to ₹6 lakh. MIG households: Annual income from ₹6 lakh to ₹9 lakh. Families belonging to EWS/LIG/MIG category, living in urban areas, having no pucca house anywhere in the country, are eligible to purchase or construct a house under PMAY-U 2.0. The beneficiary who has been allotted house under any of the housing scheme of Central Government, State/UT Government and Local Self Government in last 20 years in urban or rural areas, shall not be eligible to seek benefit under PMAY-U 2.0. A beneficiary family will comprise of husband, wife, unmarried sons and/or unmarried daughters.",
+  "documents": [
+    {
+      "name": "Aadhaar card",
+      "note": "Aadhaar or Aadhaar Virtual ID is required for the applicant and family members."
+    },
+    {
+      "name": "Bank account details"
+    },
+    {
+      "name": "Undertaking/declaration of meeting eligibility criteria in the prescribed format",
+      "note": "Covers income, no pucca house in India, and no housing-scheme benefit in the last 20 years."
+    },
+    {
+      "name": "Land ownership documents",
+      "note": "Needed for Beneficiary Led Construction (BLC)."
+    },
+    {
+      "name": "Proof of identity (Aadhaar, PAN, voter ID, passport etc.)",
+      "note": "Listed in the FAQ for BLC; for ISS: Aadhaar and PAN."
+    },
+    {
+      "name": "Proof of address (ration card, utility bills etc.)"
+    },
+    {
+      "name": "Income certificate",
+      "note": "For ISS, self-certificate/affidavit is accepted as proof of income."
+    },
+    {
+      "name": "Affidavit stating the beneficiary does not own a pucca house",
+      "note": "Listed in the FAQ for BLC."
+    }
+  ],
+  "steps": [
+    "Check that your family meets the eligibility conditions (EWS/LIG/MIG income band, urban area, no pucca house in India, no housing-scheme benefit in the last 20 years).",
+    "Choose one of the four verticals (BLC, AHP, ARH or ISS), with the help of the Urban Local Body, the lending institution or the Unified Web Portal.",
+    "Submit the application in the defined format through the Unified Web Portal of PMAY-U 2.0, through a Common Service Centre (CSC), or by visiting your Urban Local Body/Municipality. For ISS, apply on the Unified Web Portal and give the details of your lending institution for the home loan.",
+    "Attach the required documents, such as Aadhaar, bank details, the eligibility undertaking and, for BLC, land ownership proof.",
+    "The Urban Local Body or lending institution verifies your eligibility, and the project or beneficiary list is approved by the State and Central committees (for BLC and AHP).",
+    "Central assistance for BLC is released in three instalments of 40:40:20 through Direct Benefit Transfer, linked to geo-tagged construction stages. For ISS, the subsidy is credited by the lending institution to your home loan account in five yearly instalments."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024810372701.pdf",
+    "https://pmaymis.gov.in/PMAYMIS2_2024/PmayFAQ.aspx",
+    "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}
