@@ -1,0 +1,76 @@
+{
+  "slug": "punjab-sc-finance-corporation-loans",
+  "name": {
+    "en": "Punjab SC Finance Corporation Loan Schemes (Direct Lending and NSFDC Schemes)"
+  },
+  "level": "state",
+  "department": "Punjab Scheduled Castes Land Development & Finance Corporation",
+  "categories": [
+    "jobs_loans",
+    "agriculture",
+    "education"
+  ],
+  "summary": "The Punjab Scheduled Castes Land Development & Finance Corporation gives loans directly, and through schemes with NSFDC, for the economic upliftment of Scheduled Caste people in Punjab. The NSFDC schemes cover small business, agriculture and allied activities, small scale industries and education loans. Handicapped people are also covered under the Direct Lending Scheme.",
+  "benefits": "Direct Lending Scheme: loan amount depends on the purpose of the unit, up to Rs. 10.00 lakh (Rs. 30.00 lakh for land purchase). Interest is 5% up to Rs. 50,000 of the loan and 8% above Rs. 50,000, with penal interest of 5% for delayed payment, non-repayment or violation of loan terms. Repayment is in bimonthly, quarterly or six-monthly instalments, with a maximum of 15 years for land purchase cases. Schemes with NSFDC: maximum Rs. 30.00 lakh for term loans. Education loans go up to Rs. 30.00 lakh for higher education in India and Rs. 40.00 lakh for higher education abroad, at 6.5% interest. NSFDC share is up to 90% of the unit cost. Service charge is 8% for loans up to Rs. 5.00 lakh, and interest is up to 10% for loans above Rs. 10.00 lakh. Backend subsidy: SC families with annual income up to Rs. 2.50 lakh are preferably proposed for a subsidy of 50% of the loan amount or Rs. 50,000, whichever is less.",
+  "eligibility": {
+    "age": {
+      "min": 18,
+      "max": 55
+    },
+    "socialCategory": [
+      "SC"
+    ],
+    "maxAnnualFamilyIncome": 300000,
+    "punjabDomicile": true,
+    "notes": "Age 18 to 55 and permanent residence in Punjab are stated for the Direct Lending Scheme; the NSFDC scheme page states no age limit. Sources conflict: the Direct Lending page gives age 18 to 55 and income limit Rs. 3.00 lakh, while the FAQ page gives age 18 to 50 (same for NSFDC schemes) and an income limit of Rs. 1.00 lakh with no income limit for the unemployed. For NSFDC schemes the FAQ says income below double the poverty line, while the scheme page says up to Rs. 3.00 lakh per annum for rural and urban areas. The scheme pages' figures are used here. The subsidy is preferably for families with annual income up to Rs. 2.50 lakh. The FAQ gives different subsidy details (50% or Rs. 10,000, whichever is less, and says there is no subsidy in the direct lending scheme), conflicting with the scheme pages. A handicapped person who is not Scheduled Caste is also eligible for a loan if they fulfil the conditions of the loan scheme (per FAQ). Security needed: immovable property free from encumbrance, or service surety for a permanent government employee; joint surety is accepted."
+  },
+  "eligibilityText": "Direct Lending Scheme: Any scheduled caste person between the age of 18 years to 55 years permanent resident in the State of Punjab is eligible to avail loan under this scheme. Under the schemes income limit would be Rs.3.00 lacs. Schemes in collaboration with NSFDC: Any SC person having an income upto Rs 3.00 lacs per annum for rural and urban areas is eligible under the schemes run in collaboration with NSFDC. Subsidy: Scheduled Castes having annual family income upto Rs. 2.50 lacs are preferably be proposed to provide backend subsidy @ 50% of loan amount or 50000/- whichever is less.",
+  "documents": [
+    {
+      "name": "Application form duly attested by competent authority"
+    },
+    {
+      "name": "Attested copy of S.C certificate",
+      "note": "Issued by S.D.M or Tehsildar"
+    },
+    {
+      "name": "Valuation certificate of property to be mortgaged"
+    },
+    {
+      "name": "Map of property"
+    },
+    {
+      "name": "Farad Zama Bandi"
+    },
+    {
+      "name": "Copy of registry",
+      "note": "If property is self purchased"
+    },
+    {
+      "name": "Affidavit regarding loan"
+    },
+    {
+      "name": "3 attested photographs"
+    },
+    {
+      "name": "Employer certificate, salary certificate and surety bond",
+      "note": "In case of service surety"
+    }
+  ],
+  "steps": [
+    "Get the prescribed application form, free of cost, from the District offices.",
+    "Submit the duly attested application to the District office.",
+    "The case is referred to the screening committee (under the chairmanship of ADC (D) for the Direct Lending Scheme) for scrutiny.",
+    "The case is sent to the Head Office for sanction.",
+    "After sanction, the case goes to the District office for execution of the Mortgage Deed.",
+    "After all formalities are complete, payment is made from the Head Office directly into the loanee's bank account through RTGS (Direct Lending Scheme)."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://pbscfc.punjab.gov.in/content/direct-lending-scheme",
+    "https://pbscfc.punjab.gov.in/content/schemes-in-collaboration-with-nsfdc",
+    "https://pbscfc.punjab.gov.in/faqs"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

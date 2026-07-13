@@ -1,0 +1,39 @@
+{
+  "slug": "ayushman-vay-vandana",
+  "name": {
+    "en": "Ayushman Vay Vandana Card (AB PM-JAY for senior citizens aged 70 and above)"
+  },
+  "level": "central",
+  "department": "Ministry of Health and Family Welfare",
+  "categories": [
+    "health"
+  ],
+  "summary": "The Ayushman Vay Vandana Card extends Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY) to all senior citizens aged 70 years and above. It gives free health cover for hospital treatment, whatever the person's income or socio-economic status.",
+  "benefits": "Free health cover of Rs 5 lakh per year for hospital treatment. Senior citizens aged 70 and above whose families are already covered under AB PM-JAY get an additional top-up cover of up to Rs 5 lakh per year for themselves, which they do not share with family members below 70. All other senior citizens aged 70 and above get cover of up to Rs 5 lakh per year on a family basis. The card offers treatment for around 2000 medical procedures and covers all pre-existing diseases from the first day, with no waiting period. Cashless treatment is available across 30,000+ hospitals.",
+  "eligibility": {
+    "age": {
+      "min": 70
+    },
+    "notes": "Open to all senior citizens aged 70 and above irrespective of income or socio-economic status; the source says there is no income limit. Senior citizens already availing benefits of other public health insurance schemes such as CGHS, ECHS or Ayushman CAPF must choose either their existing scheme or AB PM-JAY. Senior citizens covered by private health insurance or the Employees' State Insurance scheme are eligible for AB PM-JAY."
+  },
+  "eligibilityText": "All senior citizens of the age 70 years and above irrespective of their socio-economic status are eligible to avail the benefits of AB PM-JAY. Senior citizens of the age 70 years and above who are already availing benefits of other public health insurance schemes such as Central Government Health Scheme (CGHS), Ex-Servicemen Contributory Health Scheme (ECHS), Ayushman Central Armed Police Force (CAPF) may either choose their existing scheme or opt for AB PMJAY. Senior citizens of 70 years and above who are under private health insurance policies or Employees' State Insurance scheme are eligible to avail benefits under AB PM-JAY. This card is universal and there is no income limit, whether poor or middle class or upper class.",
+  "documents": [
+    {
+      "name": "Aadhaar card",
+      "note": "The source says to use the Aadhaar card to enroll."
+    }
+  ],
+  "steps": [
+    "Visit the nearest empanelled hospital for registration.",
+    "Or self-register by downloading the Ayushman app (from Google Play store) or visiting www.beneficiary.nha.gov.in.",
+    "To know more, call the toll-free number 14555 or give a missed call on 1800110770."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2053881",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2082288",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241118436001.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

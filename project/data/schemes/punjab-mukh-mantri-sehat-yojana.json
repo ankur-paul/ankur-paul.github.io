@@ -1,0 +1,46 @@
+{
+  "slug": "punjab-mukh-mantri-sehat-yojana",
+  "name": {
+    "en": "Mukh Mantri Sehat Yojana (MMSY)",
+    "pa": "ਮੁੱਖ ਮੰਤਰੀ ਸਿਹਤ ਯੋਜਨਾ"
+  },
+  "level": "state",
+  "department": "State Health Agency, Punjab (Department of Health and Family Welfare, Government of Punjab)",
+  "categories": [
+    "health"
+  ],
+  "summary": "Mukh Mantri Sehat Yojana is a Government of Punjab health scheme that gives cashless treatment to families in Punjab. It covers all bona fide residents of Punjab, including government employees and pensioners, with no income cap or exclusion criteria.",
+  "benefits": "Cashless treatment up to ₹10 lakh per family per year (earlier coverage was ₹5 lakh for specific categories only). Covers hospitalisation costs and pre- and post-hospitalisation expenses for secondary and tertiary care at empanelled public and private hospitals in Punjab. More than 2000 treatment packages are included under Health Benefit Package HBP 2.2. Beneficiaries receive an MMSY Sehat health card. Free Sehat Card generation. Grievance support and helpline: 104.",
+  "eligibility": {
+    "punjabDomicile": true,
+    "notes": "The scheme includes all bona fide residents of Punjab, including government employees and pensioners, with no income cap or exclusion criteria. The beneficiary, member or family should be a resident of Punjab and carry valid identity documents. Enrollment is done at CSCs using Aadhaar and Voter ID."
+  },
+  "eligibilityText": "MMSY includes all bona fide residents of Punjab, including government employees and pensioners, with no income cap or exclusion criteria. Beneficiary/member/family should be resident of Punjab and carry valid identity documents.",
+  "documents": [
+    {
+      "name": "Aadhaar",
+      "note": "Enrollment at CSCs is done using Aadhaar and Voter ID."
+    },
+    {
+      "name": "Voter ID",
+      "note": "Enrollment at CSCs is done using Aadhaar and Voter ID."
+    },
+    {
+      "name": "Valid identity documents of all family members",
+      "note": "Carry the documents of all members of the family to the CSC."
+    }
+  ],
+  "steps": [
+    "Visit your nearest CSC with necessary documents.",
+    "Take the documents of all family members. The beneficiary, member or family should be a resident of Punjab and carry valid identity documents.",
+    "You will get a confirmation message of your registration and benefits immediately by SMS.",
+    "Sehat Cards will be distributed within 2-3 weeks at your nearest CSC."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://sha.punjab.gov.in/",
+    "https://sha.punjab.gov.in/shapunjab/about-us.php"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

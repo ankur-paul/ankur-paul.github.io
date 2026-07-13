@@ -1,0 +1,54 @@
+{
+  "slug": "pm-vishwakarma",
+  "name": {
+    "en": "PM Vishwakarma Scheme"
+  },
+  "level": "central",
+  "department": "Ministry of Micro, Small and Medium Enterprises (jointly with the Ministry of Skill Development and Entrepreneurship and the Department of Financial Services, Ministry of Finance)",
+  "categories": [
+    "jobs_loans"
+  ],
+  "summary": "The Pradhan Mantri Vishwakarma Kaushal Samman Yojana gives end-to-end support to traditional artisans and craftspeople (Vishwakarmas) who work with their hands and tools. It offers recognition, skill training, modern tools, collateral-free credit, digital transaction incentives and marketing support.",
+  "benefits": "Recognition as Vishwakarma through a certificate and ID card. Skill verification followed by 5-7 days (40 hours) of Basic Training, with optional 15 days (120 hours) of Advanced Training, and a training stipend of Rs 500 per day. Toolkit incentive of Rs 15,000 (given as an e-voucher). Collateral-free Enterprise Development Loans: Rs 1 lakh first tranche (18 months repayment, after basic training is completed) and Rs 2 lakh second tranche (30 months repayment; needs the first tranche availed, a standard loan account, and either digital transactions adopted in business or advanced training undergone). Concessional interest of 5% charged to the beneficiary, with Government of India interest subvention of up to 8%, and credit guarantee fees borne by the Government of India. Incentive of Re 1 per digital transaction, up to a maximum of 100 transactions a month. Marketing support: quality certification, branding and promotion, e-commerce linkage (such as GeM), trade fairs, advertising and publicity.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "occupation": [
+      "Carpenter (Suthar)",
+      "Boat Maker",
+      "Armourer",
+      "Blacksmith (Lohar)",
+      "Hammer and Tool Kit Maker",
+      "Locksmith",
+      "Sculptor (Moortikar, Stone carver)",
+      "Stone Breaker",
+      "Goldsmith (Sunar)",
+      "Mason (Raajmistri)",
+      "Potter (Kumhaar)",
+      "Cobbler (Charmakar)/Shoesmith/Footwear Artisan",
+      "Basket/Mat/Broom Maker/Coir Weaver",
+      "Doll & Toy Maker (Traditional)",
+      "Barber (Naai)",
+      "Garland Maker (Malakaar)",
+      "Washerman (Dhobi)",
+      "Tailor (Darzi)",
+      "Fishing Net Maker"
+    ],
+    "notes": "Must be an artisan or craftsperson working with hands and tools in one of the family-based traditional trades listed under the scheme, in the unorganised sector on a self-employment basis. Must be engaged in the trade on the date of registration. Must not have taken loans under similar credit-based schemes of the Central or State Government for self-employment/business development (for example PMEGP, PM SVANidhi, Mudra) in the past 5 years. Registration and benefits are restricted to one member of a family; family means husband, wife and unmarried children. A person in government service and their family members are not eligible."
+  },
+  "eligibilityText": "An artisan or craftsperson working with hands and tools and engaged in one of the 18 family-based traditional trades mentioned in the scheme, in unorganized sector on self-employment basis, shall be eligible for registration under PM Vishwakarma. The minimum age of the beneficiary should be 18 years on the date of registration. The beneficiary should be engaged in the concerned trade on the date of registration and should not have availed loans under similar credit-based schemes of Central Government or State Government for self-employment/ business development, e.g. PMEGP, PM SVANidhi, Mudra, in the past 5 years. The registration and benefits under the Scheme shall be restricted to one member of the family. For availing benefits under the Scheme, a 'family' is defined as consisting of the husband, wife and unmarried children. A person in government service and their family members shall not be eligible under the Scheme.",
+  "documents": [],
+  "steps": [
+    "Common Service Centre (CSC) agents register artisans and craftspersons on the PM Vishwakarma portal.",
+    "Registration is done through Aadhaar authentication using biometrics."
+  ],
+  "mode": "online",
+  "applyUrl": "https://pmvishwakarma.gov.in/",
+  "sourceUrls": [
+    "https://pmvishwakarma.gov.in/",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025916638501.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "pmay-gramin",
+  "name": {
+    "en": "Pradhan Mantri Awaas Yojana-Gramin (PMAY-G)",
+    "hi": "प्रधान मंत्री आवास योजना-ग्रामीण"
+  },
+  "level": "central",
+  "department": "Ministry of Rural Development, Government of India",
+  "categories": [
+    "housing_food"
+  ],
+  "summary": "PMAY-G is the Government of India's rural housing scheme, launched on 1 April 2016, which aims to provide \"Housing for All\" in rural areas. It gives financial help to eligible rural houseless families and families living in kutcha or dilapidated houses to build pucca houses with basic amenities. Beneficiaries are identified from SECC 2011 and Awaas+ survey data.",
+  "benefits": "Financial assistance for house construction: ₹1,20,000 per house in plain areas and ₹1,30,000 per house in hilly states and difficult areas (North Eastern states, Himalayan states and difficult districts), paid directly into the beneficiary's Aadhaar-linked bank or post office account in instalments as construction milestones are approved. Minimum house size is 25 sq. m with a dedicated hygienic cooking area. Beneficiaries also get unskilled wage employment under MGNREGS for building the house (90/95 person-days), ₹12,000 for toilet construction through convergence with SBM-G or MGNREGS, and help to get piped drinking water, electricity and LPG connections through other government programmes. Optional low-interest bank loans of up to ₹70,000 are available for house enlargement or upgradation.",
+  "eligibility": {
+    "area": [
+      "rural"
+    ],
+    "notes": "Beneficiaries are identified from housing deprivation parameters and exclusion criteria under the Socio-Economic Caste Census (SECC) 2011, and from the Awaas+ surveys (a new Awaas+ 2024 survey is under way for 2024-29 with modified exclusion criteria). Draft lists are verified by the Gram Sabha, with an appeal process. Priority is given to houseless households and those living in dwellings with 0, 1 or 2 kutcha walls and a kutcha roof. The scheme prioritises landless beneficiaries; at least 60% of targets are earmarked for SC/ST households at national level; States should, to the extent possible, ensure 5% of beneficiaries are Persons with Disabilities. The official PMAY-G eligibility questionnaire asks about: homelessness, destitution/living on alms, manual scavenging, PVTG membership, released bonded labourers; owning a pucca house; living in a kutcha house or being houseless; an existing house with more than 2 rooms and a pucca roof; owning a motorised three/four-wheeler or mechanised agricultural equipment; a Kisan Credit Card with a limit of ₹50,000 or above; a Government employee in the household; a Government-registered non-agricultural enterprise; a member earning more than ₹15,000 per month; income tax or professional tax payers; irrigated land of 2.5 acres or more with at least 1 irrigation equipment; and unirrigated land of 5 acres or more. The source does not spell out the exact result rule for each answer, so check with the Gram Panchayat or Block Development Office. A MGNREGS job card number is mandatory to receive wage employment benefits for house construction. Source conflict: one source says 90/95 person-days (approximately ₹27,000) of MGNREGS employment, another says up to 95 person-days (over ₹20,000)."
+  },
+  "eligibilityText": "The identification of beneficiaries under PMAY-G is carried out on the basis of housing deprivation parameters and exclusion criteria prescribed under the Socio-Economic Caste Census (SECC) 2011. Priority is given to houseless households and those living in dwellings with 0, 1, or 2 kutcha walls and a kutcha roof. The lists generated from SECC data are verified by the respective Gram Sabhas, followed by an appellate process. Awaas+ surveys include eligible families who might have been left out of the SECC 2011 list; a new survey using the Awaas+ 2024 mobile app is being conducted for the next phase (2024-29) with modified exclusion criteria. The scheme prioritizes landless beneficiaries and mandates that a minimum of 60% of targets are earmarked for SC/ST households at National level; the States, to the extent possible, may ensure that 5% of beneficiaries at the State Level are from among Persons with Disabilities. PMAY-G provides direct financial grants to rural houseless families and households living in kutcha or dilapidated dwellings.",
+  "documents": [],
+  "steps": [
+    "Check eligibility using the 'Am I Eligible?' questionnaire on the PMAY-G website, based on AwaasPlus 2024 survey guidelines, revised exclusion norms and kutcha housing deprivation parameters.",
+    "If the questionnaire shows you meet the initial criteria, you are redirected to the official AwaasPlus self-survey portal. A self-survey facility is available in the Awaas+ 2024 app, and an assisted survey is done through pre-registered surveyors.",
+    "Track verification status and Permanent Wait List (PWL) inclusion in AwaasSoft using your registration details.",
+    "Track stage-wise house construction instalment payments and Fund Transfer Orders (FTO).",
+    "If your name is wrongly excluded or you notice ineligible entries, appeal to the Block Development Officer (BDO) or District Appellate Committee, or file a grievance on the CPGRAMS portal."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://pmayg.dord.gov.in/netiayHome/about.aspx",
+    "https://pmayg.dord.gov.in/netiayHome/questions.html",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025924644801.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

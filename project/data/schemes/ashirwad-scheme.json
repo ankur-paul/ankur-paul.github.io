@@ -1,0 +1,32 @@
+{
+  "slug": "ashirwad-scheme",
+  "name": {
+    "en": "Ashirwad Scheme",
+    "pa": "ਅਸ਼ੀਰਵਾਦ ਸਕੀਮ"
+  },
+  "level": "state",
+  "department": "Department of Social Justice, Empowerment & Minorities, Punjab",
+  "categories": [
+    "women_child"
+  ],
+  "summary": "Ashirwad (earlier called the Shagun scheme) gives financial assistance to families at the time of a daughter's marriage. It covers Scheduled Caste and Christian girls, Backward Classes girls, girls from economically weaker sections, and daughters of widows of any caste. Scheduled Caste widows and divorcees also get it at the time of their re-marriage.",
+  "benefits": "Financial assistance of Rs. 51,000 (with effect from 1-7-2021), paid directly into the beneficiary's bank account.",
+  "eligibility": {
+    "age": {
+      "min": 18
+    },
+    "maxAnnualFamilyIncome": 32790,
+    "punjabDomicile": true,
+    "notes": "The age rule is that the girl must be 18 years old or above. The scheme is for girls at the time of their marriage, and for Scheduled Caste widows/divorcees at the time of their re-marriage. The parents/guardians apply. Eligible groups are Scheduled Caste/Christian girls, Backward Classes/Castes girls, girls from economically weaker sections, and daughters of widows of any caste. The family's annual income from all sources must not exceed Rs. 32,790. Parents/guardians of the girl must be domiciled in Punjab. The assistance is limited to two girls of the concerned family. The application can be given before the fixed date of marriage or up to 60 days after the marriage. An older paragraph in the source says 30 days after marriage, but the newer rules say 60 days, so 60 days is used here. Since 28 January 2026, applications are accepted only through Sewa Kendras."
+  },
+  "eligibilityText": "Financial assistance of Rs. 51,000/- w.e.f. 1-7-2021 is given to Scheduled Castes/Christian girls, Backward Classes/Castes, Economically weaker sections girls, daughters of widows of any caste at the time of their marriage and Scheduled Castes widows/divorcees at the time of their re-marriage. The girl should be 18 years old or above. The annual income of the family from all sources does not exceed Rs. 32,790/-. Parents/guardians of the girl should be domicile of Punjab State. Application can be given before the fixed date of marriage or up to 60 days after the marriage by the applicant for getting financial assistance. The amount of shagun (now Ashirwad) is limited up to two girls of the concerned family under the scheme.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://ashirwad.punjab.gov.in/ashirwad/Public/pdf/ShagunSchemePdf.pdf",
+    "https://ashirwad.punjab.gov.in/ashirwad/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "mission-vatsalya-sponsorship",
+  "name": {
+    "en": "Mission Vatsalya – Sponsorship"
+  },
+  "level": "central",
+  "department": "Ministry of Women and Child Development (Government of India), delivered in Punjab through the Department of Social Security and Women & Child Development and the District Child Protection Unit",
+  "categories": [
+    "women_child",
+    "education",
+    "health"
+  ],
+  "summary": "Sponsorship under Mission Vatsalya gives monthly financial support to vulnerable families so a child in need of care and protection can stay with the family and keep studying. It covers education, nutrition and health needs. Children living in institutions can also be restored to families with sponsorship help.",
+  "benefits": "Central Mission Vatsalya guidelines (2022): a monthly grant of Rs. 4,000 per child for Sponsorship, Foster Care or After Care, provided to the state government. The money is credited monthly to a bank or Post Office account in the child's name, operated by the child's guardian, preferably the mother. The Punjab department page states financial assistance of Rs. 2,000 per month for up to 2 children in a family, for three years or until age 18, whichever is earlier. The guidelines say the sponsorship period is decided case by case by the Sponsorship and Foster Care Approval Committee.",
+  "eligibility": {
+    "notes": "The sources give different amounts for preventive sponsorship and the two figures could not be reconciled. The central guidelines (2022) say family income must not exceed Rs. 72,000 a year for rural areas and Rs. 96,000 a year for others. The Punjab department page says it must not exceed Rs. 24,000 a year for rural areas and Rs. 30,000 a year for urban areas. The income limit is stated only for preventive sponsorship. No income limit is stated for rehabilitative sponsorship (children in institutions restored to families), so no single income limit is set here. Preventive sponsorship targets children in extreme deprivation, judged on residential locality, social deprivation and occupation. The child must be in one of the listed situations: mother is a widow, divorced or abandoned by family; orphan living with extended family; parents with a life-threatening or terminal disease; parents incapacitated or unable to care for the child financially and physically; child in need of care and protection under the JJ Act 2015 (for example without home, victim of natural calamity, child labour, victim of child marriage, trafficked, HIV/AIDS affected, child with disabilities, missing or runaway, child beggar or street child, abused or exploited); or child covered under the PM CARES for Children Scheme. Support can run up to 18 years of age. Assistance is reviewed and suspended if a school-going child is irregular for more than 30 days in school attendance, except children with special needs. Assistance is discontinued if the child has to be institutionalised again. Punjab's page says up to 2 children per family. The Punjab domicile rule is not stated in the sources."
+  },
+  "eligibilityText": "Criteria for sponsorship (Mission Vatsalya guidelines): (1) Where mother is a widow or divorced or abandoned by family; (2) Where children are orphan and are living with the extended family; (3) Where parents are victims of life threatening/terminal disease; (4) Where parents are incapacitated or unable to take care of children both financially and physically; (5) Children in need of care and protection as per the JJ Act, 2015 namely without home, victim of any natural calamity, child labour, victim of child marriage, trafficked child, HIV/AIDS affected child, child with disabilities, missing or runaway child, child beggars or living on the street, tortured or abused or exploited children who require support and rehabilitation; (6) Children covered under the PM CARES For Children Scheme. Economic criteria for preventive sponsorship: children in conditions of extreme deprivation based on the proxy parameters of types of residential locality, social deprivation and occupation shall be selected, whose family income does not exceed Rs. 72,000/- per annum for rural areas, Rs. 96,000/- per annum for others. Punjab Department of Social Security and WCD page: Family income is not exceeding Rs. 30,000/- P.A. for urban areas and Rs. 24,000/- P.A. for rural areas.",
+  "documents": [
+    {
+      "name": "Application Form"
+    },
+    {
+      "name": "ID proof of child and family"
+    },
+    {
+      "name": "School certificate of the child"
+    },
+    {
+      "name": "Age proof of the child"
+    },
+    {
+      "name": "Income proof of the family"
+    }
+  ],
+  "steps": [
+    "The request for sponsorship support can be uploaded on the Mission Vatsalya portal by the District Child Protection Unit (DCPU) or the child's family. Families can also apply through the District Programme Officer or District Child Protection Officer.",
+    "The DCPU organises a meeting of the Sponsorship and Foster Care Approval Committee (SFCAC) in the first week of every quarter, or as needed, to consider the requests.",
+    "The Committee recommends eligible children to the District Magistrate through the DCPU. The District Magistrate approves based on the Child Welfare Committee's recommendation or refers the case for review.",
+    "The District Child Protection Officer opens an account in a scheduled bank or Post Office in the child's name, to be operated by the child's guardian, preferably the mother.",
+    "Once sanctioned, the amount is credited monthly to the child's account.",
+    "The DCPU supervises the child and family, including quarterly home and school visits, and the Committee reviews the case from time to time."
+  ],
+  "mode": "both",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/node/5667",
+    "https://missionvatsalya.wcd.gov.in/public/pdf/children-related-law/vatsalyaguideline.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

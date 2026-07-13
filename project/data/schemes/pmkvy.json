@@ -1,0 +1,48 @@
+{
+  "slug": "pmkvy",
+  "name": {
+    "en": "Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY 4.0)"
+  },
+  "level": "central",
+  "department": "Ministry of Skill Development and Entrepreneurship (MSDE), Government of India",
+  "categories": [
+    "jobs_loans",
+    "education"
+  ],
+  "summary": "PMKVY 4.0 is the Government of India's flagship skilling scheme, run by the Ministry of Skill Development and Entrepreneurship from FY 2022-2026. It offers free short-duration skill training and certification (Short-Term Training), skill certification for people who already have skills (Recognition of Prior Learning), and Special Projects for marginalized groups and difficult areas. It is meant for school/college dropouts, out-of-education and unemployed youth and others looking to skill, reskill or upskill.",
+  "benefits": "Free short-duration skill training through accredited training centres, with On-the-Job Training in applicable job roles. Every candidate gets an induction kit (T-shirt for male or jacket for female, and a bag). Assessment fees are paid under the scheme, and each candidate gets one free re-assessment chance. Candidates who pass get a QR code-based digital certificate (Digi-locker, download link or Skill India Digital profile) and one free printed copy from the training provider; certified candidates are graded A/B (also C at NSQF levels 1-3 in STT) and every certified candidate gets 1-year accidental insurance. STT courses are 300-600 hours (higher duration courses may be offered). RPL needs a minimum 30 hours classroom training (maximum 132 hours), with certification at 70% pass marks. Boarding, lodging and transport are provided to special groups (women and PwD) and special areas as per Common Norms; conveyance is permissible for women and PwD in non-residential training. PwD candidates get Rs. 5,000 for assistive devices, aids and appliances (paid to the training provider). Certified candidates are tracked for 1 year, get access to jobs, apprenticeships and entrepreneurship loans through Skill India Digital, and are linked to Rojgar Melas and Apprenticeship Melas.",
+  "eligibility": {
+    "age": {
+      "min": 15,
+      "max": 45
+    },
+    "notes": "Age 15-45 years applies to Short-Term Training and Special Projects; for Recognition of Prior Learning (RPL) the age group is 18-59 years, and age min/max shown here are for STT and Special Projects only. Must be an Indian national with valid Aadhaar and meet the eligibility criteria of the chosen job role (defined in the course curriculum). For RPL, prior experience in the job role for which certification is sought is required, as specified in the job role. Short-Term Training targets candidates looking for fresh skilling, reskilling/upskilling, out-of-education candidates, school/college dropouts or unemployed youth of Indian nationality. Special Projects target marginalized and vulnerable groups needing special attention or job roles with a focus on future skills. A candidate should not be enrolled again in the same job role they trained in earlier. A candidate may enrol not more than twice under PMKVY in the same sector (the second time only for a higher NSQF-aligned job role), or for fresh training in a different course, with a six-month gap between certification date of the first course and the batch start date of the next; pay-outs are given for a maximum of two job roles. More than 70% biometric attendance is required to appear in the assessment. Special attention is given to aspirational, backward, border, tribal and LWE-affected districts."
+  },
+  "eligibilityText": "Indian nationals possessing valid Aadhaar and fulfilling eligibility criteria of respective job role. In case of RPL, prior experience will be required in the job role for which RPL certification is being sought and as specified in the job role. Short Term Training target group: candidates looking for fresh skilling, re-skill/upskill, out-of-education candidates, School/college dropouts or unemployed youth of Indian nationality. Special Projects target group: marginalized, vulnerable groups, etc. requiring special attention or job-roles with focus on future skills. Recognition of Prior Learning target group: candidates with prior learning experience or skills and willing to get assessed and certified. Age group: Short Term Training 15-45 years; Special Projects 15-45 years; Recognition of Prior Learning 18-59 years. Geographical coverage: special attention to aspirational, backward, border, tribal and Left-Wing Extremism (LWE) affected districts, including skilling requirements for other countries.",
+  "documents": [
+    {
+      "name": "Aadhaar",
+      "note": "Valid Aadhaar is required; in exceptional cases for some Special Projects target groups (e.g. jail inmates) additional IDs may be permitted with approval of the PMKVY Executive Committee."
+    },
+    {
+      "name": "Proof of prior experience or supporting documentation for the job role",
+      "note": "Needed for Recognition of Prior Learning (RPL); the Sector Skill Council specifies the personal information and supporting documents for each job role."
+    }
+  ],
+  "steps": [
+    "Register on the Skill India Digital platform or the mobile app developed for the purpose.",
+    "Verify your profile through mobile-based OTP (eKYC).",
+    "Take online counselling on Skill India Digital to choose a suitable course and training centre.",
+    "Select the nearest training centre based on availability of your preferred job role and the quality of training infrastructure.",
+    "Attend training with daily biometric (AEBAS) attendance, and complete On-the-Job Training where applicable.",
+    "Appear for assessment by the Awarding Body/Assessment Agency after completing the course.",
+    "Receive your QR code-based digital certificate on successful completion."
+  ],
+  "mode": "online",
+  "sourceUrls": [
+    "https://www.psscive.ac.in/storage/uploads/documents/1700810327_OM%20dated%2022.11.2023%20+%20PMKVY%204.0%20guidelines.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291102"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

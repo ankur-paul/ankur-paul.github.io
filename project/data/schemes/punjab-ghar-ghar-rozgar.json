@@ -1,0 +1,53 @@
+{
+  "slug": "punjab-ghar-ghar-rozgar",
+  "name": {
+    "en": "Ghar Ghar Rozgar & Karobar Mission"
+  },
+  "level": "state",
+  "department": "Department of Employment Generation, Skill Development and Training, Government of Punjab (through the District Bureaus of Employment & Enterprises)",
+  "categories": [
+    "jobs_loans"
+  ],
+  "summary": "Under Punjab's Ghar Ghar Rozgar & Karobar Mission, each district has a District Bureau of Employment & Enterprises that works as a one-stop platform for jobs, skill training, self-employment and entrepreneurship. Aspirant youth can register with the Bureau to use its services.",
+  "benefits": "Free services through the District Bureau: registration for jobs, career counselling, job placement in private sector (placement camps) and Govt./private jobs, skill training and skill up-gradation, help with self-employment (loan facilitation and linkages with banks, guidance and mentoring), and help for Punjab youth with overseas study and employment. The Kapurthala source says these services are provided absolutely free. No cash amount is stated.",
+  "eligibility": {
+    "notes": "Age and education rules depend on the service (from the Pathankot bureau list): Registration, Placement and Self Employment need age 18 or above; Skill Development needs age 15 or above, with education as per the course requirement. Registration and Self Employment say education 'if any'; Placement says education 'any'. Counselling and Overseas Employment & Immigration are listed with the same eligibility as Registration ('-Do-'). The source states no income, category, gender or residence rule. Kapurthala page addresses 'aspirant youths'. The age limits are not set as one rule because they differ by service."
+  },
+  "eligibilityText": "Registration: Age 18 or above; Education - if any. Counselling: -Do- (same as Registration). Placement: Age 18 or above; Education - any. Skill Development: Age 15 or above; Education - as per the course requirement. Self Employment: Age 18 or above; Education - if any. Overseas Employment & Immigration: -Do- (same as Registration). Aspirant youths can register to avail the services.",
+  "documents": [
+    {
+      "name": "Address Proof",
+      "note": "For Registration and Skill Development"
+    },
+    {
+      "name": "Education Certificates",
+      "note": "For Registration and Skill Development"
+    },
+    {
+      "name": "Category certificate (SC/ST/OBC, Handicapped etc.)",
+      "note": "For Registration and Skill Development"
+    },
+    {
+      "name": "Resume and all education documents",
+      "note": "For Placement"
+    },
+    {
+      "name": "Documents required by banks",
+      "note": "For Self Employment"
+    }
+  ],
+  "steps": [
+    "Register as a job seeker on the PGRKAM portal at https://www.pgrkam.com/signup?type=1.",
+    "Use the Bureau's services (placement, skill training, career counselling, self-employment loan facilitation) through the digital platform or in person at your District Bureau of Employment & Enterprises.",
+    "For more information, contact your district Bureau helpline (for example, Kapurthala: 98882-19247; Amritsar: 9915789068)."
+  ],
+  "mode": "both",
+  "applyUrl": "https://www.pgrkam.com/signup?type=1",
+  "sourceUrls": [
+    "https://amritsar.nic.in/district-bureau-of-employment-enterprises/",
+    "https://cdn.s3waas.gov.in/s320f07591c6fcb220ffe637cda29bb3f6/uploads/2022/09/2022090121.pdf",
+    "https://kapurthala.gov.in/employment-news/"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

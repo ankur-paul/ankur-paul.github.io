@@ -1,0 +1,27 @@
+{
+  "slug": "pm-mudra",
+  "name": {
+    "en": "Pradhan Mantri MUDRA Yojana (PMMY)"
+  },
+  "level": "central",
+  "department": "Ministry of Finance (Micro Units Development & Refinance Agency Ltd. - MUDRA)",
+  "categories": [
+    "jobs_loans"
+  ],
+  "summary": "PM MUDRA Yojana gives collateral-free loans to non-corporate, non-farm micro and small enterprises. The loans are given through banks, NBFCs, microfinance institutions and similar lenders for income-generating activities in manufacturing, trading, services and activities allied to agriculture.",
+  "benefits": "Collateral-free loans up to Rs. 20 lakh in four categories: Shishu (up to Rs. 50,000), Kishor (above Rs. 50,000 and up to Rs. 5 lakh), Tarun (above Rs. 5 lakh and up to Rs. 10 lakh) and Tarun Plus (above Rs. 10 lakh and up to Rs. 20 lakh). Loans cover business loans for vendors, traders, shopkeepers and service activities, working capital through a MUDRA Card (a RuPay debit card with an overdraft facility), equipment finance for micro units, commercial transport vehicles, and agri-allied non-farm activities such as dairy, poultry, fishery and bee keeping.",
+  "eligibility": {
+    "notes": "The source states no age, income, gender, social category or residence limits. Borrowers are non-corporate, non-farm micro and small enterprises in manufacturing, trading, services and allied agricultural activities. Loans are for income-generating purposes. Shishu loans are open to entrepreneurs with no credit history or collateral. Tarun Plus loans (above Rs. 10 lakh and up to Rs. 20 lakh) are only for borrowers who have successfully repaid previous loans under the Tarun category and have shown a stable business track record. Loans are given by Member Lending Institutions (banks, RRBs, small finance banks, NBFCs, MFIs), so the lender's own checks may apply."
+  },
+  "eligibilityText": "Borrowers include non-corporate, non-farm micro and small enterprises across manufacturing, trading, services, and allied agricultural activities. The Shishu category loan is accessible to entrepreneurs with no credit history or collateral. Tarun Plus extends loans above Rs. 10 lakh and up to Rs. 20 lakh to borrowers who have successfully repaid previous loans under the Tarun category and demonstrated a stable business track record.",
+  "documents": [],
+  "steps": [],
+  "mode": "both",
+  "applyUrl": "https://portal.udyamimitra.in/Login",
+  "sourceUrls": [
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2069170",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

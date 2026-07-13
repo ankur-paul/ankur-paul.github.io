@@ -1,0 +1,89 @@
+{
+  "slug": "punjab-backfinco-loans",
+  "name": {
+    "en": "Backfinco Loan Schemes (Punjab Backward Classes Land Development and Finance Corporation)"
+  },
+  "level": "state",
+  "department": "Punjab Backward Classes Land Development And Finance Corporation (Backfinco), Department of Social Justice, Empowerment and Minorities, Government of Punjab",
+  "categories": [
+    "jobs_loans",
+    "education",
+    "women_child"
+  ],
+  "summary": "Backfinco is a Punjab Government undertaking that gives loans to members of notified Backward Classes, Minorities and the Economically Weaker Section. The loans are for self-employment, education and self help groups, under its own Direct Loaning Scheme and under NBCFDC and NMDFC schemes.",
+  "benefits": "Direct Loaning Scheme: loans at 6% p.a. for Backward Classes/EWS members. NBCFDC General Loan Scheme: term loan up to Rs. 5.00 lakh, with NBCFDC at 3% p.a. and Backfinco lending at 6% p.a. New Swarnima Scheme for Backward Class women: up to Rs. 2.00 lakh per beneficiary at 5% p.a. NBCFDC Education Loan: up to Rs. 10 lakh in India and Rs. 20 lakh abroad at 4% p.a. (3.5% for girl students). Micro Finance Scheme for SHGs: up to Rs. 15 lakh per group and Rs. 1 lakh per member at 5% p.a. Mahila Samridhi Yojana for women SHGs: same limits at 4% p.a. NMDFC schemes for Minorities: term loans up to Rs. 10 lakh (5% p.a. up to Rs. 50,000, 6% up to Rs. 10 lakh); education loans up to Rs. 20 lakh in India and Rs. 30 lakh abroad at 3-8% p.a.; micro finance up to Rs. 1 lakh per SHG member and Rs. 20 lakh per group of 20 members. Financing pattern for NBCFDC term loans: 85% NBCFDC, 10% Backfinco from State Govt. margin money, 5% beneficiary. For NMDFC term loans: 90% NMDFC, 5% State Govt./SCA margin money, 5% beneficiary.",
+  "eligibility": {
+    "age": {
+      "min": 18,
+      "max": 55
+    },
+    "socialCategory": [
+      "BC",
+      "Minority",
+      "EWS"
+    ],
+    "punjabDomicile": true,
+    "notes": "Applicant must belong to a Backward Class notified by Punjab Govt. (annual family income up to Rs. 3.00 lakh), or a Minority (Sikhs, Muslims, Christians, Buddhists, Parsis, Jains) with annual family income less than Rs. 98,000 in rural areas and Rs. 1,20,000 in urban areas for Credit Line 1 and up to Rs. 6.00 lakh for Credit Line 2, or belong to the Economically Weaker Section with annual family income up to Rs. 1.00 lakh. The income limit therefore differs by category and is not set as a single figure. Conflict in sources: the Lending and Training Programmes page says the Direct Loaning Scheme is for Backward Classes/EWS with annual family income below Rs. 100000 in rural and urban areas, while the Eligibility Criteria page says up to Rs. 3.00 lakh for Backward Classes; check with Backfinco. Applicants for schemes involving technical activity must be at least matriculate; no educational qualification is needed for hereditary and non-technical activities. Education Loan Scheme (NBCFDC): applicant must have got admission to a professional or technical course approved by an agency such as AICTE, Medical Council of India or UGC in a duly accredited/recognised institute, with at least 50% marks in the qualifying exam. Applicant must give an affidavit that they have not obtained benefit under any subsidy scheme of State/Central Govt. agencies."
+  },
+  "eligibilityText": "The applicant should be a resident of Punjab State. Age should be between 18 to 55 years. The person should belong either to one of the Backward Classes notified by Punjab Govt. having annual family income upto Rs. 3.00 Lac Or Minorities (Sikhs, Muslims, Christian, Buddhists, Parsis and Jainies) and having annual family income less than Rs. 98000/- in rural areas and Rs. 120000/- in urban areas for Credit Line 1 and upto Rs. 6.00 Lacs for Credit Line 2 Or Economically Weaker Section having annual family income upto Rs. 1.00 Lac. If a person wants to avail loan for a scheme which involves Activity of Technical Nature then he should be at least matriculate. But in case the loan is to be used for schemes which do not require technical knowledge i.e. Hereditary and Non-Technical Nature Activities then the condition of educational qualification is not required.",
+  "documents": [
+    {
+      "name": "Loan Application Form I",
+      "note": "Filled by the applicant for consideration of the District Level Screening Committee"
+    },
+    {
+      "name": "Loan Application Form II",
+      "note": "Completed by the Backfinco Field Officer after Screening Committee approval, for Backward Classes and Minorities"
+    },
+    {
+      "name": "Two photographs duly attested by the concerned Field Officer, Backfinco"
+    },
+    {
+      "name": "Attested photograph of the guarantor",
+      "note": "If the loanee gives the guarantee of a third person"
+    },
+    {
+      "name": "Backward Class Certificate issued by the competent authority, with self declaration regarding caste, income, age, address, purpose of loan and profession in Backfinco's prescribed proforma",
+      "note": "If the applicant belongs to a Backward Class"
+    },
+    {
+      "name": "Self declaration regarding caste, income, age, address, purpose of loan and profession in Backfinco's prescribed proforma",
+      "note": "If the applicant belongs to a Minority Community"
+    },
+    {
+      "name": "Affidavit from applicant that no benefit has been obtained under any subsidy scheme of State Govt./Central Govt. agencies"
+    },
+    {
+      "name": "Guarantee of own land or house/plot, or that of a guarantor, valued equal to the loan amount, with Fard Jamabandi or map of house or plot",
+      "note": "If a guarantor gives the guarantee, an affidavit from the guarantor that the property is free from all encumbrances is also required"
+    },
+    {
+      "name": "Attested copy of Aadhaar Card, Ration Card or Voter Identity Card as proof of residence"
+    },
+    {
+      "name": "Quotation from a reputed firm signed by the owner, applicant and Backfinco Field Officer",
+      "note": "If payment is to be made to a third party"
+    },
+    {
+      "name": "Attested copy of qualification certificate",
+      "note": "If required"
+    },
+    {
+      "name": "Attested copy of training certificate",
+      "note": "If required"
+    }
+  ],
+  "steps": [
+    "Check the eligibility criteria and fill up Loan Application Form I for consideration of the District Level Screening Committee.",
+    "After approval by the District Level Screening Committee, the Backfinco Field Officer gets Loan Application Form II completed for Backward Classes and Minorities along with the required documents.",
+    "The Field Officer recommends the case to the Head Office of Backfinco."
+  ],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://backfinco.punjab.gov.in/?q=node/25",
+    "https://backfinco.punjab.gov.in/?q=node/20",
+    "https://backfinco.punjab.gov.in/?q=node/24"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

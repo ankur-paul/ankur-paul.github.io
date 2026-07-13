@@ -1,0 +1,27 @@
+{
+  "slug": "anganwadi-supplementary-nutrition",
+  "name": {
+    "en": "Anganwadi Supplementary Nutrition Programme (ICDS)"
+  },
+  "level": "central",
+  "department": "Department of Social Security and Women & Child Development, Government of Punjab",
+  "categories": [
+    "women_child",
+    "housing_food"
+  ],
+  "summary": "The Supplementary Nutrition Programme (SNP) is the main nutrition component of the Integrated Child Development Services (ICDS) scheme. It provides supplementary nutrition through Anganwadi Centres to children aged 6 months to 6 years, pregnant women, nursing mothers and adolescent girls. The cost is shared between the Centre and the State of Punjab in a 50:50 ratio.",
+  "benefits": "Supplementary nutrition is provided through Anganwadi Centres at these rates per day per beneficiary: children 6 months to 3 years Rs. 6.00; children 3 years to 6 years Rs. 6.00; pregnant women and nursing mothers Rs. 7.00; adolescent girls Rs. 5.00; severely malnourished children aged 0-6 years Rs. 9.00. Items provided include Sweet Dalia, Kheer and Panjiri. Children aged 3-6 years also get Halwa and Panjiri as morning snacks.",
+  "eligibility": {
+    "notes": "The source names these beneficiary groups: children aged 6 months to 6 years, pregnant women, nursing/lactating mothers and adolescent girls. Severely malnourished children aged 0-6 years get a higher rate. The Punjab page gives no age range for adolescent girls. The central (PIB, 2022) description covers adolescent girls aged 14 to 18 years only in Aspirational Districts and the North Eastern Region, so adolescent girls in Punjab may not all be covered. The source states no income, social category or other limits. For benefits, validity and application procedure, contact your nearest District Programme Officer (DPO)."
+  },
+  "eligibilityText": "Under the scheme six services like supplementary nutrition, immunization, health check up, referral services, nutrition and health education and pre-school education are provided to children in the age of 6 months to 6 years, pregnant women and lactating mothers. Supplementary Nutrition is provided to the beneficiaries: children 6 months to 3 years; children 3 years to 6 years; pregnant women and nursing mothers; adolescent girls; severely malnourished children in the age group of 0-6 years. (Central guidelines: Supplementary Nutrition Programme for children of the age group of 06 months to 6 years, pregnant women and lactating mothers; and for adolescent girls in the age group of 14 to 18 years in Aspirational Districts and North Eastern Region.)",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://sswcd.punjab.gov.in/en/wcd/integrated-child-development-services-scheme",
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1847548"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

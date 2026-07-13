@@ -1,0 +1,33 @@
+{
+  "slug": "pm-poshan-mid-day-meal",
+  "name": {
+    "en": "PM POSHAN (Mid Day Meal) Scheme"
+  },
+  "level": "central",
+  "department": "Department of School Education, Punjab (Punjab State Mid Day Meal Society); Ministry of Education, Government of India",
+  "categories": [
+    "housing_food",
+    "education"
+  ],
+  "summary": "PM POSHAN (Mid Day Meal) is a centrally sponsored scheme run in Punjab through the Department of School Education. It serves one hot cooked meal on every school day to students of Balvatika and classes I to VIII in Government and Government-aided schools. It aims to give nutritional support and improve school participation.",
+  "benefits": "One hot cooked meal for each eligible student on all school days, served in the school. The Punjab weekly menu (valid 01/03/2026 to 31/03/2026) is: Monday - Dal and Chapatti; Tuesday - Rajmah, Rice and Kheer; Wednesday - Black channe/white channe (mixed with potato) and Puri/Chapatti; Thursday - Karhi (mixed with potato and onion pakoras) and Rice; Friday - Seasonal vegetable and Chapatti; Saturday - Sabt Mah di Dal, Rice and seasonal fruit (Kinnu only). Material cost per student per day from 01.05.2025 is Rs 6.78 for Bal Vatika and Primary and Rs 10.17 for Upper Primary. The Government of India also provides foodgrains and bears the cost of transporting them to schools. On special occasions, the village sarpanch, donors or other well-wishers may arrange special food, fruit or sweets to be given with the meal.",
+  "eligibility": {
+    "education": [
+      "Balvatika",
+      "Class I-V (primary)",
+      "Class VI-VIII (upper primary)"
+    ],
+    "notes": "The student must be studying in a Government or Government-aided school. The meal is served in the school on all school days, with students seated in a row under the supervision of the Mid Day Meal in-charge. The sources state no age, income, caste or domicile conditions."
+  },
+  "eligibilityText": "One hot cooked meal is served to students studying in Balvatika and classes I to VIII, in Government and Government-aided schools on all school-days. Under the scheme primary class (I-V) students and upper primary class (VI-VIII) students of Government and Government Aided schools are served Mid Day Meal in the school.",
+  "documents": [],
+  "steps": [],
+  "mode": "offline",
+  "sourceUrls": [
+    "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2120666",
+    "https://ssapunjab.org/mdm/",
+    "https://download.ssapunjab.org/sub/instructions/2026/February/Instructions%20regarding%20the%20Weekly%20Menu%20of%20Mid%20Day%20Meal%20under%20PM%20Poshan%20Scheme%20(MDM).pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}

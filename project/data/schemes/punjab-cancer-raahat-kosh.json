@@ -1,0 +1,67 @@
+{
+  "slug": "punjab-cancer-raahat-kosh",
+  "name": {
+    "en": "Mukh Mantri Punjab Cancer Raahat Kosh Scheme (MMPCRKS)"
+  },
+  "level": "state",
+  "department": "Department of Health and Family Welfare, Government of Punjab",
+  "categories": [
+    "health"
+  ],
+  "summary": "A Government of Punjab scheme that gives financial assistance for the treatment of cancer patients who are residents of Punjab. Treatment is cashless and paperless at empanelled government and private hospitals. Government employees, ESI employees and their dependents, and people with medical reimbursement or health insurance are not covered.",
+  "benefits": "Financial assistance up to Rs. 1.50 Lakh (One lakh fifty thousand) for the treatment of each cancer patient. Treatment is cashless at empanelled hospitals, so the patient does not have to spend their own money up to Rs. 1.50 lakh once the documents are submitted. Nine Government and Nine Private Hospitals are empanelled. Support is only for treatment up to Rs. 1.50 lakh. Cost of treatment taken before registering under the scheme is not reimbursed.",
+  "eligibility": {
+    "punjabDomicile": true,
+    "notes": "Patient must be a cancer patient who is a resident of Punjab. Not eligible: Government employees, ESI employees and their dependents, patients who have any kind of medical reimbursement facility, and persons who have opted for health insurance from insurance companies. At registration the form requires a tick confirming that the patient or none of the family members are dependent upon Punjab Government or ESI. Cancer must be confirmed by a report that also states the patient's blood group. Treatment taken before registering under the scheme is not reimbursed. Support is given only up to Rs. 1.50 lakh of treatment."
+  },
+  "eligibilityText": "Financial assistance up to Rs. 1.50 Lakhs (One lakh fifty thousand) shall be provided for the treatment to each cancer patient under this scheme. All those Cancer patients who are resident of the Punjab State shall be eligible under this scheme. Financial assistance is provided to each cancer patient except Government employees, ESI employees and their dependents, those patients who have any kind of facility of medical reimbursement or any other persons who have opted for health insurance by insurance companies.",
+  "documents": [
+    {
+      "name": "Report confirming cancer and the patient's blood group",
+      "note": "Blood group of the patient is mandatory along with the confirmation report"
+    },
+    {
+      "name": "Identity proof with photo",
+      "note": "Voter card, Driving License, Passport, Arms License, Kisan Credit Card with photo, or Aadhar Card (optional); more information on the website"
+    },
+    {
+      "name": "Photograph",
+      "note": "Uploaded up to 150 kb in size"
+    },
+    {
+      "name": "Residence proof",
+      "note": "Mandatory"
+    },
+    {
+      "name": "Estimate proforma",
+      "note": "Treatment estimate as given by the treating doctor"
+    },
+    {
+      "name": "Application form",
+      "note": "Generated automatically by the portal"
+    },
+    {
+      "name": "Self-Declaration",
+      "note": "Generated automatically by the portal"
+    }
+  ],
+  "steps": [
+    "Cancer is confirmed and the patient goes to an empanelled hospital. The hospital must make sure the mandatory documents are available before registering the patient under the scheme.",
+    "The empanelled hospital logs in at www.mmpcrk.gov.in and fills in the online Patient Registration form, uploads the photograph (up to 150 kb), and ticks the declaration that the patient or none of the family members are dependent on Punjab Government or ESI, then submits. A registration number is generated automatically (keep the record).",
+    "If funds were sanctioned earlier under this scheme, the previous sanction number, date and amount are entered; otherwise this is left blank.",
+    "The treatment estimate given by the treating doctor is filled in (type of treatment/investigation, tentative time, estimated cost). After the estimate is filled the application cannot be edited. The estimate is then frozen and saved.",
+    "The application form and self-declaration are generated automatically and saved as PDF. The residence proof, cancer confirmation report, estimate form, application form and self-declaration are scanned in PDF format (max 4 MB each) and uploaded.",
+    "In the government hospitals PGI, GMCH 32 Chandigarh and the Government hospitals at Amritsar, Patiala and Faridkot, the patient can directly submit the file in the hospital; if the patient comes with the case on the prescribed proforma, the Civil Surgeon's office fills in the application on the portal.",
+    "The Civil Surgeon verifies the documents and accepts or rejects the application. The application then goes to the Deputy Commissioner's portal, and a post facto sanction note is generated for approval. Email alerts go to the hospital, Civil Surgeon and DC, and SMS alerts go to the patient.",
+    "After treatment the hospital prepares Utilization Certificates and submits the sanction letter, cancer confirmation report, residence proof, prescriptions, indoor file/OPD certificate, discharge/transfer certificate (if applicable) and original bills to the Civil Surgeon, after which the claim is verified and payment is made.",
+    "For help call toll-free 104 or 0172-2972782, or contact the concerned hospital or Civil Surgeon."
+  ],
+  "mode": "online",
+  "applyUrl": "https://mmpcrk.gov.in/",
+  "sourceUrls": [
+    "https://mmpcrk.gov.in/",
+    "https://mmpcrk.gov.in/SOPs.pdf"
+  ],
+  "lastVerified": "2026-11-28",
+  "reviewed": false
+}
