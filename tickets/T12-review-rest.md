@@ -19,5 +19,5 @@ manual: see Check.
 `npm run validate -- --require-reviewed` passes for every file.
 
 ## Done when
-- [ ] Every file reviewed or deleted
-- [ ] Committed: `T12: review remaining schemes`
+- [x] Every file reviewed or deleted
+- [x] Committed: `T12: review remaining schemes`
