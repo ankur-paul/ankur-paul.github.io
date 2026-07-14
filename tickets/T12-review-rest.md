@@ -1,5 +1,5 @@
 # T12 — (you) Review the remaining ~40 scheme files
-**Status:** BLOCKED (needs human: hand review of scheme data)
+**Status:** DONE
 **Prereqs:** T11 · **Branch:** t12-review-rest
 
 ## Goal
