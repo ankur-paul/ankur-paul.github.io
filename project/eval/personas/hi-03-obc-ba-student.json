@@ -1,0 +1,38 @@
+{
+  "id": "hi-03-obc-ba-student",
+  "lang": "hi",
+  "description": "20-year-old OBC man in a BA course in Jalandhar, family income Rs 2 lakh",
+  "profile": {
+    "age": 20,
+    "gender": "male",
+    "district": "Jalandhar",
+    "area": "urban",
+    "socialCategory": "OBC",
+    "annualFamilyIncome": 200000,
+    "occupation": "student",
+    "education": "ug",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "post-matric-scholarship-obc",
+    "pm-yasasvi",
+    "free-coaching-sc-obc",
+    "central-sector-scholarship-college-students"
+  ],
+  "mustNotMatch": [
+    "post-matric-scholarship-sc",
+    "post-matric-scholarship-minorities",
+    "pre-matric-scholarship-sc",
+    "aicte-pragati-scholarship",
+    "top-class-education-sc"
+  ],
+  "chatScript": [
+    "मैं जालंधर में बी.ए. दूसरे साल में पढ़ता हूँ। ओबीसी छात्रों के लिए छात्रवृत्ति बताइए।",
+    "मेरी उम्र 20 साल है। परिवार की सालाना आय 2 लाख है।",
+    "सरकारी नौकरी की कोचिंग के लिए भी कोई मदद मिलती है?"
+  ]
+}

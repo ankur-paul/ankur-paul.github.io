@@ -1,0 +1,42 @@
+{
+  "id": "pa-01-farmer-8-acres",
+  "lang": "pa",
+  "description": "55-year-old General-category farmer in Bathinda with 8 acres, family income Rs 5 lakh",
+  "profile": {
+    "age": 55,
+    "gender": "male",
+    "district": "Bathinda",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 500000,
+    "occupation": "farmer",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 8,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-kisan",
+    "kisan-credit-card",
+    "pmfby",
+    "soil-health-card",
+    "pm-kusum",
+    "punjab-dsr-incentive",
+    "punjab-crop-residue-management",
+    "smam"
+  ],
+  "mustNotMatch": [
+    "pm-kisan-maandhan",
+    "punjab-nfsa-ration",
+    "punjab-old-age-pension",
+    "ignoaps",
+    "atal-pension-yojana"
+  ],
+  "chatScript": [
+    "ਮੈਂ ਬਠਿੰਡੇ ਦਾ ਕਿਸਾਨ ਹਾਂ, ਮੇਰੇ ਕੋਲ 8 ਏਕੜ ਜ਼ਮੀਨ ਹੈ। ਮੇਰੇ ਲਈ ਕਿਹੜੀਆਂ ਸਕੀਮਾਂ ਹਨ?",
+    "ਮੇਰੀ ਉਮਰ 55 ਸਾਲ ਹੈ, ਜਨਰਲ ਕੈਟੇਗਰੀ। ਪਰਿਵਾਰ ਦੀ ਸਾਲਾਨਾ ਆਮਦਨ ਲਗਭਗ 5 ਲੱਖ ਹੈ।",
+    "ਮੈਂ ਦਸਵੀਂ ਪਾਸ ਹਾਂ। ਪਰਾਲੀ ਸਾਂਭਣ ਵਾਲੀ ਮਸ਼ੀਨ ਤੇ ਸਬਸਿਡੀ ਵੀ ਮਿਲਦੀ ਹੈ?"
+  ]
+}

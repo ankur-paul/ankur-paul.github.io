@@ -1,0 +1,39 @@
+{
+  "id": "en-07-sc-woman-tailor",
+  "lang": "en",
+  "description": "38-year-old SC woman tailor in Amritsar, family income Rs 1.4 lakh",
+  "profile": {
+    "age": 38,
+    "gender": "female",
+    "district": "Amritsar",
+    "area": "urban",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 140000,
+    "occupation": "tailor",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-vishwakarma",
+    "stand-up-india",
+    "pm-mudra",
+    "punjab-sc-finance-corporation-loans",
+    "pm-ujjwala",
+    "punjab-mawan-dheeyan-satkar-yojana"
+  ],
+  "mustNotMatch": [
+    "pm-svanidhi",
+    "ignoaps",
+    "pmay-gramin",
+    "punjab-backfinco-loans",
+    "punjab-widow-destitute-women-pension"
+  ],
+  "chatScript": [
+    "I do tailoring work from home in Amritsar and want to expand. What help is there?",
+    "I'm 38, SC, married. Family income is about 1.4 lakh."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "hi-05-retired-65",
+  "lang": "hi",
+  "description": "65-year-old retired man in Mohali, family income Rs 6 lakh",
+  "profile": {
+    "age": 65,
+    "gender": "male",
+    "district": "SAS Nagar (Mohali)",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 600000,
+    "occupation": "retired",
+    "education": "pg",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-mukh-mantri-sehat-yojana",
+    "punjab-free-electricity",
+    "ayushman-bharat-pm-jay"
+  ],
+  "mustNotMatch": [
+    "ayushman-vay-vandana",
+    "punjab-old-age-pension",
+    "ignoaps",
+    "atal-pension-yojana",
+    "pm-shram-yogi-maandhan"
+  ],
+  "chatScript": [
+    "मैं 65 साल का रिटायर्ड आदमी हूँ, मोहाली में रहता हूँ। इलाज के लिए कोई सरकारी स्कीम है?",
+    "परिवार की आय लगभग 6 लाख है। एम.ए. किया है।"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "hi-08-bc-barber",
+  "lang": "hi",
+  "description": "45-year-old BC barber in Bathinda city, family income Rs 1.6 lakh",
+  "profile": {
+    "age": 45,
+    "gender": "male",
+    "district": "Bathinda",
+    "area": "urban",
+    "socialCategory": "BC",
+    "annualFamilyIncome": 160000,
+    "occupation": "barber",
+    "education": "class-8",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-vishwakarma",
+    "pm-mudra",
+    "pmegp",
+    "punjab-backfinco-loans",
+    "pmay-urban"
+  ],
+  "mustNotMatch": [
+    "pm-svanidhi",
+    "atal-pension-yojana",
+    "pm-shram-yogi-maandhan",
+    "pm-kisan",
+    "punjab-sc-finance-corporation-loans"
+  ],
+  "chatScript": [
+    "meri Bathinde mein naai ki dukaan hai. dukaan badhane ke liye loan chahiye.",
+    "umar 45, BC category. saal ki kamai 1.6 lakh. aathvi pass hoon."
+  ]
+}

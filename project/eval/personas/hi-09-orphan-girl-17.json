@@ -1,0 +1,38 @@
+{
+  "id": "hi-09-orphan-girl-17",
+  "lang": "hi",
+  "description": "17-year-old girl in class 12 in a Moga village who lost her parents, BPL, family income Rs 45,000",
+  "profile": {
+    "age": 17,
+    "gender": "female",
+    "district": "Moga",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 45000,
+    "occupation": "student",
+    "education": "class-12",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-dependent-children-assistance",
+    "mai-bhago-vidya-scheme",
+    "nmmss",
+    "punjab-nfsa-ration",
+    "punjab-free-bus-travel-women"
+  ],
+  "mustNotMatch": [
+    "pm-ujjwala",
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "atal-pension-yojana",
+    "ignoaps",
+    "aicte-pragati-scholarship"
+  ],
+  "chatScript": [
+    "मेरे माता-पिता नहीं रहे। मैं चाचा के साथ मोगा के गाँव में रहती हूँ।",
+    "मैं 17 साल की हूँ, सरकारी स्कूल में 12वीं में पढ़ती हूँ। घर की आय 45 हज़ार है, बीपीएल कार्ड है।"
+  ]
+}

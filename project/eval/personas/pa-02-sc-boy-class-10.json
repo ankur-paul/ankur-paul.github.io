@@ -1,0 +1,35 @@
+{
+  "id": "pa-02-sc-boy-class-10",
+  "lang": "pa",
+  "description": "16-year-old SC boy in class 10 in a Jalandhar village, family income Rs 1.2 lakh",
+  "profile": {
+    "age": 16,
+    "gender": "male",
+    "district": "Jalandhar",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 120000,
+    "occupation": "student",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pre-matric-scholarship-sc",
+    "nmmss"
+  ],
+  "mustNotMatch": [
+    "pm-poshan-mid-day-meal",
+    "mai-bhago-vidya-scheme",
+    "post-matric-scholarship-sc",
+    "punjab-free-bus-travel-women",
+    "atal-pension-yojana"
+  ],
+  "chatScript": [
+    "sat sri akal ji, main dasvi jamaat ch padhda haan. koi wazifa mil sakda?",
+    "meri umar 16 saal hai, SC haan. pind Jalandhar de kol hai. ghar di aamdan 1.2 lakh saal di hai."
+  ]
+}

@@ -46,9 +46,9 @@ export const EligibilitySchema = z.strictObject({
   socialCategory: z.array(SocialCategorySchema).optional(),
   /** INR per year. */
   maxAnnualFamilyIncome: z.number().nonnegative().optional(),
-  /** farmer, student, labourer, ... */
+  /** Vocabulary in PLAN.md §3.2: farmer, tenant-farmer, student, labourer, ... */
   occupation: z.array(z.string()).optional(),
-  /** class-10, class-12, ug, pg, iti, ... */
+  /** Every level covered, vocabulary in PLAN.md §3.2: class-9, class-10, ug, pg, iti, ... */
   education: z.array(z.string()).optional(),
   punjabDomicile: z.boolean().optional(),
   area: z.array(AreaSchema).optional(),

@@ -1,0 +1,39 @@
+{
+  "id": "pa-09-sc-farmer-2-acres",
+  "lang": "pa",
+  "description": "38-year-old SC farmer in Ferozepur with 2 acres, family income Rs 1.1 lakh",
+  "profile": {
+    "age": 38,
+    "gender": "male",
+    "district": "Ferozepur",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 110000,
+    "occupation": "farmer",
+    "education": "class-8",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 2,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-kisan-maandhan",
+    "pm-kisan",
+    "kisan-credit-card",
+    "punjab-sc-finance-corporation-loans",
+    "atal-pension-yojana"
+  ],
+  "mustNotMatch": [
+    "punjab-backfinco-loans",
+    "ignoaps",
+    "pmay-urban",
+    "pm-svanidhi",
+    "punjab-old-age-pension"
+  ],
+  "chatScript": [
+    "ਮੇਰੇ ਕੋਲ 2 ਏਕੜ ਜ਼ਮੀਨ ਹੈ, ਫ਼ਿਰੋਜ਼ਪੁਰ ਵਿੱਚ। ਕਿਸਾਨਾਂ ਲਈ ਪੈਨਸ਼ਨ ਵਾਲੀ ਸਕੀਮ ਦੱਸੋ।",
+    "ਉਮਰ 38 ਸਾਲ, ਅਨੁਸੂਚਿਤ ਜਾਤੀ। ਸਾਲ ਦੀ ਆਮਦਨ 1 ਲੱਖ 10 ਹਜ਼ਾਰ।",
+    "ਡੇਅਰੀ ਦਾ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਰਜ਼ਾ ਵੀ ਚਾਹੀਦਾ ਹੈ।"
+  ]
+}

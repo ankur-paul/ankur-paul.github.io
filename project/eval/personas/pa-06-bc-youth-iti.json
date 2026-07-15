@@ -1,0 +1,40 @@
+{
+  "id": "pa-06-bc-youth-iti",
+  "lang": "pa",
+  "description": "22-year-old BC man with an ITI diploma, unemployed, in Kapurthala, family income Rs 1.5 lakh",
+  "profile": {
+    "age": 22,
+    "gender": "male",
+    "district": "Kapurthala",
+    "area": "urban",
+    "socialCategory": "BC",
+    "annualFamilyIncome": 150000,
+    "occupation": "unemployed",
+    "education": "iti",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pmkvy",
+    "punjab-ghar-ghar-rozgar",
+    "punjab-backfinco-loans",
+    "pmegp",
+    "atal-pension-yojana",
+    "pm-mudra"
+  ],
+  "mustNotMatch": [
+    "punjab-sc-finance-corporation-loans",
+    "pm-kisan",
+    "ignoaps",
+    "pmay-gramin",
+    "pm-svanidhi"
+  ],
+  "chatScript": [
+    "veere ITI kiti hoyi aa electrician di, naukri nahi mil rahi. koi scheme hai?",
+    "umar 22 saal, BC category, Kapurthala shehar. ghar di income dedh lakh saal di.",
+    "apna kamm shuru karna hove taan loan mil sakda?"
+  ]
+}

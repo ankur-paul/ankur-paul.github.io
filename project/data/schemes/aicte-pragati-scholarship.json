@@ -16,6 +16,13 @@
       "female"
     ],
     "maxAnnualFamilyIncome": 800000,
+    "occupation": [
+      "student"
+    ],
+    "education": [
+      "diploma",
+      "ug"
+    ],
     "notes": "Two girl children per family are eligible. Family income must not be more than Rs. 8 lakh per annum during the preceding financial year; for a married girl, the income of parents or in-laws, whichever is higher, is considered. The candidate must be admitted to 1st year of a Degree or Diploma course in an AICTE approved institution through the Centralized Admission process of the State/Central Government. Selection is on merit based on the qualifying examination. Reservation: 15% for SC, 7.5% for ST and 27% for OBC candidates. Scholarships for Degree and Diploma are transferable if no eligible applicant is available at either level. Source conflicts: the older AICTE guidelines (cases up to 2019) say tuition fee of Rs. 30,000 or actual, whichever is less, with Rs. 30,000 for books/equipment etc. only where tuition fee is waived or reimbursed; the 2020 guidelines (used here) are newer. The Uttarakhand Directorate of Technical Education page mentions Rs. 50,000 per year, Uttarakhand seat numbers, and second year lateral entry students; this is not in the AICTE guidelines and is not applied here. The AICTE guidelines available are for 2019 and 2020, so check the current AICTE notice."
   },
   "eligibilityText": "The candidate should be admitted to 1st year of Degree/Diploma course in any of the AICTE approved Institution of respective year through Centralized Admission process of the State/Central Government. Two Girls Child per family are eligible, who's family income is not more than 8 lakh per annum during the preceding financial year (in case of married girl, the income of parents/in-laws, whichever is higher will be considered). The selection of candidate will be made on merit on the basis of qualifying examination to peruse the respective Technical Degree/Diploma course from any of the AICTE approved institution. Reservation-15% for SC, 7.5% for ST and 27% for OBC candidate/applicant.",

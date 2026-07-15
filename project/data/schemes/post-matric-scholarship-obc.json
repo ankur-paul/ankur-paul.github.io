@@ -15,6 +15,18 @@
       "OBC"
     ],
     "maxAnnualFamilyIncome": 250000,
+    "occupation": [
+      "student"
+    ],
+    "education": [
+      "class-11",
+      "class-12",
+      "iti",
+      "diploma",
+      "ug",
+      "pg",
+      "phd"
+    ],
     "punjabDomicile": true,
     "notes": "Student must be an Indian national and permanently settled in the state that awards the scholarship (Punjab). Student must have passed Matriculation, Higher Secondary or any higher examination of a recognized University or Board. Student must be pursuing a recognized post-matriculation or post-secondary course in a recognized institution in India, and satisfy other conditions prescribed in the Scheme. The newer Department of Social Justice and Empowerment page (PM-YASASVI) lists OBC, EBC and DNT students as covered, but the social category field only records OBC because EBC and DNT are not options in it. Income limit: the newer page says parents'/guardians' income from all sources must not exceed Rs 2.50 lakh per annum, which is used here. The older Punjab Welfare Department note says employed students whose own income combined with parents'/guardians' income does not exceed Rs 1.00 lac get only reimbursement of compulsorily payable non-refundable fees. This older note also gives rates of Rs 160 to Rs 740 instead of the newer amounts. The newer source is used where the two differ."
   },

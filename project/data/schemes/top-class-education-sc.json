@@ -15,6 +15,14 @@
       "SC"
     ],
     "maxAnnualFamilyIncome": 800000,
+    "occupation": [
+      "student"
+    ],
+    "education": [
+      "diploma",
+      "ug",
+      "pg"
+    ],
     "notes": "Student must be admitted to a full-time prescribed course (beyond Class XII) in a notified institution, subject to the slots allotted. Only first-year students admitted in the current academic year can apply for Fresh Scholarship. Scholarships are awarded on inter-se merit based on the course's admission criteria. If students tie for the last slot, the one with lower family income is preferred. 30 percent of slots are reserved for eligible SC girl students; unused reserved slots may go to eligible boys on merit. Benefit is limited to two siblings per family, and an affidavit is required. A student cannot simultaneously receive a similar scholarship from the Central or State Government. An Aadhaar-seeded bank account is mandatory. Students who do not get a slot may apply under the Post-Matric Scholarship Scheme if eligible."
   },
   "eligibilityText": "SC students with annual family income up to Rs.8.00 lakh, admitted in a full-time prescribed course in a notified institution, subject to the allotted slots. Only first-year students admitted during the current academic year are eligible for Fresh Scholarship.",

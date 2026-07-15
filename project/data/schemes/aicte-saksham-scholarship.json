@@ -12,6 +12,13 @@
   "benefits": "Per the 2020 AICTE guidelines: Tuition Fee of Rs. 30,000 or at actual, and expenditure on books/equipment/software/laptop/desktop/vehicle/fee paid towards competitive examination application forms/exam/specific equipment/software for visually impaired/speech and hearing disabled, restricted to a ceiling of Rs. 30,000. Plus Rs. 2,000 per month for 10 months each year as incidental charges.",
   "eligibility": {
     "maxAnnualFamilyIncome": 800000,
+    "occupation": [
+      "student"
+    ],
+    "education": [
+      "diploma",
+      "ug"
+    ],
     "minDisabilityPercent": 40,
     "notes": "Student must be admitted to the 1st year of a Degree/Diploma course in an AICTE approved institution of the respective year through the Centralized Admission process of the State/Central Government. Family income is for the preceding financial year; for a married girl, the income of parents or in-laws, whichever is higher, is considered. Selection is on merit based on the qualifying examination. Total 1000 scholarships per year (500 Degree, 500 Diploma), transferable between Degree and Diploma if no eligible applicant is available. Reservation: 15% SC, 7.5% ST, 27% OBC. Source conflict: a 2025 Uttarakhand Directorate of Technical Education page says students in 1st year or 2nd year (lateral entry) diploma/degree are eligible, with parents' income under Rs 8,00,000 and an award of Rs 50,000 per year. The AICTE guidelines (2020) give a different breakup (Rs 30,000 plus Rs 2,000 per month for 10 months) and mention only 1st year admission. Confirm current rates and eligibility on the AICTE portal."
   },

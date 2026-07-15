@@ -15,8 +15,14 @@
     "gender": [
       "female"
     ],
+    "occupation": [
+      "student"
+    ],
     "education": [
-      "Studying in 9th to 12th class in a Government school"
+      "class-9",
+      "class-10",
+      "class-11",
+      "class-12"
     ],
     "notes": "The girl student must be studying in a Government school in classes 9th to 12th. The source requires a recommendation from the Head of the school."
   },

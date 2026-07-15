@@ -12,6 +12,15 @@
   "benefits": "₹12,000 per annum, transferred directly to the student's bank account through DBT. The scholarship is continued from Classes X to XII through renewal, subject to the prescribed academic requirements.",
   "eligibility": {
     "maxAnnualFamilyIncome": 350000,
+    "occupation": [
+      "student"
+    ],
+    "education": [
+      "class-9",
+      "class-10",
+      "class-11",
+      "class-12"
+    ],
     "notes": "Student must be studying in a Government, Government-aided or local body school. To appear in the selection test, the student must have scored at least 55% marks or equivalent grade in the Class VII examination (relaxed by 5 percentage points for SC/ST students). Fresh scholarships are for Class IX students who qualify in the selection examination conducted by the State/UT Government. Renewal for Classes X to XII is subject to the prescribed academic requirements. Students of any community can apply. The income limit applies to parental income from all sources. Applications must be verified at school/institute level and then at domicile district level; a rejected application gets no scholarship. For 2026-27 the last date to apply was extended to October 31, 2026 (school verification by November 15, 2026 and district verification by November 30, 2026)."
   },
   "eligibilityText": "Students belonging to any community studying in Government, Government-aided or local body schools and fulfilling the Scheme guidelines are eligible to apply for the scholarship. Students whose parental income from all sources is not more than Rs. 3,50,000/- per annum are eligible to avail the scholarship. The students must have scored minimum of 55% marks or equivalent grade in Class VII examination for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).",

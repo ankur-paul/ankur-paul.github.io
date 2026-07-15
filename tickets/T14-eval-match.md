@@ -1,5 +1,5 @@
 # T14 — Test personas and eval:match
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T08, T09, T12 · **Branch:** t14-eval-match
 
 ## Goal

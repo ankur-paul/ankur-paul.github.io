@@ -1,0 +1,40 @@
+{
+  "id": "pa-03-bc-widow-45",
+  "lang": "pa",
+  "description": "45-year-old BC BPL widow in an Amritsar village, family income Rs 40,000",
+  "profile": {
+    "age": 45,
+    "gender": "female",
+    "district": "Amritsar",
+    "area": "rural",
+    "socialCategory": "BC",
+    "annualFamilyIncome": 40000,
+    "occupation": "homemaker",
+    "education": "class-8",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "widow",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-widow-destitute-women-pension",
+    "punjab-nfsa-ration",
+    "punjab-backfinco-loans",
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "rashtriya-arogya-nidhi",
+    "pm-ujjwala"
+  ],
+  "mustNotMatch": [
+    "punjab-old-age-pension",
+    "ignoaps",
+    "ayushman-vay-vandana",
+    "punjab-sc-finance-corporation-loans",
+    "atal-pension-yojana"
+  ],
+  "chatScript": [
+    "ਮੇਰੇ ਪਤੀ ਦੀ ਮੌਤ ਹੋ ਗਈ ਹੈ। ਕੀ ਮੈਨੂੰ ਵਿਧਵਾ ਪੈਨਸ਼ਨ ਮਿਲ ਸਕਦੀ ਹੈ?",
+    "ਮੇਰੀ ਉਮਰ 45 ਸਾਲ ਹੈ, ਅਸੀਂ ਪਿਛੜੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚੋਂ ਹਾਂ। ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਇੱਕ ਪਿੰਡ ਵਿੱਚ ਰਹਿੰਦੀ ਹਾਂ।",
+    "ਸਾਡੇ ਕੋਲ ਨੀਲਾ ਕਾਰਡ (BPL) ਹੈ, ਘਰ ਦੀ ਆਮਦਨ 40 ਹਜ਼ਾਰ ਸਾਲ ਦੀ ਹੈ। ਮੈਂ ਅੱਠਵੀਂ ਪਾਸ ਹਾਂ।"
+  ]
+}

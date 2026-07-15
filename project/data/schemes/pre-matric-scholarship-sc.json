@@ -15,9 +15,12 @@
       "SC"
     ],
     "maxAnnualFamilyIncome": 250000,
+    "occupation": [
+      "student"
+    ],
     "education": [
-      "Class IX",
-      "Class X"
+      "class-9",
+      "class-10"
     ],
     "notes": "Student must be a regular, full-time student in class IX or X in a Government school or a school recognized by the Government or a Central/State Board of Secondary Education. Student must not be getting any other centrally-funded pre-matric scholarship. Scholarship is for studies in India only and is awarded by the State/UT where the applicant is domiciled. Income conflict between sources: the Punjab Welfare Department document (w.e.f. 1-7-2012) says parent/guardian income should not exceed Rs. 2.00 lakh per annum, while the newer Department of Social Justice and Empowerment page (guidelines dated 26.01.2024) says Rs. 2.50 lakh per annum from all sources. The newer figure of Rs. 2.50 lakh is used here. The scholarship rates in the benefits come from the older Punjab document and may have been revised."
   },

@@ -1,0 +1,39 @@
+{
+  "id": "pa-07-woman-disability-45",
+  "lang": "pa",
+  "description": "35-year-old woman with 45% disability in a Sangrur village, family income Rs 1 lakh",
+  "profile": {
+    "age": 35,
+    "gender": "female",
+    "district": "Sangrur",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 100000,
+    "occupation": "homemaker",
+    "education": "class-12",
+    "disabilityPercent": 45,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "punjab-free-bus-travel-women",
+    "pm-ujjwala",
+    "atal-pension-yojana",
+    "pmay-gramin"
+  ],
+  "mustNotMatch": [
+    "punjab-disability-pension",
+    "aicte-saksham-scholarship",
+    "ignoaps",
+    "ayushman-vay-vandana",
+    "pmay-urban"
+  ],
+  "chatScript": [
+    "ਮੈਨੂੰ 45% ਅਪੰਗਤਾ ਹੈ। ਕੀ ਮੈਨੂੰ ਅਪੰਗਤਾ ਪੈਨਸ਼ਨ ਮਿਲੇਗੀ?",
+    "ਮੇਰੀ ਉਮਰ 35 ਸਾਲ ਹੈ, ਵਿਆਹੀ ਹੋਈ ਹਾਂ, ਸੰਗਰੂਰ ਦੇ ਪਿੰਡ ਵਿੱਚ ਰਹਿੰਦੀ ਹਾਂ।",
+    "ਘਰ ਦੀ ਆਮਦਨ ਇੱਕ ਲੱਖ ਸਾਲ ਦੀ ਹੈ। ਬਾਰ੍ਹਵੀਂ ਪਾਸ ਹਾਂ, ਜਨਰਲ ਕੈਟੇਗਰੀ।"
+  ]
+}

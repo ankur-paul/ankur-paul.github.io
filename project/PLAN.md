@@ -103,6 +103,11 @@ Eligibility {                    // every field optional; missing = "not stated"
 
 The same fields as `Eligibility`, from the user's side: `age, gender, district, area, socialCategory, annualFamilyIncome, occupation, education, disabilityPercent, bpl, landholdingAcres, maritalStatus, punjabDomicile`. Every field is optional and fills in as the chat goes on.
 
+`occupation` and `education` are matched as exact words (case and surrounding spaces ignored), so scheme files and the profile use the same lowercase, hyphenated values (set in T14):
+
+- **occupation:** `farmer` (cultivates land they own), `tenant-farmer`, `sharecropper`, `agricultural-labourer`, `labourer`, `street-vendor`, `student`, `homemaker`, `salaried`, `self-employed`, `unemployed`, `retired`, or a PM Vishwakarma trade (`carpenter`, `tailor`, `barber`, `potter`, … as listed in `pm-vishwakarma.json`). A scheme for all cultivators lists `farmer, tenant-farmer, sharecropper`; one that needs owned land lists only `farmer`. Scholarships list `student`.
+- **education:** the class or course the person is in now, or the highest one finished if not studying: `none`, `pre-primary`, `class-1` … `class-12`, `iti`, `diploma`, `ug`, `pg`, `phd`. A scheme lists every level it covers (class 9 to 12 is `class-9, class-10, class-11, class-12`).
+
 ### 3.3 Tables
 
 - `schemes`: one row per scheme. The JSON file content goes in a `jsonb` column, and the fields used for filtering are pulled out into their own columns.

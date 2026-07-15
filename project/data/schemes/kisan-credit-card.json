@@ -13,10 +13,9 @@
   "benefits": "Credit for crop cultivation, post-harvest expenses, produce marketing, farmer household consumption needs, working capital for farm assets and allied activities, and investment credit for agriculture and allied activities. Comes with an ATM-enabled RuPay card, one-time documentation, built-in cost escalation in the limit and any number of drawals within the limit. Marginal farmers can get a flexible limit of Rs 10,000 to Rs 50,000 (Flexi KCC) based on land holding and crops grown. Loans up to Rs 3 lakh are provided under KCC; collateral-free limit was raised from Rs 1 lakh to Rs 1.60 lakh in February 2019, and loans above Rs 1.6 lakh up to Rs 3 lakh are collateral-free where a tri-partite agreement among borrower, milk union and bank is in place. Under the Modified Interest Subvention Scheme for 2025-26, short term crop loans and allied activity loans up to Rs 3 lakh carry a lending rate of 7% per annum, with an additional 3% prompt repayment incentive, so farmers repaying on time pay 4% per annum. Small and marginal farmers can get interest subvention for up to six more months after harvest against negotiable warehouse receipts for produce stored in WDRA-accredited warehouses.",
   "eligibility": {
     "occupation": [
-      "Owner cultivator farmer",
-      "Tenant farmer",
-      "Oral lessee",
-      "Share cropper"
+      "farmer",
+      "tenant-farmer",
+      "sharecropper"
     ],
     "notes": "Individual or joint borrowers who are owner cultivators, tenant farmers, oral lessees and share croppers are eligible, as are Self Help Groups (SHGs) or Joint Liability Groups (JLGs) of farmers including tenant farmers and share croppers. KCC is also available to Animal Husbandry and Fisheries farmers for working capital needs (extended in 2019). For interest subvention benefits, Aadhaar seeding and authentication (e-KYC) is mandatory. A farmer can receive interest subvention through multiple KCC accounts only up to an overall limit of Rs 3 lakh, and for a specific land parcel through only one KCC account (the one with the highest sanctioned loan if there are several). The 2025-26 interest subvention sub-limit is Rs 2 lakh per farmer for those involved only in animal husbandry, dairy, fisheries, bee keeping etc. Banks decide the credit limit and the validity period of the card."
   },

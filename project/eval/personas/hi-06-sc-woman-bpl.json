@@ -1,0 +1,41 @@
+{
+  "id": "hi-06-sc-woman-bpl",
+  "lang": "hi",
+  "description": "42-year-old SC BPL woman labourer in a Gurdaspur village, family income Rs 50,000",
+  "profile": {
+    "age": 42,
+    "gender": "female",
+    "district": "Gurdaspur",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 50000,
+    "occupation": "labourer",
+    "education": "class-5",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-ujjwala",
+    "punjab-nfsa-ration",
+    "rashtriya-arogya-nidhi",
+    "vb-g-ram-g",
+    "pmay-gramin",
+    "stand-up-india",
+    "punjab-sc-finance-corporation-loans"
+  ],
+  "mustNotMatch": [
+    "ignoaps",
+    "punjab-old-age-pension",
+    "pmay-urban",
+    "atal-pension-yojana",
+    "punjab-widow-destitute-women-pension"
+  ],
+  "chatScript": [
+    "मैं गुरदासपुर के गाँव में मज़दूरी करती हूँ। गैस कनेक्शन और राशन के लिए क्या करूँ?",
+    "उम्र 42 साल, अनुसूचित जाति। हमारे पास बीपीएल कार्ड है।",
+    "घर की कमाई 50 हज़ार साल की है। पाँचवीं पास हूँ, शादीशुदा हूँ।"
+  ]
+}
