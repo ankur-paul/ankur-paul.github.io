@@ -1,0 +1,38 @@
+{
+  "id": "hi-02-migrant-labourer",
+  "lang": "hi",
+  "description": "26-year-old OBC migrant construction labourer in Ludhiana, not a Punjab domicile, family income Rs 1.4 lakh",
+  "profile": {
+    "age": 26,
+    "gender": "male",
+    "district": "Ludhiana",
+    "area": "urban",
+    "socialCategory": "OBC",
+    "annualFamilyIncome": 140000,
+    "occupation": "labourer",
+    "education": "class-8",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": false
+  },
+  "mustMatch": [
+    "pm-shram-yogi-maandhan",
+    "atal-pension-yojana",
+    "pmay-urban",
+    "pmkvy",
+    "pm-mudra"
+  ],
+  "mustNotMatch": [
+    "punjab-backfinco-loans",
+    "punjab-mukh-mantri-sehat-yojana",
+    "punjab-cancer-raahat-kosh",
+    "post-matric-scholarship-obc",
+    "pmay-gramin"
+  ],
+  "chatScript": [
+    "bhai main Bihar se hoon, Ludhiana mein mazdoori karta hoon. pension wali koi yojana hai?",
+    "umar 26 saal, OBC. ghar ki kamai 1.4 lakh saal ki hai. Punjab ka domicile nahi hai."
+  ]
+}

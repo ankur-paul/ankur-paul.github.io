@@ -12,7 +12,9 @@
   "benefits": "Incentive of Rs.1500 per acre for farmers who sow paddy directly (without transplanting). The amount is transferred directly to the farmer's bank account through the DSR portal.",
   "eligibility": {
     "occupation": [
-      "farmer"
+      "farmer",
+      "tenant-farmer",
+      "sharecropper"
     ],
     "notes": "The farmer must sow paddy directly (without transplanting). The incentive is paid per acre of land under direct sowing. Fields are checked: in 2023 the first verification of direct sowing was done in farmers' fields from 26 June to 15 July. The portal shows the farmer's personal and bank details as registered on the grain procurement/e-mandi portal. The dates and portal link in the source are for the 2023 season, so check with the nearest agriculture office for the current season."
   },

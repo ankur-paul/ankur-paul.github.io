@@ -1,0 +1,39 @@
+{
+  "id": "en-05-street-vendor",
+  "lang": "en",
+  "description": "35-year-old OBC street vendor in Ludhiana, family income Rs 1.2 lakh",
+  "profile": {
+    "age": 35,
+    "gender": "male",
+    "district": "Ludhiana",
+    "area": "urban",
+    "socialCategory": "OBC",
+    "annualFamilyIncome": 120000,
+    "occupation": "street-vendor",
+    "education": "class-8",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-svanidhi",
+    "pm-mudra",
+    "pmay-urban",
+    "pm-shram-yogi-maandhan",
+    "atal-pension-yojana",
+    "pmegp"
+  ],
+  "mustNotMatch": [
+    "pmay-gramin",
+    "vb-g-ram-g",
+    "sbm-gramin-toilet",
+    "pm-kisan",
+    "pm-vishwakarma"
+  ],
+  "chatScript": [
+    "I sell vegetables from a cart in Ludhiana. Can I get a loan?",
+    "I'm 35, OBC, studied till 8th. Our family earns about 1.2 lakh a year. We don't own a pucca house."
+  ]
+}

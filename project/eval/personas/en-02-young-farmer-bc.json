@@ -1,0 +1,40 @@
+{
+  "id": "en-02-young-farmer-bc",
+  "lang": "en",
+  "description": "32-year-old BC farmer in Moga with 1.5 acres, family income Rs 90,000",
+  "profile": {
+    "age": 32,
+    "gender": "male",
+    "district": "Moga",
+    "area": "rural",
+    "socialCategory": "BC",
+    "annualFamilyIncome": 90000,
+    "occupation": "farmer",
+    "education": "class-12",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 1.5,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-kisan-maandhan",
+    "pm-kisan",
+    "atal-pension-yojana",
+    "kisan-credit-card",
+    "punjab-backfinco-loans",
+    "pm-shram-yogi-maandhan"
+  ],
+  "mustNotMatch": [
+    "punjab-sc-finance-corporation-loans",
+    "ignoaps",
+    "aicte-pragati-scholarship",
+    "punjab-old-age-pension",
+    "pm-vidyalaxmi"
+  ],
+  "chatScript": [
+    "Is there any pension for small farmers? I'm 32.",
+    "I have 1.5 acres in Moga. Backward class. Income around 90 thousand a year.",
+    "Did 12th, married, not BPL."
+  ]
+}

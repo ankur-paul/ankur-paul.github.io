@@ -1,0 +1,40 @@
+{
+  "id": "hi-01-sc-sharecropper",
+  "lang": "hi",
+  "description": "30-year-old SC sharecropper in a Sangrur village, no land of his own, family income Rs 80,000",
+  "profile": {
+    "age": 30,
+    "gender": "male",
+    "district": "Sangrur",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 80000,
+    "occupation": "sharecropper",
+    "education": "class-5",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "kisan-credit-card",
+    "pmfby",
+    "soil-health-card",
+    "punjab-sc-finance-corporation-loans",
+    "pm-shram-yogi-maandhan",
+    "vb-g-ram-g"
+  ],
+  "mustNotMatch": [
+    "pm-kisan",
+    "pm-kisan-maandhan",
+    "pm-kusum",
+    "punjab-backfinco-loans",
+    "pmay-urban"
+  ],
+  "chatScript": [
+    "मैं बटाई पर खेती करता हूँ, अपनी ज़मीन नहीं है। क्या मुझे किसान क्रेडिट कार्ड मिल सकता है?",
+    "मेरी उम्र 30 साल है, अनुसूचित जाति से हूँ। संगरूर के गाँव में रहता हूँ।",
+    "घर की सालाना आमदनी करीब 80 हज़ार है। पाँचवीं तक पढ़ा हूँ।"
+  ]
+}

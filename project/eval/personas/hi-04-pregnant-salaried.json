@@ -1,0 +1,39 @@
+{
+  "id": "hi-04-pregnant-salaried",
+  "lang": "hi",
+  "description": "27-year-old salaried, pregnant woman in Mohali, family income Rs 4 lakh",
+  "profile": {
+    "age": 27,
+    "gender": "female",
+    "district": "SAS Nagar (Mohali)",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 400000,
+    "occupation": "salaried",
+    "education": "ug",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-matru-vandana-yojana",
+    "anganwadi-supplementary-nutrition",
+    "punjab-free-bus-travel-women",
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "pmay-urban",
+    "atal-pension-yojana"
+  ],
+  "mustNotMatch": [
+    "pmay-gramin",
+    "ignoaps",
+    "punjab-nfsa-ration",
+    "rashtriya-arogya-nidhi",
+    "pm-kisan"
+  ],
+  "chatScript": [
+    "मैं गर्भवती हूँ, पहला बच्चा है। सरकार से क्या मदद मिलेगी?",
+    "मेरी उम्र 27 साल है, मोहाली में प्राइवेट नौकरी करती हूँ। घर की आय 4 लाख सालाना है।"
+  ]
+}

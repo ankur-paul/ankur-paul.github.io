@@ -1,0 +1,38 @@
+{
+  "id": "en-06-disability-60",
+  "lang": "en",
+  "description": "28-year-old unemployed man in Patiala with 60% disability, family income Rs 50,000",
+  "profile": {
+    "age": 28,
+    "gender": "male",
+    "district": "Patiala",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 50000,
+    "occupation": "unemployed",
+    "education": "class-12",
+    "disabilityPercent": 60,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-disability-pension",
+    "pmkvy",
+    "punjab-ghar-ghar-rozgar",
+    "atal-pension-yojana"
+  ],
+  "mustNotMatch": [
+    "aicte-saksham-scholarship",
+    "ignoaps",
+    "pm-kisan",
+    "pmay-gramin",
+    "punjab-free-bus-travel-women"
+  ],
+  "chatScript": [
+    "I have a 60% locomotor disability. Is there any pension?",
+    "I'm 28, from Patiala city, not working right now. Family income is around 50 thousand a year.",
+    "I passed 12th. General category, not married."
+  ]
+}

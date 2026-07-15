@@ -1,0 +1,37 @@
+{
+  "id": "pa-10-widow-75-urban",
+  "lang": "pa",
+  "description": "75-year-old widow living with her son in Patiala city, family income Rs 3 lakh",
+  "profile": {
+    "age": 75,
+    "gender": "female",
+    "district": "Patiala",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 300000,
+    "occupation": "homemaker",
+    "education": "none",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "widow",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "ayushman-vay-vandana",
+    "punjab-mukh-mantri-sehat-yojana",
+    "punjab-free-bus-travel-women",
+    "punjab-mawan-dheeyan-satkar-yojana"
+  ],
+  "mustNotMatch": [
+    "punjab-old-age-pension",
+    "ignoaps",
+    "punjab-widow-destitute-women-pension",
+    "pm-matru-vandana-yojana",
+    "pmay-gramin"
+  ],
+  "chatScript": [
+    "ਮੇਰੀ ਮਾਤਾ ਜੀ 75 ਸਾਲ ਦੇ ਹਨ, ਵਿਧਵਾ ਹਨ। ਉਹ ਸਾਡੇ ਨਾਲ ਪਟਿਆਲਾ ਸ਼ਹਿਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।",
+    "ਪਰਿਵਾਰ ਦੀ ਆਮਦਨ 3 ਲੱਖ ਸਾਲ ਦੀ ਹੈ। ਉਹਨਾਂ ਦੇ ਇਲਾਜ ਲਈ ਕੋਈ ਸਕੀਮ ਹੈ?"
+  ]
+}

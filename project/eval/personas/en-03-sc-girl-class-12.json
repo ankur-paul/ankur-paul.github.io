@@ -1,0 +1,38 @@
+{
+  "id": "en-03-sc-girl-class-12",
+  "lang": "en",
+  "description": "17-year-old SC girl in class 12 in Jalandhar, family income Rs 1.5 lakh",
+  "profile": {
+    "age": 17,
+    "gender": "female",
+    "district": "Jalandhar",
+    "area": "urban",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 150000,
+    "occupation": "student",
+    "education": "class-12",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "post-matric-scholarship-sc",
+    "mai-bhago-vidya-scheme",
+    "nmmss",
+    "punjab-free-bus-travel-women"
+  ],
+  "mustNotMatch": [
+    "pre-matric-scholarship-sc",
+    "pm-ujjwala",
+    "aicte-pragati-scholarship",
+    "atal-pension-yojana",
+    "pm-kisan",
+    "top-class-education-sc"
+  ],
+  "chatScript": [
+    "I'm in class 12 at a government school in Jalandhar. Any scholarships for me?",
+    "I'm 17, SC category. My parents earn about 1.5 lakh a year."
+  ]
+}

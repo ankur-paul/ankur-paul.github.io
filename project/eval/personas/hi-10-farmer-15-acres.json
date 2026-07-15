@@ -1,0 +1,38 @@
+{
+  "id": "hi-10-farmer-15-acres",
+  "lang": "hi",
+  "description": "50-year-old General-category farmer in Ludhiana with 15 acres, family income Rs 15 lakh",
+  "profile": {
+    "age": 50,
+    "gender": "male",
+    "district": "Ludhiana",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 1500000,
+    "occupation": "farmer",
+    "education": "ug",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 15,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-kisan",
+    "kisan-credit-card",
+    "smam",
+    "soil-health-card",
+    "agriculture-infrastructure-fund"
+  ],
+  "mustNotMatch": [
+    "pm-kisan-maandhan",
+    "pmay-urban",
+    "punjab-nfsa-ration",
+    "aicte-pragati-scholarship",
+    "pm-yasasvi"
+  ],
+  "chatScript": [
+    "मेरे पास लुधियाना में 15 एकड़ ज़मीन है। कोल्ड स्टोरेज बनाने के लिए कोई सरकारी मदद है?",
+    "उम्र 50 साल, जनरल। परिवार की आय करीब 15 लाख सालाना। ग्रेजुएट हूँ।"
+  ]
+}
