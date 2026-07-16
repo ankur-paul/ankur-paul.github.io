@@ -1,0 +1,73 @@
+% week2.tex: Week 2 report. Build with `make week2` (writes ../pdfs/Week2.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportweek{2}
+
+\reporttopic{Scheme Dataset, Eligibility Engine and Retrieval}
+
+\reportsection{Objective}
+To finish the scheme dataset and build the two parts the chat agent will stand on: an eligibility engine that
+decides which schemes a person matches, and a search over the scheme text that can answer questions in
+Punjabi, Hindi or English. The goal was also to test the matching against a set of made-up people, so I know
+it gives the right schemes before any AI is involved.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Added 38 more schemes to the source list and extracted them with the script from Week 1, for 68 in
+    total across seven categories: education, pensions, agriculture, jobs and loans, women and children,
+    housing and food, and health. All 93 new source pages and PDFs were fetched and every file passed
+    validation.
+  \item Reviewed the 38 new files against their sources, so all 68 are now marked as checked.
+  \item Built the eligibility engine test-first with \textbf{Vitest}: \texttt{match} checks a profile against
+    each rule of a scheme (age, gender, category, income, occupation, education, domicile, land and so on),
+    \texttt{rank} orders the matches, and \texttt{nextQuestions} picks the one or two questions that would
+    settle the most schemes.
+  \item Wrote 30 test personas, ten per language, such as a farmer with 8 acres, an SC labourer of 68, a
+    widow of 45 and a girl in class 11. Each lists the schemes it must and must not match, plus a few chat
+    lines for testing the agent later.
+  \item Wrote \texttt{eval:match}, which runs the engine on every persona and fails if a scheme is missing or
+    wrongly included.
+  \item Split each scheme into chunks (summary, eligibility, documents and steps), embedded them with
+    \textbf{Gemini} into \textbf{pgvector} in Neon, and wrote a search that returns the closest chunks for a
+    question.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Writing the tests before the code made me decide the edge cases first: an age equal to the limit
+    passes, and a rule the scheme doesn't state never rules anyone out.
+  \item An embedding model can match a Punjabi or Hindi question to English scheme text. A question about
+    widow pension documents found the right chunk in all three languages.
+  \item The evaluation found real data errors that the review had missed, because it tests the data and the
+    engine together.
+  \item Ended the week with 68 reviewed schemes, 129 passing tests, and an evaluation where all 30 personas
+    pass: 157 of 157 required matches found and none of the 156 forbidden ones.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Occupation and education were free text, like ``Owner cultivator farmer'' or ``Class IX'', so no
+    profile could ever match them. I moved them to one fixed list of values. With the other fixes the
+    evaluation found, 27 scheme files changed.
+  \item Some scholarships didn't list ``student'' at all, so one of them matched a 62-year-old widow. The
+    persona evaluation caught this.
+  \item Some schemes have changed: MGNREGA was replaced by a new act in 2025, and a few sources disagree on
+    amounts or income limits. I flagged these and checked them during the review.
+  \item Searching inside one scheme through the vector index could return none of its chunks, because the
+    index filters after it searches, so I read that scheme's chunks directly.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Build the agent's tools, the agent loop and the system prompt, on top of a module that calls Claude
+    and falls back to Gemini when Claude fails.
+  \item Add the streaming chat API and the chat screen with scheme cards and a profile sheet.
+  \item Add a document checklist to the scheme page and an ``Ask about this scheme'' button that opens the chat.
+\end{itemize}
+
+\reportend
+
+\end{document}
