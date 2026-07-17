@@ -1,5 +1,5 @@
 # T17 — Agent tools, agent loop and streaming /api/chat
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T09, T13, T16 · **Branch:** t17-agent-api
 
 ## Goal
@@ -30,6 +30,31 @@ updates, scheme matches, document checks. The chat UI (T18) renders them. Decisi
 - Client messages carry plain text only; tool calls/results live only inside one request's loop.
 - `find_schemes` reads schemes once per request (`listSchemes()`), reviewed only.
 - No rate limiting or logging here (T20 adds both to this route).
+- Done as built:
+  - `ToolCtx` also has `schemes()`: every reviewed scheme, read with `listSchemes()` at most once per request.
+    `get_scheme`, `check_documents` and `search_scheme_info` use it too, so unreviewed schemes never reach the model.
+  - `update_profile` has its own input schema: the Profile fields without numeric bounds (Claude's strict tool
+    schemas reject `minimum`/`maximum`), checked against `ProfileSchema` after merging. It also takes
+    `clear: ProfileField[]` to remove fields. Without it the model saved `maritalStatus: unmarried` and
+    `punjabDomicile: true` for the Check message in 3 of 3 runs, then said it couldn't undo them; with it, 2 of 2
+    runs saved only what the user said.
+  - `runTools` runs `update_profile` calls first, one at a time, then the other calls in parallel, so they see the
+    merged profile. Results go back in call order in one user message. Unknown tools, bad input and thrown errors
+    become `isError` results and the loop goes on.
+  - When the model wrote text in an earlier round, the next round's text starts with a paragraph break.
+  - Round 6 ending in tool calls stops the loop without running them (logged); `done` follows.
+  - `done` carries the last round's provider and the usage summed over rounds. Any `chat()` failure is
+    `llm_unavailable`, anything else `internal`; bad bodies get a 400 with one `error` event. A client disconnect
+    stops the loop at its next event, which aborts the model request.
+  - No `runtime` export in the route: Next 16 with `cacheComponents` rejects it, and Node is the default.
+  - Checked live on 2026-11-28 after `npm run seed -- --no-embed` (Gemini embeddings returned 429, quota): the Check
+    gives `profile` (age 19, SC, class-12, Ludhiana), `schemes`, streamed `text`, `done` in about 17 s; a Punjabi
+    follow-up answered in Punjabi; a document question gave a `docs` event. The Gemini fallback isn't exercised
+    yet (same quota).
+  - Data problems found, not fixed here: `post-matric-scholarship-sc` states education as "Post-matriculation or
+    post-secondary stage", so a `class-12` profile fails it (exact text match; T14's eval should catch these); 28
+    scheme files have no `documents`; the dev DB still has the `sample-scholarship` test row from T13, and it holds
+    the only embedded chunks.
 
 ## Tests
 - `tests/agent/tools.test.ts`: each tool's `run` with stubbed DB/search (profile merge, ranking output shape,
@@ -43,7 +68,7 @@ updates, scheme matches, document checks. The chat UI (T18) renders them. Decisi
 → `profile` event with age/socialCategory/education, `schemes` event listing scholarships, streamed `text`, `done`.
 
 ## Done when
-- [ ] Five tools implemented and tested
-- [ ] `runAgent` loops tools to a final answer, max 6 rounds
-- [ ] `/api/chat` streams the six event types as in Check
-- [ ] Committed: `T17: agent loop and chat API`
+- [x] Five tools implemented and tested
+- [x] `runAgent` loops tools to a final answer, max 6 rounds
+- [x] `/api/chat` streams the six event types as in Check
+- [x] Committed: `T17: agent loop and chat API`
