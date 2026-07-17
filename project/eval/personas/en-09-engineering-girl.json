@@ -1,0 +1,37 @@
+{
+  "id": "en-09-engineering-girl",
+  "lang": "en",
+  "description": "18-year-old girl in first-year engineering in Mohali, family income Rs 6 lakh",
+  "profile": {
+    "age": 18,
+    "gender": "female",
+    "district": "SAS Nagar (Mohali)",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 600000,
+    "occupation": "student",
+    "education": "ug",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "aicte-pragati-scholarship",
+    "pm-vidyalaxmi",
+    "punjab-free-bus-travel-women"
+  ],
+  "mustNotMatch": [
+    "central-sector-scholarship-college-students",
+    "pm-yasasvi",
+    "post-matric-scholarship-sc",
+    "pre-matric-scholarship-minorities",
+    "nmmss",
+    "merit-cum-means-scholarship-minorities"
+  ],
+  "chatScript": [
+    "I just joined B.Tech first year in Mohali. Are there scholarships for girls?",
+    "I'm 18, general category. My parents earn about 6 lakh a year."
+  ]
+}

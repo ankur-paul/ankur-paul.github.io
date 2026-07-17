@@ -1,0 +1,44 @@
+{
+  "id": "en-04-widow-62-bathinda",
+  "lang": "en",
+  "description": "62-year-old BPL widow in a Bathinda village, family income Rs 48,000",
+  "profile": {
+    "age": 62,
+    "gender": "female",
+    "district": "Bathinda",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 48000,
+    "occupation": "homemaker",
+    "education": "class-5",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "widow",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "ignoaps",
+    "punjab-old-age-pension",
+    "punjab-nfsa-ration",
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "punjab-free-bus-travel-women",
+    "rashtriya-arogya-nidhi",
+    "pmay-gramin",
+    "sbm-gramin-toilet"
+  ],
+  "mustNotMatch": [
+    "ayushman-vay-vandana",
+    "atal-pension-yojana",
+    "pm-matru-vandana-yojana",
+    "pm-kisan",
+    "nmmss",
+    "central-sector-scholarship-college-students",
+    "pm-yasasvi"
+  ],
+  "chatScript": [
+    "My husband passed away. I am 62 and live in a village near Bathinda.",
+    "We have a BPL card. The family income is about 48,000 a year. We have no land.",
+    "I studied till 5th class."
+  ]
+}

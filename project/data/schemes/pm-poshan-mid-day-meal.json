@@ -12,10 +12,19 @@
   "summary": "PM POSHAN (Mid Day Meal) is a centrally sponsored scheme run in Punjab through the Department of School Education. It serves one hot cooked meal on every school day to students of Balvatika and classes I to VIII in Government and Government-aided schools. It aims to give nutritional support and improve school participation.",
   "benefits": "One hot cooked meal for each eligible student on all school days, served in the school. The Punjab weekly menu (valid 01/03/2026 to 31/03/2026) is: Monday - Dal and Chapatti; Tuesday - Rajmah, Rice and Kheer; Wednesday - Black channe/white channe (mixed with potato) and Puri/Chapatti; Thursday - Karhi (mixed with potato and onion pakoras) and Rice; Friday - Seasonal vegetable and Chapatti; Saturday - Sabt Mah di Dal, Rice and seasonal fruit (Kinnu only). Material cost per student per day from 01.05.2025 is Rs 6.78 for Bal Vatika and Primary and Rs 10.17 for Upper Primary. The Government of India also provides foodgrains and bears the cost of transporting them to schools. On special occasions, the village sarpanch, donors or other well-wishers may arrange special food, fruit or sweets to be given with the meal.",
   "eligibility": {
+    "occupation": [
+      "student"
+    ],
     "education": [
-      "Balvatika",
-      "Class I-V (primary)",
-      "Class VI-VIII (upper primary)"
+      "pre-primary",
+      "class-1",
+      "class-2",
+      "class-3",
+      "class-4",
+      "class-5",
+      "class-6",
+      "class-7",
+      "class-8"
     ],
     "notes": "The student must be studying in a Government or Government-aided school. The meal is served in the school on all school days, with students seated in a row under the supervision of the Mid Day Meal in-charge. The sources state no age, income, caste or domicile conditions."
   },

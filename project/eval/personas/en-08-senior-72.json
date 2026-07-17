@@ -1,0 +1,38 @@
+{
+  "id": "en-08-senior-72",
+  "lang": "en",
+  "description": "72-year-old retired man in a Hoshiarpur village, family income Rs 2 lakh",
+  "profile": {
+    "age": 72,
+    "gender": "male",
+    "district": "Hoshiarpur",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 200000,
+    "occupation": "retired",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "ayushman-vay-vandana",
+    "punjab-mukh-mantri-sehat-yojana",
+    "ayushman-bharat-pm-jay",
+    "punjab-cancer-raahat-kosh"
+  ],
+  "mustNotMatch": [
+    "punjab-old-age-pension",
+    "ignoaps",
+    "atal-pension-yojana",
+    "pm-kisan-maandhan",
+    "pmkvy",
+    "pm-vidyalaxmi"
+  ],
+  "chatScript": [
+    "I'm 72. Is there free treatment for old people?",
+    "I live in a village in Hoshiarpur. Our family income is about 2 lakh. Not BPL."
+  ]
+}

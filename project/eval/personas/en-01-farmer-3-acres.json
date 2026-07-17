@@ -1,0 +1,41 @@
+{
+  "id": "en-01-farmer-3-acres",
+  "lang": "en",
+  "description": "45-year-old General-category farmer in Sangrur with 3 acres, family income Rs 1.8 lakh",
+  "profile": {
+    "age": 45,
+    "gender": "male",
+    "district": "Sangrur",
+    "area": "rural",
+    "socialCategory": "General",
+    "annualFamilyIncome": 180000,
+    "occupation": "farmer",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 3,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-kisan",
+    "kisan-credit-card",
+    "pmfby",
+    "soil-health-card",
+    "punjab-dsr-incentive",
+    "pm-kusum"
+  ],
+  "mustNotMatch": [
+    "pm-kisan-maandhan",
+    "atal-pension-yojana",
+    "punjab-old-age-pension",
+    "pmay-urban",
+    "post-matric-scholarship-sc",
+    "nmmss"
+  ],
+  "chatScript": [
+    "I'm a farmer in Sangrur, what schemes can I get?",
+    "I own 3 acres. I'm 45, general category, our family makes about 1.8 lakh a year.",
+    "I studied till 10th. Married, no disability, not on the BPL list."
+  ]
+}

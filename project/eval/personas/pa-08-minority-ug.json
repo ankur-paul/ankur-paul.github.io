@@ -1,0 +1,38 @@
+{
+  "id": "pa-08-minority-ug",
+  "lang": "pa",
+  "description": "19-year-old Muslim man in a B.Tech course in Malerkotla, family income Rs 1.8 lakh",
+  "profile": {
+    "age": 19,
+    "gender": "male",
+    "district": "Malerkotla",
+    "area": "urban",
+    "socialCategory": "Minority",
+    "annualFamilyIncome": 180000,
+    "occupation": "student",
+    "education": "ug",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "post-matric-scholarship-minorities",
+    "merit-cum-means-scholarship-minorities",
+    "punjab-waqf-board-scholarships",
+    "central-sector-scholarship-college-students",
+    "pm-vidyalaxmi"
+  ],
+  "mustNotMatch": [
+    "pre-matric-scholarship-minorities",
+    "post-matric-scholarship-sc",
+    "post-matric-scholarship-obc",
+    "punjab-free-bus-travel-women",
+    "punjab-sc-finance-corporation-loans"
+  ],
+  "chatScript": [
+    "ਮੈਂ ਮਲੇਰਕੋਟਲੇ ਤੋਂ ਹਾਂ ਅਤੇ ਬੀ.ਟੈਕ ਦੇ ਪਹਿਲੇ ਸਾਲ ਵਿੱਚ ਹਾਂ। ਘੱਟ ਗਿਣਤੀ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਵਜ਼ੀਫ਼ਾ ਹੈ?",
+    "ਮੇਰੀ ਉਮਰ 19 ਸਾਲ ਹੈ, ਮੁਸਲਮਾਨ ਹਾਂ। ਪਰਿਵਾਰ ਦੀ ਆਮਦਨ 1.8 ਲੱਖ ਸਾਲ ਦੀ ਹੈ।"
+  ]
+}

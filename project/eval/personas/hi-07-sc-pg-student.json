@@ -1,0 +1,38 @@
+{
+  "id": "hi-07-sc-pg-student",
+  "lang": "hi",
+  "description": "24-year-old SC woman in an MA course in Jalandhar who wants to study abroad, family income Rs 5 lakh",
+  "profile": {
+    "age": 24,
+    "gender": "female",
+    "district": "Jalandhar",
+    "area": "urban",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 500000,
+    "occupation": "student",
+    "education": "pg",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "national-overseas-scholarship-sc",
+    "top-class-education-sc",
+    "post-matric-scholarship-sc",
+    "free-coaching-sc-obc",
+    "punjab-free-bus-travel-women"
+  ],
+  "mustNotMatch": [
+    "pm-yasasvi",
+    "central-sector-scholarship-college-students",
+    "pre-matric-scholarship-sc",
+    "merit-cum-means-scholarship-minorities",
+    "nmmss"
+  ],
+  "chatScript": [
+    "मैं एम.ए. कर रही हूँ और आगे पीएचडी के लिए विदेश जाना चाहती हूँ। कोई छात्रवृत्ति है?",
+    "मेरी उम्र 24 साल है, अनुसूचित जाति से हूँ, जालंधर से। परिवार की आय 5 लाख सालाना है।"
+  ]
+}

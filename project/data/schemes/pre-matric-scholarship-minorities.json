@@ -15,8 +15,20 @@
       "Minority"
     ],
     "maxAnnualFamilyIncome": 100000,
+    "occupation": [
+      "student"
+    ],
     "education": [
-      "Class 1 to 10 in Govt. or private school"
+      "class-1",
+      "class-2",
+      "class-3",
+      "class-4",
+      "class-5",
+      "class-6",
+      "class-7",
+      "class-8",
+      "class-9",
+      "class-10"
     ],
     "punjabDomicile": true,
     "notes": "Student should have secured not less than 50% marks in the previous examination. Student should be regular in attendance. Annual income of parents from all sources must not exceed Rs. 1 lakh. Scholarship will not be given to more than two students from a family. The Punjab page does not list which minority communities are covered. A separate Ministry of Minority Affairs page lists a notice about discontinuation of coverage of classes I to VIII under this scheme from 2022-23, but its details are not given in the sources, while the Punjab Welfare Department page still describes classes 1 to 10. Please confirm current class coverage with the school or the Welfare Department."

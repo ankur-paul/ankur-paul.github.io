@@ -1,0 +1,41 @@
+{
+  "id": "pa-04-sc-labourer-68",
+  "lang": "pa",
+  "description": "68-year-old SC BPL farm labourer in a Muktsar village, family income Rs 36,000",
+  "profile": {
+    "age": 68,
+    "gender": "male",
+    "district": "Sri Muktsar Sahib",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 36000,
+    "occupation": "agricultural-labourer",
+    "education": "none",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "punjab-old-age-pension",
+    "ignoaps",
+    "punjab-nfsa-ration",
+    "rashtriya-arogya-nidhi",
+    "vb-g-ram-g",
+    "pmay-gramin",
+    "sbm-gramin-toilet"
+  ],
+  "mustNotMatch": [
+    "punjab-sc-finance-corporation-loans",
+    "pm-kisan",
+    "ayushman-vay-vandana",
+    "atal-pension-yojana",
+    "pm-shram-yogi-maandhan"
+  ],
+  "chatScript": [
+    "ਮੈਂ 68 ਸਾਲ ਦਾ ਹਾਂ, ਖੇਤਾਂ ਵਿੱਚ ਦਿਹਾੜੀ ਕਰਦਾ ਹਾਂ। ਬੁਢਾਪਾ ਪੈਨਸ਼ਨ ਕਿਵੇਂ ਮਿਲੇਗੀ?",
+    "ਅਸੀਂ ਅਨੁਸੂਚਿਤ ਜਾਤੀ ਤੋਂ ਹਾਂ, ਮੁਕਤਸਰ ਦੇ ਪਿੰਡ ਵਿੱਚ ਰਹਿੰਦੇ ਹਾਂ। ਆਪਣੀ ਜ਼ਮੀਨ ਨਹੀਂ ਹੈ।",
+    "ਸਾਲ ਦੀ ਆਮਦਨ 36 ਹਜ਼ਾਰ ਦੇ ਕਰੀਬ ਹੈ, BPL ਕਾਰਡ ਹੈ। ਪੜ੍ਹਿਆ ਨਹੀਂ।"
+  ]
+}

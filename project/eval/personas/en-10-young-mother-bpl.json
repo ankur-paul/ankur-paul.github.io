@@ -1,0 +1,42 @@
+{
+  "id": "en-10-young-mother-bpl",
+  "lang": "en",
+  "description": "24-year-old SC BPL mother in a Fazilka village, family income Rs 70,000",
+  "profile": {
+    "age": 24,
+    "gender": "female",
+    "district": "Fazilka",
+    "area": "rural",
+    "socialCategory": "SC",
+    "annualFamilyIncome": 70000,
+    "occupation": "homemaker",
+    "education": "class-10",
+    "disabilityPercent": 0,
+    "bpl": true,
+    "landholdingAcres": 0,
+    "maritalStatus": "married",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "pm-matru-vandana-yojana",
+    "anganwadi-supplementary-nutrition",
+    "pm-ujjwala",
+    "punjab-mawan-dheeyan-satkar-yojana",
+    "rashtriya-arogya-nidhi",
+    "pmay-gramin",
+    "vb-g-ram-g",
+    "punjab-sc-finance-corporation-loans"
+  ],
+  "mustNotMatch": [
+    "punjab-nfsa-ration",
+    "pmay-urban",
+    "ignoaps",
+    "pm-kisan",
+    "punjab-old-age-pension"
+  ],
+  "chatScript": [
+    "I'm pregnant with my first child. What help can I get?",
+    "I'm 24, SC, we live in a village in Fazilka. We have a BPL card.",
+    "Family income is about 70,000 a year. I studied till 10th."
+  ]
+}

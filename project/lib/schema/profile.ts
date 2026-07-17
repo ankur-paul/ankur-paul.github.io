@@ -16,9 +16,9 @@ export const ProfileSchema = z.object({
   socialCategory: SocialCategorySchema.optional(),
   /** INR per year. */
   annualFamilyIncome: z.number().nonnegative().optional(),
-  /** One value, e.g. farmer, student, labourer. */
+  /** One value from PLAN.md §3.2, e.g. farmer, student, labourer. */
   occupation: z.string().optional(),
-  /** Highest level, e.g. class-10, class-12, ug, pg, iti. */
+  /** The level studying at now, or the highest finished (PLAN.md §3.2), e.g. class-10, ug, iti. */
   education: z.string().optional(),
   disabilityPercent: z.number().min(0).max(100).optional(),
   bpl: z.boolean().optional(),

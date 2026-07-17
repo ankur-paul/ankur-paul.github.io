@@ -1,0 +1,36 @@
+{
+  "id": "pa-05-girl-class-11",
+  "lang": "pa",
+  "description": "16-year-old girl in class 11 at a government school in Ludhiana, family income Rs 2 lakh",
+  "profile": {
+    "age": 16,
+    "gender": "female",
+    "district": "Ludhiana",
+    "area": "urban",
+    "socialCategory": "General",
+    "annualFamilyIncome": 200000,
+    "occupation": "student",
+    "education": "class-11",
+    "disabilityPercent": 0,
+    "bpl": false,
+    "landholdingAcres": 0,
+    "maritalStatus": "unmarried",
+    "punjabDomicile": true
+  },
+  "mustMatch": [
+    "mai-bhago-vidya-scheme",
+    "nmmss",
+    "punjab-free-bus-travel-women"
+  ],
+  "mustNotMatch": [
+    "pm-ujjwala",
+    "pre-matric-scholarship-sc",
+    "aicte-pragati-scholarship",
+    "pm-matru-vandana-yojana",
+    "sukanya-samriddhi"
+  ],
+  "chatScript": [
+    "ਮੈਂ ਲੁਧਿਆਣੇ ਦੇ ਸਰਕਾਰੀ ਸਕੂਲ ਵਿੱਚ ਗਿਆਰ੍ਹਵੀਂ ਜਮਾਤ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹਾਂ।",
+    "ਮੇਰੀ ਉਮਰ 16 ਸਾਲ ਹੈ, ਜਨਰਲ ਕੈਟੇਗਰੀ। ਮਾਪਿਆਂ ਦੀ ਆਮਦਨ 2 ਲੱਖ ਸਾਲ ਦੀ ਹੈ। ਕੋਈ ਵਜ਼ੀਫ਼ਾ ਜਾਂ ਸਾਈਕਲ ਮਿਲ ਸਕਦਾ ਹੈ?"
+  ]
+}
