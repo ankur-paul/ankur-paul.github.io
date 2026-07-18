@@ -1,0 +1,61 @@
+% day8.tex: Day 8 report. Build with `make day8` (writes ../pdfs/Day8.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{8}
+
+\reporttopic{Eligibility Engine, Built Test-First}
+
+\reportsection{Objective}
+To build the code that decides which schemes a person matches. The chat agent, the scheme page and the
+evaluation all depend on it, so I wrote each test before its code and kept the functions free of any database
+or AI calls.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote \texttt{match}, which checks a profile against each rule a scheme states and returns a status:
+    \textit{eligible} (every rule passes), \textit{likely} (one or two details missing), \textit{need info}
+    (three or more missing) or \textit{not eligible} (any rule fails).
+  \item Covered every rule type: age range, gender, social category, maximum family income, occupation,
+    education, Punjab domicile, rural or urban, disability percentage, BPL card, land and marital status.
+  \item Made each check return passed, failed or unknown, and list the profile fields that are missing, so the
+    agent knows what it still needs to ask.
+  \item Wrote \texttt{rank}, which drops schemes the person can't get and orders the rest: eligible, then
+    likely, then need info, with schemes that state more rules first.
+  \item Wrote \texttt{nextQuestions}, which picks the one or two missing details shared by the most
+    matching schemes, so the agent asks the questions that settle the most results.
+  \item Wrote 74 tests for the three functions with \textbf{Vitest}, all passing.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Writing the tests first made me decide the edge cases before the code: an age equal to the limit
+    passes, an income equal to the limit passes, and a rule the scheme doesn't state never rules anyone out.
+  \item Pure functions are easy to test: the same profile and scheme always give the same result, with no
+    database or network needed.
+  \item A fixed order for checks and for ties keeps the results stable, which matters for tests and for the
+    chat, where the same answer should not change between turns.
+  \item Ended the day with a tested engine that the agent, the scheme page and the evaluation can share.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item An empty list in a scheme file, such as \texttt{gender: []}, would have ruled everyone out. I made
+    empty lists count as ``no rule'', and the same for an age rule with no bounds.
+  \item Occupation and education are compared as text, so I made the check ignore letter case and spaces
+    around the value.
+  \item \texttt{nextQuestions} could re-ask a detail the user had just given if it was passed an old ranked
+    list, so it skips any field the profile already has.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Write about 30 test personas with the schemes each must and must not match.
+  \item Write an evaluation that runs the engine on every persona, and fix the data until it passes.
+\end{itemize}
+
+\reportend
+
+\end{document}

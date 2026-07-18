@@ -1,0 +1,56 @@
+% day6.tex: Day 6 report. Build with `make day6` (writes ../pdfs/Day6.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{6}
+
+\reporttopic{Growing the Scheme Dataset to 68}
+
+\reportsection{Objective}
+To add the rest of the schemes, so the app covers all seven categories: education, pensions, agriculture,
+jobs and loans, women and children, housing and food, and health. The new files had to be extracted and valid,
+ready for review.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Added 38 schemes to the source list: 6 more for education, 8 for women and children, 8 for housing and
+    food, 6 for health and 10 for jobs and loans. These include PMAY, the ration scheme under NFSA, Ujjwala,
+    Ayushman Bharat, the Punjab health insurance scheme, Ashirwad, Sukanya Samriddhi, PM Mudra and PMEGP.
+  \item Used only official links: Punjab department sites, central ministry sites and official guidelines.
+  \item Ran the extraction script from Day 5 on the new schemes. All 93 new links were fetched, 57 web pages
+    and 36 PDFs, the largest 5.8 MB. All 38 extractions succeeded and the dataset now has 68 valid files.
+  \item Replaced three planned schemes. MGNREGA was replaced by VB-G RAM G, since the MGNREGA Act was repealed
+    in 2025. INSPIRE-SHE became the scholarship for students with disabilities, as its site wouldn't load.
+    Balri Rakshak Yojana became the Mawan Dheeyan Satkar Yojana, as I found no current source for it.
+  \item Wrote a list for the review of every file that needs a closer look, with the reason for each.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Government scheme pages go out of date. A scheme can be repealed, renamed or folded into another, so a
+    source's date matters as much as its content.
+  \item Recording why each file needs attention while extracting makes the review faster and more careful.
+  \item Ended the day with 68 scheme files across all seven categories, all passing validation.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Sources disagree. For Mission Vatsalya, the Punjab page gives Rs 2,000 a month and the central 2022
+    guidelines give Rs 4,000. For Nikshay Poshan the amount went from Rs 500 to Rs 1,000 in 2024.
+  \item Some sources are weak: one electricity circular with the rule in a scanned annexure, press releases
+    only, or a scanned Punjabi PDF. Some sites load only with JavaScript, so I used district pages instead.
+  \item For a few schemes the only copy of the rules was on another state's site or a non-ministry host, and
+    some schemes may lapse soon, such as PMEGP, which is approved only until March 2026.
+  \item Some pages carry spam links injected at the bottom. I checked that none of it reached the files.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Review the 38 new files against their sources, starting with the ones flagged today.
+\end{itemize}
+
+\reportend
+
+\end{document}

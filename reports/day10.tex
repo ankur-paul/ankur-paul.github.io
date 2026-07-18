@@ -1,0 +1,60 @@
+% day10.tex: Day 10 report. Build with `make day10` (writes ../pdfs/Day10.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{10}
+
+\reporttopic{Searching Scheme Text with Embeddings}
+
+\reportsection{Objective}
+To let the agent answer detailed questions about a scheme, such as which documents are needed or how to
+apply, by finding the right part of the scheme text. The search had to work for questions in Punjabi, Hindi
+and English, even though the scheme text is in English.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote a chunker that splits each scheme into sections: summary and benefits, eligibility, documents
+    and steps. Each chunk starts with the scheme's name and the section's title, and sections over 1,500
+    characters are split at paragraph or bullet breaks.
+  \item Wrote an embedding function that calls \textbf{Gemini} through \texttt{@google/genai} with the
+    \texttt{gemini-embedding-001} model, 768 dimensions and separate modes for documents and questions, sending up to
+    100 texts per request.
+  \item Extended the seed script to replace each scheme's chunks and embeddings in one transaction, so running
+    it again never duplicates rows. A flag skips the embedding step.
+  \item Wrote \texttt{searchChunks}, which embeds the question and returns the closest chunks by cosine
+    distance from \textbf{pgvector}, with their source links, optionally within one scheme.
+  \item Added \texttt{npm run search}, which prints the score, scheme, section and the start of each result.
+  \item Tested the search on four test schemes: a widow pension, an old age pension, a housing scheme and a
+    health scheme. For ``widow pension documents'' asked in English, Punjabi and Hindi, the widow pension's
+    documents chunk came first each time.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned how embeddings work: text becomes a list of numbers, and texts with similar meaning end up
+    close together, even across languages.
+  \item Putting the scheme name and section title in each chunk helps the search find the right section.
+  \item Gemini's 768-dimension output is not unit length, so the code normalises it before storing it.
+  \item Ended the day with search that finds the right chunk for questions in all three languages.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item In the current library, the newer \texttt{gemini-embedding-2} model folds a list of texts into a
+    single embedding, so it would need one request per text. The older model handles batches, so I used it.
+  \item Searching within one scheme through the vector index could return none of its chunks, because the
+    index filters after it searches. For one scheme, the search reads that scheme's chunks directly.
+  \item The seed now embeds every scheme before writing anything, so a Gemini error leaves the database as it
+    was. The 68 reviewed schemes still need to be seeded and searched together.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Build the module that calls Claude and falls back to Gemini when Claude fails.
+\end{itemize}
+
+\reportend
+
+\end{document}

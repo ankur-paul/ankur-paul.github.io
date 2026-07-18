@@ -1,0 +1,60 @@
+% day9.tex: Day 9 report. Build with `make day9` (writes ../pdfs/Day9.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{9}
+
+\reporttopic{Test Personas and Match Evaluation}
+
+\reportsection{Objective}
+To test the eligibility engine on the real scheme data with made-up people whose correct results I worked out
+by reading the scheme files. The goal was an evaluation that passes for every persona, with each fix made in
+the data or in the engine.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote 30 personas, ten each in English, Punjabi and Hindi, such as a farmer with 8 acres, an SC boy
+    in class 10, a BC widow of 45, a girl in class 11 and a widow of 75 in a city. Together they cover every
+    category, ages 16 to 75, SC, BC and General, different landholdings, and students at different levels.
+  \item Gave each persona a full profile, the schemes it must match, the schemes it must not match, and two to
+    four chat lines in its language that reveal the profile in conversation. Some use romanized Punjabi or
+    Hindi. The chat lines will be used to test the agent later.
+  \item Wrote \texttt{npm run eval:match}, which ranks the schemes for each persona and prints hits, misses
+    and wrong matches. It fails if any required scheme is missing or any forbidden one appears.
+  \item Fixed the data until it passed. All 30 personas now pass: 157 of 157 required matches are found and
+    none of the 156 forbidden ones appear, over 68 reviewed schemes.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item The evaluation found errors the review had missed, because it tests the data and the engine together
+    on realistic people.
+  \item Expected results must come from reading the scheme files, not from the engine's output, or the test
+    only repeats what the code already does.
+  \item Giving every persona all the profile fields means each scheme comes out clearly eligible or not, so a
+    missing detail can't hide a wrong rule.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Occupation and education were free text, like ``Owner cultivator farmer'' or ``Class IX'', so no
+    profile could ever match them. I moved them to one fixed list of values and wrote it into the plan.
+  \item Some scholarships didn't list ``student'' or the levels they cover, so one of them matched a
+    62-year-old widow. They now list both.
+  \item A few records lacked a rule their own text states, such as age 58 and above for the Punjab old age
+    pension, or minority students for two scholarships. I added each from the file's text or notes. In all,
+    27 scheme files changed, and no engine changes were needed.
+  \item One record, Janani Suraksha Yojana, still holds placeholder text although it was marked as reviewed.
+    It needs a fresh extraction and review.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Split the scheme text into chunks, embed them with Gemini, and add search over them.
+\end{itemize}
+
+\reportend
+
+\end{document}

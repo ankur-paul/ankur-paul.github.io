@@ -1,0 +1,59 @@
+% day2.tex: Day 2 report. Build with `make day2` (writes ../pdfs/Day2.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{2}
+
+\reporttopic{Training Website and Report Template}
+
+\reportsection{Objective}
+To get the training website ready for TR-103 and to set up a LaTeX template and build for the reports, so
+that every report has the same layout as my earlier ones and takes one command to build.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Restructured the GitHub Pages site: removed the TR-102 reports and the old final report, kept the
+    training certificate, and kept the look (background image, glass panel, college logo and footer).
+  \item Rewrote the Project section to describe the benefits assistant, with a link to the source code and a
+    placeholder for the live app.
+  \item Added a grid of report buttons. When a report is opened, the page checks with a \texttt{HEAD} request
+    whether its PDF exists and shows it, or ``Report coming soon''. This means adding a report never needs a
+    change to the page.
+  \item Removed the unused image gallery code and fixed the page title, which still said TR-102.
+  \item Checked every menu item and the phone layout in headless \textbf{Chrome} with \textbf{Playwright}.
+  \item Made a LaTeX style file for the reports: the title block, the topic heading, the section headings and
+    the closing rule, as macros, so each report only holds its text.
+  \item Wrote a \textbf{Makefile} that builds a report with \texttt{latexmk} and copies the PDF to the folder
+    the website reads from.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned to match an existing PDF layout by measuring it: I compared the positions of the lines in an
+    old report with the new one until every line of the title block was within 0.2 points.
+  \item A \texttt{HEAD} request is an easy way to check that a file exists without downloading it.
+  \item \texttt{-halt-on-error} makes a LaTeX error stop the build before a broken PDF is copied to the site.
+  \item Ended the day with a working website and a report template that builds in one command.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item I first assumed the old reports used LaTeX's default font. Checking the PDF showed they are set in
+    Times, so the template loads \texttt{times} to match.
+  \item The PDF check uses \texttt{fetch}, which doesn't work when the page is opened as a file, so the site
+    has to be tested through a local web server.
+  \item The college logo overlaps the title on narrow screens. This was already there before, so I noted it
+    instead of changing the design.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Set up the Next.js app with the landing page, an empty chat page and text in three languages.
+  \item Create the Vercel project and the database, and add the API keys.
+\end{itemize}
+
+\reportend
+
+\end{document}

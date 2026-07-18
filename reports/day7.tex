@@ -1,0 +1,58 @@
+% day7.tex: Day 7 report. Build with `make day7` (writes ../pdfs/Day7.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{7}
+
+\reporttopic{Reviewing the New Scheme Records}
+
+\reportsection{Objective}
+To check every new scheme record by hand against its official sources before the app uses it. Matching and
+answers can only be as correct as this data, so no file goes into the database until a person has reviewed
+it.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Opened each of the 38 new files beside its source pages and checked the eligibility fields, benefits,
+    documents, steps and the apply link, looking for anything the source doesn't say.
+  \item Started with the files flagged on Day 6: the ones whose sources disagree, the ones with weak or
+    scanned sources, the ones hosted outside a ministry site, and the ones that may lapse soon.
+  \item Checked how the conflicting sources had been handled. For Mission Vatsalya, both income limits are in
+    the notes and the income field is left empty, so the matcher applies neither. Nikshay Poshan uses the
+    newer Rs 1,000 a month and notes the older amount.
+  \item Checked the lapsing schemes: PMEGP is approved until March 2026, PM POSHAN runs until September 2026,
+    and the Punjab cancer relief fund may be folded into the state health scheme. Their records say so.
+  \item Approved all 38 files as extracted and marked them as reviewed.
+  \item Ran the validator in its strict mode, which fails on any unreviewed file. All 68 files passed.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item When two official sources disagree, it is safer to leave the field empty and explain both figures in
+    the notes. The matcher then never rules someone out on a wrong number, and the agent can still explain the
+    difference.
+  \item Recording the reason a file needs attention at extraction time made the review much quicker.
+  \item Git works as the admin tool: every review is a commit, so any change to the data can be traced.
+  \item Ended the day with all 68 schemes reviewed, ready for matching and search.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Reviewing is the slowest step of the data work. Each file needs its sources opened and read, and some
+    PDFs are long or scanned.
+  \item Scanned sources, such as the Punjabi PDF for the Ashirwad scheme, can't be searched, so they had to be
+    read page by page.
+  \item A record can be correct today and wrong next month. The last-verified date on each scheme tells users
+    to confirm details on the official portal.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Build the eligibility engine test-first: match, rank, and the next questions to ask.
+\end{itemize}
+
+\reportend
+
+\end{document}
