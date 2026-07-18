@@ -130,15 +130,15 @@
         background-color: rgba(255, 255, 255, 0.15) !important;
         font-weight: bold;
       }
-      .week-grid {
+      .day-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 15px;
         margin: 30px 0;
         padding: 0 20px;
       }
 
-      .week-grid a {
+      .day-grid a {
         background-color: rgba(255, 255, 255, 0.15);
         color: #ffffff;
         text-decoration: none;
@@ -151,22 +151,22 @@
         font-size: 16px;
       }
 
-      .week-grid a:hover {
+      .day-grid a:hover {
         background-color: rgba(255, 255, 255, 0.4);
         color: #000;
         transform: scale(1.05);
       }
 
+      /* Five columns at every width: one row per week. */
       @media (max-width: 600px) {
-        .week-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
-          padding: 0 10px;
+        .day-grid {
+          gap: 8px;
+          padding: 0 4px;
         }
 
-        .week-grid a {
-          padding: 12px;
-          font-size: 15px;
+        .day-grid a {
+          padding: 12px 2px;
+          font-size: 14px;
         }
       }
 
@@ -299,12 +299,8 @@
           <a href="#" onclick="showSection('projects')">Project</a>
           <a href="#" onclick="showSection('presentation')">Presentation</a>
         </div>
-        <div class="week-grid">
-          <a href="#" onclick="showSection('week1')">Week 1</a>
-          <a href="#" onclick="showSection('week2')">Week 2</a>
-          <a href="#" onclick="showSection('week3')">Week 3</a>
-          <a href="#" onclick="showSection('week4')">Week 4</a>
-        </div>
+        <!-- Day 1-20 links are added by the script at the bottom. -->
+        <div class="day-grid"></div>
       </nav>
       <section id="certificate" class="section">
         <h1>Certificate</h1>
@@ -321,24 +317,9 @@
         <p>Coming later.</p>
       </section>
 
-      <section id="week1" class="section">
-        <h1>Training Report Week 1</h1>
-        <div class="week-report"></div>
-      </section>
-
-      <section id="week2" class="section">
-        <h1>Training Report Week 2</h1>
-        <div class="week-report"></div>
-      </section>
-
-      <section id="week3" class="section">
-        <h1>Training Report Week 3</h1>
-        <div class="week-report"></div>
-      </section>
-
-      <section id="week4" class="section">
-        <h1>Training Report Week 4</h1>
-        <div class="week-report"></div>
+      <section id="day" class="section">
+        <h1></h1>
+        <div class="day-report"></div>
       </section>
 
       <section id="projects" class="section">
@@ -375,31 +356,45 @@
           section.classList.remove("active");
         });
         document.getElementById(id).classList.add("active");
-
-        const week = id.match(/^week(\d)$/);
-        if (week) loadWeek(week[1]);
       }
 
-      // Week N shows pdfs/WeekN.pdf once it exists, so report tickets never edit this file.
-      const weekLoaded = {};
+      // Day N shows pdfs/DayN.pdf once it exists, so report tickets never edit this file.
+      const DAYS = 20;
+      const dayFound = {};
 
-      async function loadWeek(n) {
-        if (weekLoaded[n]) return;
-        weekLoaded[n] = true;
+      const grid = document.querySelector(".day-grid");
+      for (let n = 1; n <= DAYS; n++) {
+        const a = document.createElement("a");
+        a.href = "#";
+        a.textContent = `Day ${n}`;
+        a.onclick = () => showDay(n);
+        grid.appendChild(a);
+      }
 
-        const box = document.querySelector(`#week${n} .week-report`);
-        const src = `pdfs/Week${n}.pdf`;
-        let found = false;
-        try {
-          const res = await fetch(src, { method: "HEAD" });
-          found = res.ok;
-        } catch (e) {
-          found = false;
+      async function showDay(n) {
+        showSection("day");
+        const section = document.getElementById("day");
+        section.querySelector("h1").textContent = `Training Report Day ${n}`;
+        const box = section.querySelector(".day-report");
+        box.className = "day-report";
+        box.innerHTML = "";
+        section.dataset.day = n;
+
+        const src = `pdfs/Day${n}.pdf`;
+        if (!(n in dayFound)) {
+          try {
+            const res = await fetch(src, { method: "HEAD" });
+            dayFound[n] = res.ok;
+          } catch (e) {
+            dayFound[n] = false;
+          }
         }
+        // A quicker click on another day may have replaced this one meanwhile.
+        if (section.dataset.day !== String(n)) return;
 
-        if (found) {
-          box.className = "week-report pdf-container";
-          box.innerHTML = `<iframe src="./${src}" title="Training Report Week ${n}"></iframe>`;
+        if (dayFound[n]) {
+          box.className = "day-report pdf-container";
+          box.innerHTML = `<iframe src="./${src}" title="Training Report Day ${n}"></iframe>`;
         } else {
           box.innerHTML = "<p>Report coming soon.</p>";
         }

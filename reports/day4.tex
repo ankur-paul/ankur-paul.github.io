@@ -1,0 +1,64 @@
+% day4.tex: Day 4 report. Build with `make day4` (writes ../pdfs/Day4.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{4}
+
+\reporttopic{Data Formats, Database and Scheme Page}
+
+\reportsection{Objective}
+To define what a scheme record and a user profile look like, store schemes in the database, and show a scheme
+on its own page. Everything after this, from extraction to matching to the chat, depends on these formats.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Defined the scheme format with \textbf{Zod}: the slug, names in three languages, level (state or
+    central), department, categories, summary, benefits, eligibility, documents, steps, the apply link, source
+    links, the last-verified date and a \texttt{reviewed} flag.
+  \item Made eligibility a set of optional fields: age range, gender, social category, maximum family income,
+    occupation, education, Punjab domicile, rural or urban, disability percentage, BPL card, maximum land and
+    marital status, plus a notes field for rules that don't fit.
+  \item Defined the user profile with the same fields, so a profile can be checked against a scheme rule by
+    rule.
+  \item Wrote \texttt{npm run validate}, which checks every scheme file against the format and that each
+    file's name matches its slug.
+  \item Wrote the database schema with \textbf{pgvector}: tables for schemes, scheme text chunks with
+    768-dimension embeddings, rate limits and chat logs, and a migrate script that sets it up.
+  \item Wrote a seed script that validates every scheme file, skips files not yet reviewed, and loads the rest
+    into the database. Running it twice does no harm.
+  \item Built the scheme detail page: benefits, who can apply, documents needed, how to apply, an ``Apply on
+    official site'' button, the sources and the last-verified date, in the chosen language.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item One Zod schema can both validate files and be turned into a JSON schema for Claude, so the extraction
+    step and the checks use the same definition.
+  \item Strict objects reject unknown keys, which catches typos in hand-edited files.
+  \item A seed script should check everything before it writes anything, so one bad file can't leave the
+    database half updated.
+  \item Ended the day with the formats, a database ready for data, and a working scheme page.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Neon's HTTP driver runs one SQL statement per query, so the migrate script splits the schema file and
+    runs it one statement at a time.
+  \item An unknown scheme address returned a page with status 200 while the data loaded. I made the page wait
+    for the database so a missing scheme gets a real 404.
+  \item The scheme text is in English for now, so the page marks it with \texttt{lang="en"} even when the
+    interface is in Punjabi or Hindi, which helps screen readers.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Write the extraction script that reads official scheme pages and fills in the scheme format with
+    Claude.
+  \item Extract the first 30 schemes and review them against their sources.
+\end{itemize}
+
+\reportend
+
+\end{document}
