@@ -3,6 +3,18 @@ import { ProfileSchema } from "@/lib/schema/profile";
 import { AreaSchema, GenderSchema, MaritalStatusSchema, SocialCategorySchema } from "@/lib/schema/scheme";
 import { defineTool } from "../types";
 
+/** The education vocabulary in PLAN.md §3.2. */
+const EDUCATION_LEVELS = [
+  "none",
+  "pre-primary",
+  ...Array.from({ length: 12 }, (_, i) => `class-${i + 1}`),
+  "iti",
+  "diploma",
+  "ug",
+  "pg",
+  "phd",
+] as [string, ...string[]];
+
 // The Profile fields again, without numeric bounds: Claude's strict tool schemas reject minimum/maximum.
 // run() checks the merged result against ProfileSchema, which has the bounds.
 const input = z
@@ -13,10 +25,14 @@ const input = z
     area: AreaSchema,
     socialCategory: SocialCategorySchema,
     annualFamilyIncome: z.number().describe("Whole family's income per year, in rupees"),
-    occupation: z.string().describe("One plain word or two in English, e.g. farmer, student, labourer, street vendor"),
-    education: z
+    occupation: z
       .string()
-      .describe("Highest class passed or now studying: class-8, class-10, class-12, iti, diploma, ug, pg"),
+      .describe(
+        "One of: farmer (owns the land), tenant-farmer, sharecropper, agricultural-labourer, labourer, street-vendor, student, homemaker, salaried, self-employed, unemployed, retired, or a craft trade in one word (carpenter, tailor, barber, potter, ...)",
+      ),
+    education: z
+      .enum(EDUCATION_LEVELS)
+      .describe("The class or course the person is in now, or the highest one finished if not studying"),
     disabilityPercent: z.number().describe("Percent on the disability certificate, 0-100"),
     bpl: z.boolean().describe("Has a BPL (below poverty line) card"),
     landholdingAcres: z.number().describe("Farm land the family owns, in acres"),
