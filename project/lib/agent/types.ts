@@ -23,7 +23,7 @@ export type DocCheck = {
   missing: string[];
 };
 
-export type ErrorCode = "llm_unavailable" | "bad_request" | "internal";
+export type ErrorCode = "llm_unavailable" | "rate_limited" | "too_long" | "bad_request" | "internal";
 
 /** What the client receives, one SSE event each. */
 export type AgentEvent =
