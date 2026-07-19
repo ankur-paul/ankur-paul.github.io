@@ -1,0 +1,62 @@
+% day3.tex: Day 3 report. Build with `make day3` (writes ../pdfs/Day3.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{3}
+
+\reporttopic{App Setup, Languages and Cloud Services}
+
+\reportsection{Objective}
+To set up the app itself: a Next.js project with tests and linting, a landing page in three languages and an
+empty chat page, and the cloud services the app will need, which are hosting, a database and the AI keys.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Created the app with \textbf{Next.js 16}, \textbf{TypeScript}, \textbf{Tailwind CSS} and
+    \textbf{shadcn/ui}, with \textbf{Vitest} for tests and ESLint for linting. I defined every npm script the
+    project will need up front, so later work only fills them in.
+  \item Built the landing page: the app name, one line on what it does, three large buttons
+    (\textit{Punjabi, Hindi, English}) and a note that it is not an official government service. Choosing a
+    language opens the chat page, which for now shows only a welcome line and the input box.
+  \item Wrote the interface text in English, Punjabi and Hindi in three JSON files, with a small
+    \texttt{t()} helper that falls back to English when a string is missing.
+  \item Stored the chosen language in a cookie, so the server renders pages in that language, and in the
+    browser's local storage, and kept the two in sync.
+  \item Kept the design simple and mobile-first: one column, one accent colour, text of at least 16 pixels,
+    buttons at least 44 pixels tall, and dark mode that follows the phone's setting.
+  \item Created a \textbf{Vercel} project for the app, added a \textbf{Neon Postgres} database through the
+    Vercel Marketplace, and added the \textbf{Claude} and \textbf{Gemini} API keys with spending limits.
+  \item Wrote \texttt{env:check}, which reports which keys are set without printing their values.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned that a server action can set the language cookie, so the whole page, including the
+    \texttt{lang} attribute of the HTML, re-renders in the new language.
+  \item Keeping all interface text in JSON files makes it easy to check that every string exists in all three
+    languages and to have the Punjabi and Hindi read by a native speaker later.
+  \item API keys live only in Vercel and in a local file that git ignores, since the repository is public.
+  \item Ended the day with an app that runs locally in three languages and a connected database.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Next.js 16 builds pages ahead of time by default, but a page that reads a cookie can't be built ahead.
+    I marked the root layout as dynamic, which suits this app since every page depends on the language.
+  \item After moving between pages, Next.js keeps the old page in the document but hidden, so my browser tests
+    had to look only at visible elements.
+  \item The newer shadcn setup uses different helper packages from older guides, and its dark mode used a CSS
+    class, which I changed to follow the system setting.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Define the scheme and profile formats and a script that validates scheme files.
+  \item Create the database tables, a seed script, and the scheme detail page.
+\end{itemize}
+
+\reportend
+
+\end{document}

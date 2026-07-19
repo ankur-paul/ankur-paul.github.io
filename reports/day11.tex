@@ -1,0 +1,62 @@
+% day11.tex: Day 11 report. Build with `make day11` (writes ../pdfs/Day11.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{11}
+
+\reporttopic{Calling Claude with a Gemini Fallback}
+
+\reportsection{Objective}
+To build one function that the chat agent can call to get a streamed reply from an AI model, with text and
+tool calls, from Claude Sonnet 5.5, and that switches to Gemini when Claude is unavailable, so a user still gets
+an answer.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Defined a message format that belongs to neither provider: user and assistant turns made of text,
+    tool calls and tool results. The same history can be sent to either model.
+  \item Wrote a \textbf{Claude} adapter for \texttt{claude-sonnet-5-5} with streaming, one retry, prompt
+    caching on the system prompt and tools, strict tool schemas, and the server-side fallback for refusals.
+  \item Wrote a \textbf{Gemini} adapter for the current Flash model, which turns the tools' \textbf{Zod}
+    schemas into Gemini function declarations.
+  \item Wrote \texttt{chat()}, which tries Claude first. If Claude fails with a rate limit, a server error, a
+    connection error or no reply within 20 seconds, before anything has been streamed, it sends the same
+    request to Gemini. Errors after the reply has started are passed on.
+  \item Wrote 21 tests with fake adapters for the fallback rules and for converting history to each
+    provider's format.
+  \item Added \texttt{npm run llm:ping}, which streams a reply and names the provider. ``Say hello in
+    Punjabi'' answered in Punjabi from Claude, and from Gemini when I forced the fallback.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item A fallback is only safe before the first token. Once the user has seen part of an answer, switching
+    models would mix two different replies.
+  \item Learned how Claude's thinking settings affect the chat history. With thinking only between tool
+    calls, a history of plain text stays valid on every turn.
+  \item Errors should be recognised by their type from the SDK, not by matching words in the message.
+  \item Ended the day with one streaming function for both models, tested and checked live.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Gemini rejects its own tool calls when they are sent back without a hidden signature, so the format
+    keeps that signature, and tool calls made by Claude are sent to Gemini with the placeholder Google
+    documents.
+  \item The Gemini library retries five times with long waits by default, which held one failed request open
+    for minutes. I turned its retries off and applied the 20-second limit to Gemini too.
+  \item Gemini returned ``high demand'' and then ``quota exceeded'' errors for the rest of the session, so a
+    full tool round trip on Gemini is checked only in tests so far.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Build the agent's tools, the agent loop and the system prompt.
+  \item Add the streaming chat API that the chat screen will use.
+\end{itemize}
+
+\reportend
+
+\end{document}

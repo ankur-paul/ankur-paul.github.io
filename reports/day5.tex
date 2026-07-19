@@ -1,0 +1,60 @@
+% day5.tex: Day 5 report. Build with `make day5` (writes ../pdfs/Day5.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{5}
+
+\reporttopic{Extracting the First 30 Schemes with Claude}
+
+\reportsection{Objective}
+To turn official scheme pages into checked scheme records. The goal for the day was a script that does the
+extraction with Claude, and the first 30 schemes in education, pensions and agriculture, each reviewed against
+its source.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Listed the first 30 schemes with their official links: 12 for education, 8 pensions and 10 for
+    agriculture, from Punjab departments and central schemes open to Punjab residents.
+  \item Wrote an extraction script that fetches each scheme's pages, turns the HTML into plain text, and asks
+    \textbf{Claude} to fill in the scheme format using \textbf{structured output}, so the answer always matches
+    the schema.
+  \item Wrote the prompt rules: use only facts from the given text, leave an eligibility field out when the
+    text doesn't state it, put unusual conditions in the notes, and keep the source's wording for the
+    eligibility text.
+  \item Sent PDF sources to Claude as documents, and ran four schemes at a time.
+  \item Extracted all 30 schemes. All sources were fetched and every file passed validation. I spot-checked
+    three files closely against their sources and found no invented facts.
+  \item Reviewed all 30 files against their sources and marked them as reviewed.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned to get structured output from Claude: the model's answer must match a JSON schema, so a bad
+    answer fails validation instead of slipping into the data.
+  \item Telling the model to leave a field out when unsure is safer than letting it guess. A missing rule
+    never rules anyone out, but a wrong rule would.
+  \item Ended the week with 30 reviewed scheme files, a working app shell, a database and a report build.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Several Punjab departments publish scheme rules only as PDFs, so the script sends PDFs to Claude as
+    documents instead of skipping them.
+  \item Some Punjab government servers use an old TLS setup, and fetching their pages failed until I allowed
+    legacy renegotiation. Certificates are still checked.
+  \item Some rules don't fit the fields. The Punjab old age pension starts at 58 for women and 65 for men, and
+    one field can't hold both, so the rule went into the notes.
+  \item Some sources are thin. PM-KISAN's record comes from two press releases only, so it has no documents
+    or steps yet.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Add the remaining schemes for about 70 in total, covering all seven categories.
+\end{itemize}
+
+\reportend
+
+\end{document}
