@@ -26,6 +26,8 @@ export type AgentDeps = {
   tools?: Tool[];
   /** Every scheme in the DB; the loop keeps the reviewed ones. */
   loadSchemes?: () => Promise<Scheme[]>;
+  /** Called with each tool call's name as it runs, for chat_logs. Inputs are left out: they hold profile facts. */
+  onToolCall?: (name: string) => void;
 };
 
 /** A failure the route turns into one `error` event. */
@@ -55,7 +57,7 @@ export function toHistory({ messages, profile, lang }: AgentInput): Msg[] {
  * emit them, then `done`. Throws AgentError; the caller turns it into an `error` event.
  */
 export async function* runAgent(input: AgentInput, deps: AgentDeps = {}): AsyncGenerator<AgentEvent> {
-  const { chat = llmChat, tools = TOOLS, loadSchemes = listSchemes } = deps;
+  const { chat = llmChat, tools = TOOLS, loadSchemes = listSchemes, onToolCall } = deps;
   const history = toHistory(input);
   const defs = tools.map((t) => t.def);
 
@@ -105,6 +107,7 @@ export async function* runAgent(input: AgentInput, deps: AgentDeps = {}): AsyncG
     }
 
     history.push({ role: "assistant", parts: [...(text ? [{ type: "text" as const, text }] : []), ...calls] });
+    calls.forEach((c) => onToolCall?.(c.name));
     const results = await runTools(calls, tools, ctx);
     yield* queued.splice(0);
     history.push({ role: "user", parts: results });
