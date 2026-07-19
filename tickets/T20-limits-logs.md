@@ -1,5 +1,5 @@
 # T20 — Rate limit, message cap, chat logs
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T17 · **Branch:** t20-limits-logs
 
 ## Goal
