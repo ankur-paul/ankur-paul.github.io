@@ -1,5 +1,5 @@
 # T22 — eval:chat and LLM-graded answer check
-**Status:** TODO
+**Status:** IN PROGRESS
 **Prereqs:** T14, T17 · **Branch:** t22-eval-chat
 
 ## Goal
