@@ -1,18 +1,20 @@
-# Build the weekly reports. `make week1` builds week1.tex and copies the PDF
-# to ../pdfs/Week1.pdf (the site picks it up from there). `make sample`
-# leaves its PDF in build/.
+# Build the day reports. `make day1` builds day1.tex and copies the PDF to
+# ../pdfs/Day1.pdf (the site picks it up from there). `make days` builds every
+# dayN.tex present. `make sample` leaves its PDF in build/.
 
 LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build
-WEEKS = week1 week2 week3 week4
+DAYS = $(foreach n,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20,day$(n))
 
-.PHONY: sample $(WEEKS) clean
+.PHONY: sample days $(DAYS) clean
 
 sample:
 	$(LATEXMK) sample.tex
 
-$(WEEKS):
+days: $(basename $(sort $(wildcard day*.tex)))
+
+$(DAYS):
 	$(LATEXMK) $@.tex
-	cp build/$@.pdf ../pdfs/W$(subst w,,$@).pdf
+	cp build/$@.pdf ../pdfs/D$(subst d,,$@).pdf
 
 clean:
 	rm -rf build

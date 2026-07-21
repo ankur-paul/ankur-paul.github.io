@@ -1,0 +1,66 @@
+% day1.tex: Day 1 report. Build with `make day1` (writes ../pdfs/Day1.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{1}
+
+\reporttopic{Project Idea and Implementation Plan}
+
+\reportsection{Objective}
+To decide what to build during the four weeks of training and to plan it in enough detail that each piece can
+be built and checked on its own. The project is a web app that helps people in Punjab find the government
+schemes, scholarships and pensions they may qualify for, in Punjabi, Hindi or English.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Fixed the scope: a working demo with about 70 hand-checked schemes, from Punjab departments and central
+    schemes open to Punjab residents. The app gives guidance, a document checklist and a link to the official
+    portal. It does not fill or submit forms.
+  \item Chose three screens and nothing more: a landing page to pick a language, a chat, and a scheme detail
+    page. There are no accounts; the profile and chat history stay in the browser.
+  \item Planned the architecture: one \textbf{Next.js} app on \textbf{Vercel}, a chat API that streams answers
+    to the browser, an AI agent with a small set of tools, and \textbf{Neon Postgres} with \textbf{pgvector} for
+    the schemes and their search index.
+  \item Designed the scheme record: names in three languages, category, benefits, structured eligibility
+    fields (age, gender, social category, income, occupation, land and so on), documents, steps, the apply link,
+    the source links and a last-verified date.
+  \item Planned the AI side: \textbf{Claude Sonnet 5.5} as the main model, \textbf{Gemini} as the fallback when
+    Claude is down, and Gemini embeddings for search. Wrote the agent's tools (update the profile, find
+    schemes, search scheme text, get a scheme, check documents) and its rules.
+  \item Planned the safety and cost limits: 30 messages per hour per IP, a message length cap, spend limits on
+    both AI accounts, and no names, Aadhaar or phone numbers asked or stored.
+  \item Split the work into 26 tickets, each with its files, tests and a ``done when'' list, and wrote a small
+    script that shows which tickets are done, in progress or ready.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Decided that code, not the AI, should decide who qualifies for a scheme. The eligibility rules are
+    stored as fields and checked by a function; the AI only explains the result and answers questions.
+  \item Learned to write a plan as decisions with reasons, so later changes can be checked against them.
+  \item Small tickets with a clear check make progress easy to see and let several pieces be built in parallel
+    on separate git branches.
+  \item Ended the day with a full plan, a four-week schedule and a ticket board.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Many features were tempting: accounts, form filling, document upload, voice. I cut them to three
+    screens and kept voice input as a stretch goal.
+  \item The answers are only as good as the scheme data, and AI extraction can make mistakes. I planned a hand
+    review of every scheme against its official source before it goes into the app.
+  \item Many users may be first-time internet users, so the plan asks for plain, short language, large buttons
+    and only one or two questions at a time.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Restructure the training website for TR-103.
+  \item Make a LaTeX template and build for the training reports.
+\end{itemize}
+
+\reportend
+
+\end{document}

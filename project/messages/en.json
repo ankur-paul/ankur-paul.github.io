@@ -146,5 +146,9 @@
       "washerman": "Washerman (dhobi)"
     }
   },
-  "limits": {}
+  "limits": {
+    "rate_limited": "You've sent a lot of messages. Please try again in an hour.",
+    "too_long": "That message is too long. Please keep it under 1,000 characters.",
+    "llm_unavailable": "The assistant is busy right now. Please try again in a minute."
+  }
 }

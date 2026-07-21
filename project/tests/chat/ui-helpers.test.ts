@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { blocks } from "@/components/chat/rich-text";
 import { errorText } from "@/components/chat/message-list";
 import { formatValue, parseInput } from "@/lib/chat/profile-fields";
+import { t } from "@/lib/i18n/t";
 
 describe("rich text blocks", () => {
   it("keeps a numbered list whole when items are separated by blank lines", () => {
@@ -45,6 +46,11 @@ describe("profile fields", () => {
 });
 
 describe("errorText", () => {
+  it("uses limits.<code> when the catalog has it", () => {
+    expect(errorText("en", "rate_limited")).toBe(t("en", "limits.rate_limited"));
+    expect(errorText("en", "rate_limited")).not.toBe(t("en", "common.error"));
+  });
+
   it("falls back to the general error when limits has no key for the code", () => {
     expect(errorText("en", "internal")).toBe("Something went wrong. Please try again.");
     expect(errorText("pa", undefined)).toBe("ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।");

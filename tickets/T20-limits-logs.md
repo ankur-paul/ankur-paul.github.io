@@ -1,5 +1,5 @@
 # T20 — Rate limit, message cap, chat logs
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T17 · **Branch:** t20-limits-logs
 
 ## Goal
@@ -22,6 +22,21 @@ request logged without personal data for debugging and evaluation. Decisions: PL
 ## Details
 Logging failures must not break the response (catch and console.error).
 
+Done as built:
+- Tool names reach the route through a new optional `onToolCall(name)` in `runAgent`'s deps. Only names are
+  logged: `update_profile` inputs are profile facts. The insert is `insertChatLog` in `lib/db/queries.ts`.
+- `ErrorCode` gained `rate_limited` and `too_long`. Responses: `too_long` is HTTP 413, `rate_limited` 429.
+  The length check runs before the rate limit, so an over-long message isn't counted. Blocked requests count.
+- If `rate_limits` can't be reached, the request goes through (logged with console.error).
+- The 20-message window drops leading assistant messages so the history starts on a user turn.
+- The log row is written after `done` is sent but before the stream closes, so the function stays alive for it.
+- Check run with curl (T18's UI isn't on main yet): limit 2, three messages from one `x-forwarded-for` gave
+  200, 200, then `{ code: "rate_limited" }` with 429; 1,001 characters gave `too_long`. `chat_logs` had both
+  rows (lang `pa`, provider `claude`, latency, tokens, tool names) and has no IP or profile column. The
+  translated message in the UI is for T18 to show. The Punjabi and Hindi strings are for T23's review.
+- Not covered: older user and assistant messages in the window have no size cap, so a hand-made request could
+  still send a large history.
+
 ## Tests
 - `tests/limits/rate-limit.test.ts` with an in-memory store: 30 allowed, 31st blocked, new window resets.
 
@@ -30,6 +45,6 @@ Temporarily set the limit to 2, send 3 messages from the UI: the third shows the
 `select lang, provider, latency_ms from chat_logs order by id desc limit 3` shows rows, no IP column.
 
 ## Done when
-- [ ] Rate limit, length cap and history cap enforced in `/api/chat`
-- [ ] `chat_logs` rows written per request without personal data
-- [ ] Committed: `T20: rate limit, caps and chat logs`
+- [x] Rate limit, length cap and history cap enforced in `/api/chat`
+- [x] `chat_logs` rows written per request without personal data
+- [x] Committed: `T20: rate limit, caps and chat logs`

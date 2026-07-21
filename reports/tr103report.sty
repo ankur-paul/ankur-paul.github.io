@@ -1,15 +1,15 @@
-% tr103report.sty: shared layout for the TR-103 weekly training reports.
+% tr103report.sty: shared layout for the TR-103 daily training reports.
 % Matches the old Day reports: A4, 12pt, Times, centred title block, bold
 % topic heading and subheadings, bullet lists, closing rule, page number
 % centred at the bottom. No dates.
 %
 % Use with \documentclass[12pt,a4paper]{article}, then in the body:
-%   \reportweek{1}             title block "Training Report Week-1"
+%   \reportday{1}              title block "Training Report Day-1"
 %   \reporttopic{...}          bold topic heading
 %   \reportsection{...}        bold subheading (Objective, Activities Performed, ...)
 %   \reportend                 centred closing rule
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{tr103report}[2026/11/28 TR-103 weekly report layout]
+\ProvidesPackage{tr103report}[2026/11/28 TR-103 day report layout]
 
 \RequirePackage[a4paper,left=30mm,right=20mm,top=25mm,bottom=20mm]{geometry}
 \RequirePackage{times}
@@ -17,10 +17,10 @@
 
 \pagestyle{plain}
 
-\newcommand{\reportweek}[1]{%
+\newcommand{\reportday}[1]{%
   \begin{center}
     \vspace*{9.8pt}
-    {\LARGE Training Report Week-#1\par}
+    {\LARGE Training Report Day-#1\par}
     \vspace{18pt}
     {\large Ankur (URN: 2302473)\par}
     \vspace{4.4pt}

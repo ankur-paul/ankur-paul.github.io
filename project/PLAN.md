@@ -25,7 +25,7 @@ This is a 4-week training project (TR-103): Mon 1 Dec to Fri 26 Dec 2026. It sho
 | Database | Neon Postgres (Vercel Marketplace) with pgvector. A Neon dev branch for local work |
 | UI | Tailwind + a few shadcn/ui components, Noto Sans (+ Gurmukhi, Devanagari), mobile-first, dark mode follows the system |
 | Cost guard | 30 messages per IP per hour (stored in Postgres), a message length cap, monthly spend limits in both provider consoles |
-| Repo | The app lives in `project/` in the tr103 repo (the public GitHub Pages site). Vercel root directory = `project/`. Weekly reports are LaTeX in `reports/` at the repo root, built into `pdfs/WeekN.pdf` |
+| Repo | The app lives in `project/` in the tr103 repo (the public GitHub Pages site). Vercel root directory = `project/`. Day reports are LaTeX in `reports/` at the repo root, built into `pdfs/DayN.pdf` |
 
 ## 2. Architecture
 
@@ -224,43 +224,42 @@ project/
   PLAN.md
 ```
 
-At the repo root: `index.html` + `pdfs/` (the training site), `reports/` (LaTeX weekly reports), `tickets/` (the work).
+At the repo root: `index.html` + `pdfs/` (the training site), `reports/` (LaTeX day reports), `tickets/` (the work).
 
 ## 11. Schedule
 
 The work is tracked as tickets in `tickets/` at the repo root (`python3 tickets/board.py`). This schedule is the overview.
 
+Each of the 20 working days gets a report (`pdfs/DayN.pdf`) on that day's work, so each week below lists its
+days. Days 1-11 are written (T27); T21 writes Days 12-15 and T25 Days 16-20 once their work is built.
+
 ### Week 1 (1-5 Dec): foundation and first data
-- [ ] Scaffold Next.js (TypeScript, Tailwind, shadcn), Vitest, lint
-- [ ] Set up Neon via the Vercel Marketplace, enable pgvector, `schema.sql`, `.env.example`
-- [ ] Zod schemas for scheme and profile
-- [ ] `sources.ts` for the first 30 schemes (education, pensions, agriculture)
-- [ ] `extract.ts` working end to end. Extract 30 schemes, start the review
-- [ ] `seed.ts` (without embeddings for now)
-- [ ] UI shell: landing, empty chat layout, scheme detail page reading from the DB, i18n strings in 3 languages
-- [ ] Week 1 report (`pdfs/Week1.pdf`)
+- [ ] Day 1: plan, architecture, data model and tickets
+- [ ] Day 2: training site restructure and the LaTeX report template (T01, T02)
+- [ ] Day 3: Next.js scaffold, i18n in 3 languages, Vercel, Neon and API keys (T03, T04)
+- [ ] Day 4: Zod schemas and validate, `schema.sql`, `seed.ts` (without embeddings), scheme detail page (T05, T06)
+- [ ] Day 5: `extract.ts` and the first 30 schemes (education, pensions, agriculture), reviewed (T07, T08)
 
 ### Week 2 (8-12 Dec): data and matching
-- [ ] Extract and review the remaining ~40 schemes (about 70 in total, all `reviewed: true`)
-- [ ] Eligibility `match` / `rank` / `nextQuestions`, test-first
-- [ ] Write the persona set and `eval:match`. Fix the data and filter until the eval passes
-- [ ] Chunking + Gemini embeddings in `seed.ts`, plus `search_scheme_info` retrieval with a quick relevance check
-- [ ] Week 2 report (`pdfs/Week2.pdf`)
+- [ ] Day 6: extract the remaining ~40 schemes (about 70 in total) (T11)
+- [ ] Day 7: review them (all `reviewed: true`) (T12)
+- [ ] Day 8: eligibility `match` / `rank` / `nextQuestions`, test-first (T09)
+- [ ] Day 9: the persona set and `eval:match`; fix the data and filter until the eval passes (T14)
+- [ ] Day 10: chunking + Gemini embeddings in `seed.ts`, plus `search_scheme_info` retrieval with a quick relevance check (T13)
 
 ### Week 3 (15-19 Dec): agent and chat
-- [ ] Check the Sonnet 5.5 thinking and history rules, then build `lib/llm` (Claude adapter, Gemini adapter, fallback) with tests for the fallback logic
-- [ ] Tools + agent loop + system prompt
-- [ ] `/api/chat` streaming over SSE. Chat UI with streaming text, scheme cards and the profile sheet
-- [ ] Document checklist on the detail page and through `check_documents`
-- [ ] "Ask about this scheme" handoff from the detail page to the chat
-- [ ] Week 3 report (`pdfs/Week3.pdf`)
+- [ ] Day 11: check the Sonnet 5.5 thinking and history rules, then build `lib/llm` (Claude adapter, Gemini adapter, fallback) with tests for the fallback logic (T16)
+- [ ] Day 12: tools + agent loop + system prompt (T17)
+- [ ] Day 13: `/api/chat` streaming over SSE (T17)
+- [ ] Day 14: chat UI with streaming text, scheme cards and the profile sheet (T18)
+- [ ] Day 15: document checklist on the detail page and through `check_documents`; "Ask about this scheme" handoff from the detail page to the chat (T19)
 
 ### Week 4 (22-26 Dec): quality, deploy, report
-- [ ] `eval:chat` + LLM-graded answer check. Fix the prompts and data based on the results
-- [ ] Language polish (native-speaker read of the Punjabi and Hindi strings)
-- [ ] Rate limiting, input caps, `chat_logs`, disclaimer
-- [ ] Deploy to Vercel (root `project/`), set env vars and spend caps, smoke test on a phone
-- [ ] Stretch: voice input
+- [ ] Day 16: rate limiting, input caps, `chat_logs`, disclaimer (T20)
+- [ ] Day 17: `eval:chat` + LLM-graded answer check (T22)
+- [ ] Day 18: fix the prompts and data based on the results; language polish (native-speaker read of the Punjabi and Hindi strings) (T22, T23)
+- [ ] Day 19: deploy to Vercel (root `project/`), set env vars and spend caps, smoke test on a phone (T24)
+- [ ] Day 20: stretch: voice input (T26)
 - [ ] Final report and presentation: later, not planned yet
 
 ## 12. Risks
@@ -281,10 +280,6 @@ The work is tracked as tickets in `tickets/` at the repo root (`python3 tickets/
 - **i18n:** `messages/{en,pa,hi}.json` with top-level sections `common landing chat scheme profile limits`. A ticket adds keys only inside the sections it owns. Language lives in the `lang` cookie and `ba.lang` in localStorage. Other localStorage keys: `ba.messages`, `ba.profile`, `ba.docs.<slug>`.
 - **App name:** "Benefits Assistant" / ਸਰਕਾਰੀ ਯੋਜਨਾ ਸਹਾਇਕ / सरकारी योजना सहायक (working name).
 - **Human tickets** (T04, T08, T12, T23) start as `BLOCKED (needs human: …)`, so agents don't take them. The user sets them DONE.
-- **Site:** TR-102 day PDFs and the old final report are removed; the certificate stays. Final Report and Presentation say "coming later". Week sections show `pdfs/WeekN.pdf` when it exists, so report tickets never edit `index.html`.
-- **Weekly reports:** pdflatex, shared `reports/tr103report.sty`. Same layout and sections as the old Day reports (Objective, Activities Performed, Learnings and Outcomes, Challenges Faced, Next Steps), 2 pages, English, no dates. Topics:
-  - Week 1: "Project Planning, Setup and Scheme Data"
-  - Week 2: "Scheme Dataset, Eligibility Engine and Retrieval"
-  - Week 3: "AI Agent and Chat Interface"
-  - Week 4: "Evaluation, Deployment and Polish"
+- **Site:** TR-102 day PDFs and the old final report are removed; the certificate stays. Final Report and Presentation say "coming later". A Day 1-20 grid shows `pdfs/DayN.pdf` when it exists, so report tickets never edit `index.html` (T27; it replaced the first Week 1-4 grid).
+- **Day reports** (T27; they replaced the first weekly reports): pdflatex, shared `reports/tr103report.sty` (`\reportday{N}`). Same layout and sections as the old Day reports (Objective, Activities Performed, Learnings and Outcomes, Challenges Faced, Next Steps), 2 pages, English, first person, no dates. Each covers its day's work in §11; Next Steps is the next day's work.
 - **Git:** each ticket is committed on its own branch and merged into `main` locally. Nothing is pushed until the user says so.

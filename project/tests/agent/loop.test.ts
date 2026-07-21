@@ -103,6 +103,16 @@ describe("runAgent", () => {
     expect(events.at(-1)?.type).toBe("done");
   });
 
+  it("reports each tool call's name to onToolCall", async () => {
+    const { chat } = fakeChat([
+      [call("c1", "update_profile", { age: 19 }), call("c2", "find_schemes", {}), done("tool_use")],
+      [{ type: "text", delta: "Done." }, done("end_turn")],
+    ]);
+    const names: string[] = [];
+    await collect(runAgent(input, { chat, loadSchemes: async () => schemes, onToolCall: (n) => names.push(n) }));
+    expect(names).toEqual(["update_profile", "find_schemes"]);
+  });
+
   it("doesn't run tool calls from a turn that didn't end with tool_use", async () => {
     const { chat, requests } = fakeChat([[call("c1", "update_profile", { age: 19 }), done("end_turn")]]);
     const events = await collect(runAgent(input, { chat, loadSchemes: async () => schemes }));

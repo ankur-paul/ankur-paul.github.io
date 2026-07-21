@@ -43,3 +43,21 @@ export async function replaceSchemeChunks(
     ),
   ]);
 }
+
+/** One /api/chat request for debugging and evaluation (PLAN.md §3.3). Callers must pass no IP and no profile. */
+export type ChatLog = {
+  lang: string;
+  provider: string;
+  turns: { role: "user" | "assistant"; text: string }[];
+  toolCalls: string[];
+  latencyMs: number;
+  inputTokens: number;
+  outputTokens: number;
+};
+
+export async function insertChatLog(log: ChatLog): Promise<void> {
+  await sql`
+    insert into chat_logs (lang, provider, turns, tool_calls, latency_ms, input_tokens, output_tokens)
+    values (${log.lang}, ${log.provider}, ${JSON.stringify(log.turns)}::jsonb, ${JSON.stringify(log.toolCalls)}::jsonb,
+            ${log.latencyMs}, ${log.inputTokens}, ${log.outputTokens})`;
+}

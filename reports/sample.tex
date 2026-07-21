@@ -1,18 +1,18 @@
 % sample.tex: filler report that uses every macro in tr103report.sty.
-% Copy it to weekN.tex, change \reportweek and \reporttopic, and replace the
-% bullets. Build with `make sample` (or `make weekN`).
+% Copy it to dayN.tex, change \reportday and \reporttopic, and replace the
+% bullets. Build with `make sample` (or `make dayN`).
 \documentclass[12pt,a4paper]{article}
 \usepackage{tr103report}
 
 \begin{document}
 
-\reportweek{0}
+\reportday{0}
 
 \reporttopic{Sample Topic for the Template}
 
 \reportsection{Objective}
-To show how a weekly report looks when it is built from the shared template. This paragraph stands in for the
-one or two sentences that say what the week was meant to achieve.
+To show how a day report looks when it is built from the shared template. This paragraph stands in for the
+one or two sentences that say what the day was meant to achieve.
 
 \reportsection{Activities Performed}
 \begin{itemize}
@@ -34,7 +34,7 @@ one or two sentences that say what the week was meant to achieve.
   \item Learned how the pieces fit together and where the tricky parts were, which made the next steps
     easier to plan.
   \item Found that small, tested steps were faster overall than one large change made all at once.
-  \item Ended the week with a working version that later weeks can build on.
+  \item Ended the day with a working version that later days can build on.
 \end{itemize}
 
 \reportsection{Challenges Faced}
@@ -52,7 +52,7 @@ one or two sentences that say what the week was meant to achieve.
 \reportsection{Next Steps}
 \begin{itemize}
   \item Finish the remaining parts of the feature.
-  \item Write tests for the cases found this week.
+  \item Write tests for the cases found today.
   \item Start on the next item in the plan.
 \end{itemize}
 
