@@ -2,7 +2,8 @@
   "common": {
     "appName": "ਸਰਕਾਰੀ ਯੋਜਨਾ ਸਹਾਇਕ",
     "disclaimer": "ਇਹ ਕੋਈ ਅਧਿਕਾਰਤ ਸਰਕਾਰੀ ਸੇਵਾ ਨਹੀਂ ਹੈ। ਵੇਰਵਿਆਂ ਦੀ ਪੁਸ਼ਟੀ ਹਮੇਸ਼ਾ ਅਧਿਕਾਰਤ ਪੋਰਟਲ 'ਤੇ ਕਰੋ।",
-    "language": "ਭਾਸ਼ਾ"
+    "language": "ਭਾਸ਼ਾ",
+    "error": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
   },
   "landing": {
     "tagline": "ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਉਹ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ, ਵਜ਼ੀਫ਼ੇ ਅਤੇ ਮਦਦ ਲੱਭੋ ਜਿਨ੍ਹਾਂ ਦੇ ਤੁਸੀਂ ਯੋਗ ਹੋ ਸਕਦੇ ਹੋ।",
@@ -10,7 +11,27 @@
   },
   "chat": {
     "empty": "ਮੈਨੂੰ ਆਪਣੇ ਬਾਰੇ ਥੋੜ੍ਹਾ ਦੱਸੋ, ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਕੰਮ ਆਉਣ ਵਾਲੀਆਂ ਯੋਜਨਾਵਾਂ ਲੱਭੀਆਂ ਜਾ ਸਕਣ।",
-    "placeholder": "ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ…"
+    "placeholder": "ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ…",
+    "starter1": "ਮੈਂ ਵਿਦਿਆਰਥੀ ਹਾਂ, ਮੈਨੂੰ ਵਜ਼ੀਫ਼ਾ ਚਾਹੀਦਾ ਹੈ",
+    "starter2": "ਮੈਂ ਕਿਸਾਨ ਹਾਂ",
+    "starter3": "ਮੈਨੂੰ ਆਪਣੀ ਮਾਂ ਲਈ ਪੈਨਸ਼ਨ ਚਾਹੀਦੀ ਹੈ",
+    "startersLabel": "ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਚੁਣੋ",
+    "send": "ਭੇਜੋ",
+    "counter": "{count}/{max}",
+    "thinking": "ਜਵਾਬ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…",
+    "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    "details": "ਵੇਰਵੇ",
+    "startOver": "ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+    "startOverConfirm": "ਕੀ ਇਹ ਗੱਲਬਾਤ ਅਤੇ ਤੁਹਾਡੇ ਵੇਰਵੇ ਮਿਟਾਉਣੇ ਹਨ?",
+    "startOverYes": "ਹਾਂ, ਮਿਟਾਓ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "you": "ਤੁਸੀਂ",
+    "assistant": "ਸਹਾਇਕ",
+    "status": {
+      "eligible": "ਯੋਗ ਲੱਗਦੇ ਹੋ",
+      "likely": "ਯੋਗ ਹੋ ਸਕਦੇ ਹੋ",
+      "need_info": "ਹੋਰ ਵੇਰਵੇ ਚਾਹੀਦੇ ਹਨ"
+    }
   },
   "scheme": {
     "benefits": "ਲਾਭ",
@@ -22,6 +43,108 @@
     "lastVerified": "ਆਖ਼ਰੀ ਵਾਰ ਜਾਂਚਿਆ ਗਿਆ: {date}",
     "notFound": "ਯੋਜਨਾ ਨਹੀਂ ਮਿਲੀ"
   },
-  "profile": {},
+  "profile": {
+    "open": "ਤੁਹਾਡੇ ਵੇਰਵੇ",
+    "title": "ਤੁਹਾਡੇ ਵੇਰਵੇ",
+    "description": "ਸਹਾਇਕ ਤੁਹਾਡੇ ਬਾਰੇ ਇਹ ਜਾਣਦਾ ਹੈ। ਇਹ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦਾ ਹੈ।",
+    "empty": "ਅਜੇ ਕੁਝ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਗੱਲਬਾਤ ਵਿੱਚ ਸਹਾਇਕ ਨੂੰ ਆਪਣੇ ਬਾਰੇ ਦੱਸੋ।",
+    "edit": "ਬਦਲੋ",
+    "save": "ਸੰਭਾਲੋ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "clear": "ਮਿਟਾਓ",
+    "editField": "{field} ਬਦਲੋ",
+    "clearField": "{field} ਮਿਟਾਓ",
+    "clearAll": "ਸਾਰੇ ਵੇਰਵੇ ਮਿਟਾਓ",
+    "clearAllConfirm": "ਕੀ ਤੁਹਾਡੇ ਸਾਰੇ ਵੇਰਵੇ ਮਿਟਾਉਣੇ ਹਨ?",
+    "confirmClear": "ਹਾਂ, ਮਿਟਾਓ",
+    "invalid": "ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਜਾਣਕਾਰੀ ਭਰੋ।",
+    "choose": "ਚੁਣੋ…",
+    "yes": "ਹਾਂ",
+    "no": "ਨਹੀਂ",
+    "acres": "{n} ਏਕੜ",
+    "percent": "{n}%",
+    "fields": {
+      "age": "ਉਮਰ",
+      "gender": "ਲਿੰਗ",
+      "district": "ਜ਼ਿਲ੍ਹਾ",
+      "area": "ਇਲਾਕਾ",
+      "socialCategory": "ਸ਼੍ਰੇਣੀ",
+      "annualFamilyIncome": "ਪਰਿਵਾਰ ਦੀ ਸਾਲਾਨਾ ਆਮਦਨ",
+      "occupation": "ਕੰਮ-ਕਾਰ",
+      "education": "ਪੜ੍ਹਾਈ",
+      "disabilityPercent": "ਅਪੰਗਤਾ",
+      "bpl": "BPL ਕਾਰਡ",
+      "landholdingAcres": "ਆਪਣੀ ਜ਼ਮੀਨ",
+      "maritalStatus": "ਵਿਆਹੁਤਾ ਸਥਿਤੀ",
+      "punjabDomicile": "ਪੰਜਾਬ ਦੇ ਪੱਕੇ ਵਸਨੀਕ"
+    },
+    "gender": {
+      "male": "ਪੁਰਸ਼",
+      "female": "ਔਰਤ",
+      "transgender": "ਟਰਾਂਸਜੈਂਡਰ"
+    },
+    "area": {
+      "rural": "ਪਿੰਡ",
+      "urban": "ਸ਼ਹਿਰ ਜਾਂ ਕਸਬਾ"
+    },
+    "socialCategory": {
+      "SC": "SC (ਅਨੁਸੂਚਿਤ ਜਾਤੀ)",
+      "ST": "ST (ਅਨੁਸੂਚਿਤ ਕਬੀਲਾ)",
+      "BC": "BC (ਪਛੜੀ ਸ਼੍ਰੇਣੀ)",
+      "OBC": "OBC (ਹੋਰ ਪਛੜੀਆਂ ਸ਼੍ਰੇਣੀਆਂ)",
+      "General": "ਜਨਰਲ",
+      "EWS": "EWS (ਆਰਥਿਕ ਤੌਰ 'ਤੇ ਕਮਜ਼ੋਰ ਵਰਗ)",
+      "Minority": "ਘੱਟ-ਗਿਣਤੀ"
+    },
+    "maritalStatus": {
+      "widow": "ਵਿਧਵਾ",
+      "divorcee": "ਤਲਾਕਸ਼ੁਦਾ",
+      "unmarried": "ਅਣਵਿਆਹੇ",
+      "married": "ਵਿਆਹੇ ਹੋਏ"
+    },
+    "education": {
+      "none": "ਕੋਈ ਪੜ੍ਹਾਈ ਨਹੀਂ",
+      "pre-primary": "ਪ੍ਰੀ-ਪ੍ਰਾਇਮਰੀ",
+      "class": "ਜਮਾਤ {n}",
+      "iti": "ITI",
+      "diploma": "ਡਿਪਲੋਮਾ",
+      "ug": "ਗ੍ਰੈਜੂਏਸ਼ਨ (UG)",
+      "pg": "ਪੋਸਟ-ਗ੍ਰੈਜੂਏਸ਼ਨ (PG)",
+      "phd": "PhD"
+    },
+    "occupation": {
+      "farmer": "ਕਿਸਾਨ (ਆਪਣੀ ਜ਼ਮੀਨ)",
+      "tenant-farmer": "ਠੇਕੇ 'ਤੇ ਖੇਤੀ ਕਰਨ ਵਾਲਾ ਕਿਸਾਨ",
+      "sharecropper": "ਹਿੱਸੇ 'ਤੇ ਖੇਤੀ ਕਰਨ ਵਾਲਾ (ਸੀਰੀ)",
+      "agricultural-labourer": "ਖੇਤ ਮਜ਼ਦੂਰ",
+      "labourer": "ਮਜ਼ਦੂਰ",
+      "street-vendor": "ਰੇਹੜੀ-ਫੜ੍ਹੀ ਵਾਲਾ",
+      "student": "ਵਿਦਿਆਰਥੀ",
+      "homemaker": "ਘਰੇਲੂ ਕੰਮ (ਗ੍ਰਹਿਣੀ)",
+      "salaried": "ਤਨਖ਼ਾਹ ਵਾਲੀ ਨੌਕਰੀ",
+      "self-employed": "ਆਪਣਾ ਕੰਮ",
+      "unemployed": "ਬੇਰੁਜ਼ਗਾਰ",
+      "retired": "ਸੇਵਾਮੁਕਤ",
+      "armourer": "ਸ਼ਸਤਰ ਬਣਾਉਣ ਵਾਲਾ",
+      "barber": "ਨਾਈ",
+      "basket-maker": "ਟੋਕਰੀ, ਚਟਾਈ ਜਾਂ ਝਾੜੂ ਬਣਾਉਣ ਵਾਲਾ",
+      "blacksmith": "ਲੁਹਾਰ",
+      "boat-maker": "ਕਿਸ਼ਤੀ ਬਣਾਉਣ ਵਾਲਾ",
+      "carpenter": "ਤਰਖਾਣ",
+      "cobbler": "ਮੋਚੀ",
+      "fishing-net-maker": "ਮੱਛੀ ਦਾ ਜਾਲ ਬਣਾਉਣ ਵਾਲਾ",
+      "garland-maker": "ਹਾਰ ਬਣਾਉਣ ਵਾਲਾ",
+      "goldsmith": "ਸੁਨਿਆਰ",
+      "locksmith": "ਤਾਲੇ ਬਣਾਉਣ ਵਾਲਾ",
+      "mason": "ਰਾਜ ਮਿਸਤਰੀ",
+      "potter": "ਘੁਮਿਆਰ",
+      "sculptor": "ਮੂਰਤੀਕਾਰ",
+      "stone-breaker": "ਪੱਥਰ ਤੋੜਨ ਵਾਲਾ",
+      "tailor": "ਦਰਜ਼ੀ",
+      "tool-kit-maker": "ਔਜ਼ਾਰ ਬਣਾਉਣ ਵਾਲਾ",
+      "toy-maker": "ਗੁੱਡੀਆਂ ਤੇ ਖਿਡੌਣੇ ਬਣਾਉਣ ਵਾਲਾ",
+      "washerman": "ਧੋਬੀ"
+    }
+  },
   "limits": {}
 }

@@ -2,7 +2,8 @@
   "common": {
     "appName": "Benefits Assistant",
     "disclaimer": "Not an official government service. Always confirm details on the official portal.",
-    "language": "Language"
+    "language": "Language",
+    "error": "Something went wrong. Please try again."
   },
   "landing": {
     "tagline": "Find government schemes, scholarships and help you may qualify for, in your language.",
@@ -10,7 +11,27 @@
   },
   "chat": {
     "empty": "Tell me a little about yourself, and I'll find schemes that may help you.",
-    "placeholder": "Type your message…"
+    "placeholder": "Type your message…",
+    "starter1": "I'm a student looking for a scholarship",
+    "starter2": "I'm a farmer",
+    "starter3": "I need a pension for my mother",
+    "startersLabel": "Try one of these",
+    "send": "Send",
+    "counter": "{count}/{max}",
+    "thinking": "Getting your answer…",
+    "retry": "Try again",
+    "details": "Details",
+    "startOver": "Start over",
+    "startOverConfirm": "Clear this chat and your details?",
+    "startOverYes": "Yes, clear",
+    "cancel": "Cancel",
+    "you": "You",
+    "assistant": "Assistant",
+    "status": {
+      "eligible": "Appears to qualify",
+      "likely": "May qualify",
+      "need_info": "Need more details"
+    }
   },
   "scheme": {
     "benefits": "Benefits",
@@ -22,6 +43,108 @@
     "lastVerified": "Last verified {date}",
     "notFound": "Scheme not found"
   },
-  "profile": {},
+  "profile": {
+    "open": "Your details",
+    "title": "Your details",
+    "description": "What the assistant knows about you. It stays on this device.",
+    "empty": "Nothing saved yet. Tell the assistant about yourself in the chat.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "editField": "Edit {field}",
+    "clearField": "Clear {field}",
+    "clearAll": "Clear all details",
+    "clearAllConfirm": "Clear all your details?",
+    "confirmClear": "Yes, clear",
+    "invalid": "Please enter a valid value.",
+    "choose": "Choose…",
+    "yes": "Yes",
+    "no": "No",
+    "acres": "{n} acres",
+    "percent": "{n}%",
+    "fields": {
+      "age": "Age",
+      "gender": "Gender",
+      "district": "District",
+      "area": "Area",
+      "socialCategory": "Category",
+      "annualFamilyIncome": "Family income per year",
+      "occupation": "Work",
+      "education": "Studies",
+      "disabilityPercent": "Disability",
+      "bpl": "BPL card",
+      "landholdingAcres": "Land owned",
+      "maritalStatus": "Marital status",
+      "punjabDomicile": "Permanent resident of Punjab"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "transgender": "Transgender"
+    },
+    "area": {
+      "rural": "Village",
+      "urban": "Town or city"
+    },
+    "socialCategory": {
+      "SC": "SC (Scheduled Caste)",
+      "ST": "ST (Scheduled Tribe)",
+      "BC": "BC (Backward Class)",
+      "OBC": "OBC (Other Backward Class)",
+      "General": "General",
+      "EWS": "EWS (Economically Weaker Section)",
+      "Minority": "Minority"
+    },
+    "maritalStatus": {
+      "widow": "Widow",
+      "divorcee": "Divorced",
+      "unmarried": "Unmarried",
+      "married": "Married"
+    },
+    "education": {
+      "none": "No schooling",
+      "pre-primary": "Pre-primary",
+      "class": "Class {n}",
+      "iti": "ITI",
+      "diploma": "Diploma",
+      "ug": "Graduation (UG)",
+      "pg": "Post-graduation (PG)",
+      "phd": "PhD"
+    },
+    "occupation": {
+      "farmer": "Farmer (own land)",
+      "tenant-farmer": "Tenant farmer",
+      "sharecropper": "Sharecropper",
+      "agricultural-labourer": "Farm labourer",
+      "labourer": "Labourer",
+      "street-vendor": "Street vendor",
+      "student": "Student",
+      "homemaker": "Homemaker",
+      "salaried": "Salaried job",
+      "self-employed": "Self-employed",
+      "unemployed": "Unemployed",
+      "retired": "Retired",
+      "armourer": "Armourer",
+      "barber": "Barber",
+      "basket-maker": "Basket, mat or broom maker",
+      "blacksmith": "Blacksmith",
+      "boat-maker": "Boat maker",
+      "carpenter": "Carpenter",
+      "cobbler": "Cobbler",
+      "fishing-net-maker": "Fishing net maker",
+      "garland-maker": "Garland maker",
+      "goldsmith": "Goldsmith",
+      "locksmith": "Locksmith",
+      "mason": "Mason",
+      "potter": "Potter",
+      "sculptor": "Sculptor or stone carver",
+      "stone-breaker": "Stone breaker",
+      "tailor": "Tailor",
+      "tool-kit-maker": "Tool kit maker",
+      "toy-maker": "Doll and toy maker",
+      "washerman": "Washerman (dhobi)"
+    }
+  },
   "limits": {}
 }

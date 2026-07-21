@@ -1,5 +1,5 @@
 # T18 — Chat UI: streaming, scheme cards, profile sheet, start over
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T17 · **Branch:** t18-chat-ui
 
 ## Goal
@@ -28,6 +28,21 @@ PLAN.md §6, §5.4.
 - Autoscroll to bottom while streaming unless the user scrolled up.
 - Don't touch `messages` sections other than `chat`, `profile`, `common.error` (T19 and T20 edit `scheme` and
   `limits` in parallel).
+- Done as built:
+  - The composer stays typeable while a reply streams; only sending waits (send button and Enter disabled), so
+    focus and the phone keyboard aren't lost after every reply.
+  - `components/chat/chat.tsx` holds the page state through `useSyncExternalStore` over `chatStore` in
+    `lib/chat/store.ts`; messages are written to localStorage when a reply ends, not on every text delta.
+  - `components/chat/rich-text.tsx` renders the small Markdown the model writes (paragraphs, lists, **bold**,
+    links) as React elements, never as HTML.
+  - `lib/chat/profile-fields.ts` holds the field order, edit controls and value formatting for the sheet.
+    Occupation labels cover the PLAN.md §3.2 list plus the PM Vishwakarma trades in the scheme data; class
+    levels share one `profile.education.class` ("Class {n}") string.
+  - Failed replies show `common.error` (or `limits.<code>`) with "Try again". So does a question left without a
+    reply, for example after a reload mid-stream. Text before and after a tool call is split into two
+    paragraphs on the client.
+  - Tests also cover the store (`tests/chat/store.test.ts`) and the formatting and parsing helpers
+    (`tests/chat/ui-helpers.test.ts`).
 
 ## Tests
 - `tests/chat/stream.test.ts`: SSE parser handles split chunks and multiple events per chunk.
@@ -39,7 +54,7 @@ scholarship cards appear, the profile sheet shows age/category/education; reload
 Also check at 375px width.
 
 ## Done when
-- [ ] Streaming chat with inline scheme cards works in all three languages
-- [ ] Profile sheet shows, edits and clears fields; state survives reload
-- [ ] Error events show a translated message and retry
-- [ ] Committed: `T18: chat UI`
+- [x] Streaming chat with inline scheme cards works in all three languages
+- [x] Profile sheet shows, edits and clears fields; state survives reload
+- [x] Error events show a translated message and retry
+- [x] Committed: `T18: chat UI`
