@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ExternalLink, MessageCircle } from "lucide-react";
+import { DocChecklist } from "@/components/scheme/DocChecklist";
+import { StatusPanel } from "@/components/scheme/StatusPanel";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { getScheme } from "@/lib/db/queries";
 import { getLang } from "@/lib/i18n/server";
 import { t, type Lang } from "@/lib/i18n/t";
-
-// Status badge, document checklist and "Ask about this scheme" come in T19.
 
 // Blocks on the database read instead of streaming behind Suspense, so an unknown slug gets a real 404 status.
 export const instant = false;
@@ -52,6 +53,8 @@ export default async function SchemePage({ params }: PageProps<"/scheme/[slug]">
           </p>
         </div>
 
+        <StatusPanel lang={lang} scheme={scheme} />
+
         <Section title={t(lang, "scheme.benefits")}>
           <p lang="en">{scheme.benefits}</p>
         </Section>
@@ -62,14 +65,7 @@ export default async function SchemePage({ params }: PageProps<"/scheme/[slug]">
 
         {scheme.documents.length > 0 && (
           <Section title={t(lang, "scheme.documents")}>
-            <ul lang="en" className="flex list-disc flex-col gap-1 pl-6">
-              {scheme.documents.map((doc) => (
-                <li key={doc.name}>
-                  {doc.name}
-                  {doc.note && <span className="text-muted-foreground"> ({doc.note})</span>}
-                </li>
-              ))}
-            </ul>
+            <DocChecklist lang={lang} slug={scheme.slug} documents={scheme.documents} />
           </Section>
         )}
 
@@ -94,6 +90,14 @@ export default async function SchemePage({ params }: PageProps<"/scheme/[slug]">
             <ExternalLink aria-hidden />
           </a>
         )}
+
+        <Link
+          href={`/chat?ask=${encodeURIComponent(scheme.slug)}`}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-14 w-full gap-2 text-lg")}
+        >
+          <MessageCircle aria-hidden />
+          {t(lang, "scheme.ask")}
+        </Link>
 
         <Section title={t(lang, "scheme.sources")}>
           <ul className="flex flex-col gap-1">

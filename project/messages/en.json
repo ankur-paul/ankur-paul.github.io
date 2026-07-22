@@ -41,7 +41,18 @@
     "apply": "Apply on official site",
     "sources": "Sources",
     "lastVerified": "Last verified {date}",
-    "notFound": "Scheme not found"
+    "notFound": "Scheme not found",
+    "statusTitle": "Your status",
+    "statusNotEligible": "Doesn't appear to qualify",
+    "statusMet": "Meets this rule",
+    "statusNotMet": "Doesn't meet this rule",
+    "statusUnknown": "Not known yet",
+    "statusHint": "Based on the details you shared in the chat. Confirm on the official site before applying.",
+    "docsHint": "Tick the documents you already have.",
+    "stillNeeded": "Still needed:",
+    "haveAll": "You have everything listed",
+    "ask": "Ask about this scheme",
+    "askPrefill": "Tell me about {name}. Am I eligible, and what do I need?"
   },
   "profile": {
     "open": "Your details",
