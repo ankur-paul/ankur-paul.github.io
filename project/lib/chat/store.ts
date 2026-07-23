@@ -3,6 +3,7 @@
 // when storage is blocked (private mode) or full; it just won't survive a reload.
 import { z } from "zod";
 import type { ErrorCode, SchemeCard } from "@/lib/agent/types";
+import { clearAllTicked } from "@/lib/scheme/docs";
 import { ProfileSchema, type Profile } from "@/lib/schema/profile";
 
 export const MESSAGES_KEY = "ba.messages";
@@ -75,9 +76,11 @@ export function loadState(): ChatState {
 export const saveMessages = (messages: ChatMessage[]) => write(MESSAGES_KEY, messages);
 export const saveProfile = (profile: Profile) => write(PROFILE_KEY, profile);
 
+/** Everything Start over forgets: chat, profile and the scheme pages' document ticks (`ba.lang` stays). */
 export function clearStored() {
   remove(MESSAGES_KEY);
   remove(PROFILE_KEY);
+  clearAllTicked();
 }
 
 export function newId(): string {

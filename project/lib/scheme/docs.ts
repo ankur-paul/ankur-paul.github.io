@@ -3,7 +3,8 @@
 // store, so the checklist still works for the visit when storage is blocked.
 import { z } from "zod";
 
-export const docsKey = (slug: string) => `ba.docs.${slug}`;
+const DOCS_PREFIX = "ba.docs.";
+export const docsKey = (slug: string) => `${DOCS_PREFIX}${slug}`;
 
 /** The listed documents not ticked yet, in the scheme's order. Ticks for documents no longer listed are ignored. */
 export function stillNeeded(documents: readonly { name: string }[], ticked: readonly string[]): string[] {
@@ -62,3 +63,19 @@ export const docsStore = {
     for (const listener of listeners) listener();
   },
 };
+
+/** Start over: forget every scheme's ticks, stored and in memory. */
+export function clearAllTicked() {
+  cache.clear();
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(DOCS_PREFIX)) keys.push(key);
+    }
+    for (const key of keys) localStorage.removeItem(key);
+  } catch {
+    // Blocked: nothing was stored anyway.
+  }
+  for (const listener of listeners) listener();
+}

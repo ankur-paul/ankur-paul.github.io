@@ -7,6 +7,10 @@ function memoryStorage() {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => void data.set(k, v),
     removeItem: (k: string) => void data.delete(k),
+    key: (i: number) => [...data.keys()][i] ?? null,
+    get length() {
+      return data.size;
+    },
     data,
   };
 }
@@ -22,6 +26,16 @@ describe("chat store", () => {
     expect(loadState()).toEqual({ messages, profile: { age: 17, socialCategory: "SC" } });
     clearStored();
     expect(loadState()).toEqual({ messages: [], profile: {} });
+  });
+
+  it("clears every scheme's document ticks but keeps the language", () => {
+    const storage = memoryStorage();
+    vi.stubGlobal("localStorage", storage);
+    storage.data.set("ba.lang", "pa");
+    storage.data.set("ba.docs.pm-kisan", JSON.stringify(["Aadhaar card"]));
+    storage.data.set("ba.docs.nmmss", JSON.stringify(["Income certificate"]));
+    clearStored();
+    expect([...storage.data.keys()]).toEqual(["ba.lang"]);
   });
 
   it("ignores stored data that is corrupt or the wrong shape", () => {

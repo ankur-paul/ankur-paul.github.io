@@ -31,7 +31,9 @@ Done as built:
   stays instant (awaiting `searchParams` and the DB at the top tripped Next 16's instant-navigation check). `?ask=`
   in the address bar is the one-time token: `Chat` drops it with `history.replaceState` before sending, so reload
   or Back never resends. An unknown slug opens the chat as usual.
-- "Start over" in the chat doesn't clear `ba.docs.*` (out of scope; left for a later ticket if wanted).
+- "Start over" in the chat also clears every `ba.docs.*` key and the in-memory ticks (`clearAllTicked()`, called
+  from `clearStored()`), so the next person on a shared phone starts with an empty checklist. Added on request
+  after the ticket was merged.
 
 ## Tests
 - `tests/scheme/doc-checklist.test.ts`: missing-list logic.
