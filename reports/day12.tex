@@ -1,0 +1,69 @@
+% day12.tex: Day 12 report. Build with `make day12` (writes ../pdfs/Day12.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{12}
+
+\reporttopic{The Agent's Tools, Loop and System Prompt}
+
+\reportsection{Objective}
+To build the agent that talks to the user: a set of tools it can call to save the user's details, find
+matching schemes and look up scheme facts, a loop that runs those tools until the model has a final answer,
+and a system prompt with the rules it must follow.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote the system prompt. It tells the model to reply in the language the user chose, to save only
+    what the user said, to ask at most one or two questions at a time, never to ask for Aadhaar, phone or
+    bank details, to take every scheme fact from tool output, and never to say ``you are eligible''.
+  \item Kept the system prompt the same for every user, so \textbf{prompt caching} works. The language and
+    the current profile go in a short context block at the start of the latest user message instead.
+  \item Wrote five tools, one file each:
+    \begin{itemize}
+      \item \texttt{update\_profile} saves the user's details;
+      \item \texttt{find\_schemes} ranks all reviewed schemes and returns the top six with the next
+        questions to ask;
+      \item \texttt{search\_scheme\_info} searches the scheme text;
+      \item \texttt{get\_scheme} returns one scheme in full;
+      \item \texttt{check\_documents} compares the documents the user has with the ones a scheme needs.
+    \end{itemize}
+  \item Gave each tool a way to send events to the app, such as a new profile or a list of scheme cards,
+    so the chat screen can show them while the model is still writing.
+  \item Wrote \texttt{runAgent}, which calls the model, runs the tools it asks for, sends the results back
+    and repeats until the model answers without tools, for at most six rounds.
+  \item Wrote 13 tests for the tools and 9 for the loop. The loop tests use a fake model that first
+    asks for \texttt{update\_profile}, then for \texttt{find\_schemes}, and then answers.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item An agent is a simple loop: the model asks for tools, the code runs them, and the model reads the
+    results. Most of the work is in the tools and the rules.
+  \item Anything that changes per user must stay out of the system prompt, or the cache misses on every
+    request.
+  \item A tool that fails should return an error to the model, not crash the request. Unknown tools, bad
+    input and thrown errors all go back as error results, and the loop goes on.
+  \item Ended the day with an agent that collects details, finds schemes and answers from the scheme data.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Claude's strict tool schemas reject minimum and maximum values, so the profile tool has its own
+    input schema without them. The merged profile is checked against the full schema afterwards.
+  \item In early runs the model saved details the user never gave, such as ``unmarried'' and ``lives in
+    Punjab'', and then said it couldn't undo them. I added a way to clear fields and a rule to save only what
+    the user said, and it mostly stopped.
+  \item When the model asks for several tools at once, the others must see the updated profile. Profile
+    updates now run first, one at a time, and the other tools then run in parallel.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Add the streaming chat API that runs the agent and sends its events to the chat screen.
+\end{itemize}
+
+\reportend
+
+\end{document}
