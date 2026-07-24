@@ -1,0 +1,63 @@
+% day14.tex: Day 14 report. Build with `make day14` (writes ../pdfs/Day14.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{14}
+
+\reporttopic{The Chat Screen}
+
+\reportsection{Objective}
+To turn \texttt{/chat} into the working assistant: the user types a message or picks a suggested start,
+watches the reply stream in, gets scheme cards under the reply, can see and edit what the assistant knows
+about them, and can start over.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote \texttt{streamChat}, which posts to \texttt{/api/chat} and reads the event stream from the
+    response, piece by piece.
+  \item Kept the messages and profile in the browser's \textbf{localStorage}, so a reload keeps the chat.
+    Every read and write is guarded, so the app still works when storage is blocked.
+  \item Built the screen in \textbf{React}: a message list, a message box with Enter to send and a
+    1,000-character counter, and scheme cards with the name in the chosen language, a status badge, a
+    one-line benefit and a link to the scheme page.
+  \item Built a profile sheet that lists every known detail with a label in the chosen language, and lets
+    the user edit a detail, clear one or clear all.
+  \item Added ``Start over'' with a confirm step on the page, an empty screen with three suggested starts,
+    automatic scrolling that stops when the user scrolls up, and a ``Try again'' button on errors.
+  \item Added all the new text in Punjabi, Hindi and English, including labels for every profile field and
+    value.
+  \item Wrote 20 tests for the stream reader, the storage and the formatting helpers, and checked that the
+    chat works in all three languages and survives a reload.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item A network chunk can end in the middle of an event or hold several events, so the reader keeps a
+    buffer and only handles complete events.
+  \item Text from the model should never be put on the page as HTML. A small renderer turns its paragraphs,
+    lists, bold text and links into React elements.
+  \item Saving to storage on every piece of text is wasteful. The chat saves once, when a reply ends.
+  \item Ended the day with a chat screen that streams replies and shows cards in all three languages.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Disabling the message box while a reply streamed closed the phone keyboard after every reply. Now
+    only sending waits, and the user can keep typing.
+  \item Text written before and after a tool call ran together, so the app splits it into two paragraphs.
+  \item A reload in the middle of a reply left a question with no answer. The app now shows ``Try again''
+    under it.
+  \item The occupation labels had to cover the trades in the scheme data as well as the planned list.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Show the user's status and a document checklist on the scheme page.
+  \item Add a button that takes a scheme from its page into the chat.
+\end{itemize}
+
+\reportend
+
+\end{document}
