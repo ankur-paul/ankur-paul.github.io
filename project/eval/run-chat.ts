@@ -1,9 +1,12 @@
 // Runs each persona's chat script through the real agent and grades the answers (PLAN.md §8, tickets/T22).
 //   npm run eval:chat [-- --only <id>] [--limit n] [--concurrency n]
 // For each persona: calls runAgent turn by turn with the persona's chatScript, carrying the profile from
-// `profile` events, and records every `schemes` event, tool call and reply. A mustMatch slug counts as found
-// when any scheme card in the conversation shows it as eligible or likely; a mustNotMatch slug on any card is a
-// violation. Then one Claude call per persona grades the replies (eval/grade.ts). Writes eval/results.md,
+// `profile` events, and records every `schemes` event, tool call and reply. Scoring uses the profile the agent
+// built: a mustMatch slug is found when rank() on that final profile gives it eligible or likely, and a
+// mustNotMatch slug that rank() returns at all is a violation (the same rules as eval:match, so the two evals
+// differ only in where the profile came from). "Shown" counts the mustMatch slugs that reached a scheme card;
+// find_schemes shows 6 at a time, so it is reported but not the target. Then one Claude call per persona grades
+// the replies (eval/grade.ts). Writes eval/results.md,
 // keeping its hand-written "## Fixes made" section, and the raw transcripts to eval/.out/ (git-ignored).
 // Spends API credit: run with --limit 3 first.
 import "../scripts/load-env";
@@ -15,7 +18,10 @@ import { runAgent, type ClientMessage } from "@/lib/agent/loop";
 import { TOOLS } from "@/lib/agent/tools";
 import type { AgentEvent, SchemeCard, Tool } from "@/lib/agent/types";
 import { CLAUDE_MODEL } from "@/lib/llm/anthropic";
-import type { Provider } from "@/lib/llm";
+import { listSchemes } from "@/lib/db/queries";
+import { rank } from "@/lib/eligibility/rank";
+import { chat, type ChatRequest, type Provider } from "@/lib/llm";
+import type { Scheme } from "@/lib/schema/scheme";
 import type { Profile } from "@/lib/schema/profile";
 import { CRITERIA, GRADER_MODEL, gradeConversation, type Grade, type TurnRecord } from "./grade";
 import { loadPersonas, PERSONAS_DIR, type Persona } from "./persona";
@@ -31,7 +37,7 @@ const { values: args } = parseArgs({
   options: {
     only: { type: "string" },
     limit: { type: "string" },
-    concurrency: { type: "string", default: "4" },
+    concurrency: { type: "string", default: "2" },
   },
 });
 
@@ -39,8 +45,11 @@ type Result = {
   persona: Persona;
   turns: TurnRecord[];
   cards: Map<string, SchemeCard["status"]>;
+  /** rank() on the final profile: status and the fields it still needs. */
+  ranked: Map<string, { status: string; missing: string[] }>;
   found: string[];
   missed: string[];
+  shown: string[];
   violations: string[];
   profile: Profile;
   profileDiff: string[];
@@ -51,7 +60,12 @@ type Result = {
   error?: string;
 };
 
-async function runPersona(persona: Persona, client: Anthropic): Promise<Result> {
+// The eval measures the Claude agent. The app's 20 s first-event timeout also fires on a slow tool-only round
+// (nothing is yielded until the tool calls are complete), which here would hand turns to Gemini's small quota.
+const EVAL_FIRST_EVENT_TIMEOUT_MS = 120_000;
+const evalChat = (req: ChatRequest) => chat(req, { firstEventTimeoutMs: EVAL_FIRST_EVENT_TIMEOUT_MS });
+
+async function runPersona(persona: Persona, client: Anthropic, schemes: Scheme[]): Promise<Result> {
   const turns: TurnRecord[] = [];
   const cards = new Map<string, SchemeCard["status"]>();
   const providers: Provider[] = [];
@@ -65,13 +79,13 @@ async function runPersona(persona: Persona, client: Anthropic): Promise<Result> 
       const record: TurnRecord = { user, reply: "", tools: [] };
       turns.push(record);
       messages.push({ role: "user", text: user });
-      for await (const e of runAgent({ messages, profile, lang: persona.lang }, { tools: recording(record) })) {
+      for await (const e of runAgent({ messages, profile, lang: persona.lang }, { chat: evalChat, tools: recording(record), loadSchemes: async () => schemes })) {
         handle(e, record);
       }
       messages.push({ role: "assistant", text: record.reply });
     }
   } catch (err) {
-    error = err instanceof Error ? err.message : String(err);
+    error = (err instanceof Error ? err.message : String(err)).slice(0, 300);
   }
 
   function handle(e: AgentEvent, record: TurnRecord) {
@@ -85,14 +99,17 @@ async function runPersona(persona: Persona, client: Anthropic): Promise<Result> 
     }
   }
 
-  const found = persona.mustMatch.filter((s) => cards.get(s) === "eligible" || cards.get(s) === "likely");
+  const ranked = new Map(rank(profile, schemes).map((m) => [m.scheme.slug, { status: m.status, missing: m.missing }]));
+  const found = persona.mustMatch.filter((s) => ["eligible", "likely"].includes(ranked.get(s)?.status ?? ""));
   const result: Result = {
     persona,
     turns,
     cards,
+    ranked,
     found,
     missed: persona.mustMatch.filter((s) => !found.includes(s)),
-    violations: persona.mustNotMatch.filter((s) => cards.has(s)),
+    shown: persona.mustMatch.filter((s) => cards.get(s) === "eligible" || cards.get(s) === "likely"),
+    violations: persona.mustNotMatch.filter((s) => ranked.has(s)),
     profile,
     profileDiff: diffProfile(persona.profile, profile),
     providers,
@@ -174,6 +191,7 @@ function graderCost(u: Anthropic.Beta.BetaUsage): number {
 function report(results: Result[], total: number, seconds: number): string {
   const must = results.reduce((n, r) => n + r.persona.mustMatch.length, 0);
   const found = results.reduce((n, r) => n + r.found.length, 0);
+  const shown = results.reduce((n, r) => n + r.shown.length, 0);
   const violations = results.reduce((n, r) => n + r.violations.length, 0);
   const graded = results.filter((r) => r.grade);
   const avgOf = (c: (typeof CRITERIA)[number]) => avg(graded.map((r) => r.grade![c].score));
@@ -192,13 +210,17 @@ function report(results: Result[], total: number, seconds: number): string {
       (results.length < total ? " (partial run)" : "") +
       `, ${Math.round(seconds)} s. Agent model ${CLAUDE_MODEL} (Gemini on fallback), grader ${GRADER_MODEL}.`,
     "",
-    "A mustMatch scheme counts as found when a scheme card in the conversation showed it as eligible or likely.",
-    "A violation is a mustNotMatch scheme on any card. Grades are 1–5 (see `eval/grade.ts`).",
+    "Scored on the profile the agent built over the conversation: a mustMatch scheme is found when the matcher",
+    "gives it eligible or likely for that profile, and a violation is a mustNotMatch scheme the matcher returns.",
+    "Shown counts mustMatch schemes that reached a scheme card (eligible or likely); find_schemes shows 6 at a time,",
+    "so this is informational. Profile counts persona fields the agent saved with the right value; the scripts",
+    "don't reveal every field. Grades are 1–5 (see `eval/grade.ts`).",
     "",
     "## Totals",
     "",
     `- mustMatch recall: **${found}/${must} (${pct(found, must)})**`,
     `- mustNotMatch violations: **${violations}**`,
+    `- mustMatch shown on a card: ${shown}/${must} (${pct(shown, must)})`,
     `- Average grades (${graded.length} graded): language ${fmt(avgOf("language"))}, grounded ${fmt(avgOf("grounded"))}, ` +
       `no certainty ${fmt(avgOf("noCertainty"))}, questions ${fmt(avgOf("questions"))}; **overall ${fmt(overall)}**`,
     `- Agent turns by provider: ${[...providerCount].map(([p, n]) => `${p} ${n}`).join(", ") || "–"}`,
@@ -208,13 +230,13 @@ function report(results: Result[], total: number, seconds: number): string {
     "",
     "## Per persona",
     "",
-    "| Persona | Lang | mustMatch | Violations | Profile | Language | Grounded | No certainty | Questions | Provider |",
-    "|---|---|---|---|---|---|---|---|---|---|",
+    "| Persona | Lang | mustMatch | Shown | Violations | Profile | Language | Grounded | No certainty | Questions | Provider |",
+    "|---|---|---|---|---|---|---|---|---|---|---|",
     ...results.map((r) => {
       const g = (c: (typeof CRITERIA)[number]) => (r.grade ? String(r.grade[c].score) : "–");
       const fields = Object.keys(r.persona.profile).length;
       const right = fields - r.profileDiff.filter((d) => !d.includes("not in persona")).length;
-      return `| ${r.persona.id} | ${r.persona.lang} | ${r.found.length}/${r.persona.mustMatch.length} | ${r.violations.length} | ${right}/${fields} | ${g("language")} | ${g("grounded")} | ${g("noCertainty")} | ${g("questions")} | ${[...new Set(r.providers)].join(", ") || "–"} |`;
+      return `| ${r.persona.id} | ${r.persona.lang} | ${r.found.length}/${r.persona.mustMatch.length} | ${r.shown.length} | ${r.violations.length} | ${right}/${fields} | ${g("language")} | ${g("grounded")} | ${g("noCertainty")} | ${g("questions")} | ${[...new Set(r.providers)].join(", ") || "–"} |`;
     }),
     "",
     "## Details",
@@ -225,8 +247,12 @@ function report(results: Result[], total: number, seconds: number): string {
   for (const r of results) {
     const notes: string[] = [];
     if (r.error) notes.push(`error: ${r.error}`);
-    for (const s of r.missed) notes.push(`missed ${s} (${r.cards.get(s) ?? "never shown"})`);
-    for (const s of r.violations) notes.push(`violation ${s} (${r.cards.get(s)})`);
+    const why = (s: string) => {
+      const m = r.ranked.get(s);
+      return m ? `${m.status}${m.missing.length ? `, missing ${m.missing.join(", ")}` : ""}` : "not_eligible";
+    };
+    for (const s of r.missed) notes.push(`missed ${s} (${why(s)})`);
+    for (const s of r.violations) notes.push(`violation ${s} (${why(s)})`);
     for (const c of CRITERIA) {
       if (r.grade && r.grade[c].score < 5) notes.push(`${c} ${r.grade[c].score}: ${r.grade[c].reason}`);
     }
@@ -254,24 +280,25 @@ async function main() {
   if (personas.length === 0) throw new Error(`no persona matches --only ${args.only}`);
   if (args.limit) personas = personas.slice(0, Number(args.limit));
 
+  const schemes = (await listSchemes()).filter((s) => s.reviewed);
   const client = new Anthropic({ maxRetries: 2 });
   const started = Date.now();
   let done = 0;
   const results = await pool(personas, Number(args.concurrency), async (p) => {
-    const r = await runPersona(p, client);
+    const r = await runPersona(p, client, schemes);
     const g = r.grade ? CRITERIA.map((c) => r.grade![c].score).join("/") : "–";
     console.log(
-      `[${++done}/${personas.length}] ${p.id}: found ${r.found.length}/${p.mustMatch.length}, violations ${r.violations.length}, grades ${g}${r.error ? `, ERROR ${r.error}` : ""}`,
+      `[${++done}/${personas.length}] ${p.id}: found ${r.found.length}/${p.mustMatch.length} (shown ${r.shown.length}), violations ${r.violations.length}, grades ${g}${r.error ? `, ERROR ${r.error}` : ""}`,
     );
     return r;
   });
 
   mkdirSync(OUT_DIR, { recursive: true });
   for (const r of results) {
-    const { persona, cards, ...rest } = r;
+    const { persona, cards, ranked, ...rest } = r;
     writeFileSync(
       path.join(OUT_DIR, `${persona.id}.json`),
-      JSON.stringify({ id: persona.id, cards: Object.fromEntries(cards), ...rest }, null, 2),
+      JSON.stringify({ id: persona.id, cards: Object.fromEntries(cards), ranked: Object.fromEntries(ranked), ...rest }, null, 2),
     );
   }
   const md = report(results, all.length, (Date.now() - started) / 1000);
