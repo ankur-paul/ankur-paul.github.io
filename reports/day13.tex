@@ -1,0 +1,63 @@
+% day13.tex: Day 13 report. Build with `make day13` (writes ../pdfs/Day13.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{13}
+
+\reporttopic{Streaming the Chat over Server-Sent Events}
+
+\reportsection{Objective}
+To give the chat screen one endpoint, \texttt{POST /api/chat}, that runs the agent over the user's messages
+and profile and streams back the reply as it is written, along with profile updates, scheme matches and
+document checks.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Wrote the route. It checks the request body with \textbf{Zod} (messages, profile and language) and
+    answers with a \textbf{Server-Sent Events} stream: an \texttt{event:} line and a \texttt{data:} line of
+    JSON for each event.
+  \item Defined six event types: \texttt{text} for pieces of the reply, \texttt{profile}, \texttt{schemes},
+    \texttt{docs}, \texttt{error} and \texttt{done}. The last one names the model that answered and the
+    tokens used over all rounds.
+  \item Mapped failures to error codes: a model failure is \texttt{llm\_unavailable}, anything else is
+    \texttt{internal}, and a bad body gets a 400 status with one \texttt{error} event.
+  \item Made the route stop the agent when the user closes the page, which also cancels the request to
+    the model, so no tokens are spent on a reply nobody reads.
+  \item Changed \texttt{update\_profile} to use the same education levels and occupation words as the
+    eligibility rules, so saved details match the scheme data.
+  \item Seeded the database and tested the route live with \texttt{curl}. ``I am 19, SC, studying in class
+    12 in Ludhiana'' gave a profile event, scheme cards with free coaching, NMMSS and Mai Bhago among them,
+    income and occupation as the next questions, and a streamed reply, in about 20 seconds. A follow-up in
+    Punjabi was answered in Punjabi, and a document question gave a \texttt{docs} event.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item Learned how Server-Sent Events work: a normal HTTP response that stays open and sends small text
+    events, which is enough for a chat that only streams one way.
+  \item Sending structured events next to the text lets the app show cards and profile changes at once,
+    instead of waiting for the full reply.
+  \item Learned how to notice a closed connection on the server and stop work early.
+  \item Ended the day with a chat API that streams all six event types, checked live.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Next.js 16 with cache components rejects the usual line that picks the Node runtime for a route.
+    Node is already the default, so I left it out.
+  \item Gemini returned quota errors for embeddings, so I seeded the schemes without them. Scheme text search
+    has little to work with until a full seed gets through, and the Gemini fallback is not tested live yet.
+  \item The live test showed that 28 scheme files have an empty documents list. For those, the agent says it
+    has no list and gives the official links. This needs fixing in the data.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Build the chat screen: streaming text, scheme cards and the profile sheet.
+\end{itemize}
+
+\reportend
+
+\end{document}

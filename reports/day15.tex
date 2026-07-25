@@ -1,0 +1,62 @@
+% day15.tex: Day 15 report. Build with `make day15` (writes ../pdfs/Day15.pdf).
+\documentclass[12pt,a4paper]{article}
+\usepackage{tr103report}
+
+\begin{document}
+
+\reportday{15}
+
+\reporttopic{Status, Document Checklist and Ask Button on the Scheme Page}
+
+\reportsection{Objective}
+To make each scheme's page tell the user where they stand and what they still need: their match status, a
+checklist of the documents to collect, and a button that takes the scheme back into the chat with a question
+ready.
+
+\reportsection{Activities Performed}
+\begin{itemize}
+  \item Built a status panel that reads the profile saved by the chat, runs the eligibility check and shows
+    the status badge with each rule marked as met, not met or unknown, using the same labels as the profile
+    sheet.
+  \item Reused the chat card's status words for the badge, so the page and the card always read the same.
+  \item Built a document checklist with a checkbox per required document. Ticks are saved in the browser
+    for each scheme, and below the list the page says ``Still needed: \ldots'' or ``You have everything
+    listed''.
+  \item Kept the checklist logic in its own module, apart from the screen, and wrote 6 tests for it.
+  \item Added an ``Ask about this scheme'' button. It opens the chat, which sends ``Tell me about this
+    scheme. Am I eligible, and what do I need?'' in the user's language as the first message.
+  \item Made ``Start over'' in the chat clear the document ticks too, so the next person on a shared phone
+    starts with an empty checklist.
+  \item Checked the page in all three languages: the status matched the chat card, ticks shrank the missing
+    list and survived a reload, and the ask button opened a chat that answered the question.
+\end{itemize}
+
+\reportsection{Learnings and Outcomes}
+\begin{itemize}
+  \item The same check can serve two screens. The page runs the matching code in the browser on the saved
+    profile, with no extra request to the server.
+  \item Data kept in the browser must be cleared together. Leaving the ticks behind on Start over would show
+    one person's documents to the next.
+  \item Ended the day with scheme pages that show status, missing documents and a way back into the chat.
+    This completes the agent and chat work.
+\end{itemize}
+
+\reportsection{Challenges Faced}
+\begin{itemize}
+  \item Reading the question from the address bar and the database at the top of the chat page broke
+    Next.js 16's check that pages open instantly. The page now passes the question to the chat as a pending
+    value, so the page itself still opens at once.
+  \item A reload or the Back button could send the question again. The chat removes it from the address bar
+    before sending, so it is sent only once.
+  \item The profile is in the browser, so the server can't know the status. The panel stays empty until the
+    page has loaded in the browser and then fills in.
+\end{itemize}
+
+\reportsection{Next Steps}
+\begin{itemize}
+  \item Add rate limiting, limits on message length and history, logging of chats and a disclaimer.
+\end{itemize}
+
+\reportend
+
+\end{document}

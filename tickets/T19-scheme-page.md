@@ -1,5 +1,5 @@
 # T19 — Full scheme detail page: status, document checklist, ask handoff
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T18 · **Branch:** t19-scheme-page
 
 ## Goal
@@ -22,6 +22,19 @@ Decisions: PLAN.md §6.
 ## Details
 Ordering note: T19 waits for T18 because both touch `app/chat/page.tsx`.
 
+Done as built:
+- The checklist logic and its localStorage store are in `lib/scheme/docs.ts` (`stillNeeded`, `toggle`, `docsStore`).
+- The status badge reuses `chat.status.*` for eligible / likely / need info, so it reads exactly like the chat card;
+  only `scheme.statusNotEligible` is new. Extra strings: `statusTitle`, `statusMet`, `statusNotMet`,
+  `statusUnknown`, `statusHint`, `docsHint`.
+- `app/chat/page.tsx` doesn't await the prefill: it passes `Chat` a promise of the question, so the page shell
+  stays instant (awaiting `searchParams` and the DB at the top tripped Next 16's instant-navigation check). `?ask=`
+  in the address bar is the one-time token: `Chat` drops it with `history.replaceState` before sending, so reload
+  or Back never resends. An unknown slug opens the chat as usual.
+- "Start over" in the chat also clears every `ba.docs.*` key and the in-memory ticks (`clearAllTicked()`, called
+  from `clearStored()`), so the next person on a shared phone starts with an empty checklist. Added on request
+  after the ticket was merged.
+
 ## Tests
 - `tests/scheme/doc-checklist.test.ts`: missing-list logic.
 
@@ -30,5 +43,5 @@ With a profile from chatting, open a matched scheme: status matches the chat car
 needed" shrinks; reload keeps ticks; "Ask about this scheme" opens chat with the prefilled question answered.
 
 ## Done when
-- [ ] Status panel, checklist and ask handoff work in all three languages
-- [ ] Committed: `T19: scheme page status, checklist and ask`
+- [x] Status panel, checklist and ask handoff work in all three languages
+- [x] Committed: `T19: scheme page status, checklist and ask`

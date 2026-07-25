@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { chatStore, newId, type ChatMessage } from "@/lib/chat/store";
@@ -31,7 +31,8 @@ const STICK_PX = 96;
 
 const scrollToBottom = () => window.scrollTo({ top: document.documentElement.scrollHeight });
 
-export function Chat({ lang }: { lang: Lang }) {
+/** `ask`: a question to send once the chat loads (from a scheme page's "Ask about this scheme"), if any. */
+export function Chat({ lang, ask }: { lang: Lang; ask?: Promise<string | undefined> }) {
   // null during the server render and hydration: the history is in localStorage, which only the browser has.
   const state = useSyncExternalStore(chatStore.subscribe, chatStore.get, chatStore.getServer);
   const [streamingId, setStreamingId] = useState<string | null>(null);
@@ -102,6 +103,27 @@ export function Chat({ lang }: { lang: Lang }) {
   }
 
   const setProfile = (profile: Profile) => chatStore.update(() => ({ profile }), false);
+
+  // Send the scheme page's question once. `?ask=` in the address bar is the one-time token: it's dropped when
+  // sending, so a reload or Back doesn't send it again. The timer lets Strict Mode's mount-unmount-mount pass
+  // first; sending at once would have the unmount cleanup below abort the request.
+  const loaded = state !== null;
+  const sendAsk = useEffectEvent((live: () => boolean) => {
+    if (!ask || !new URLSearchParams(window.location.search).has("ask")) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    void ask.then((text) => {
+      if (text && live()) send(text);
+    });
+  });
+  useEffect(() => {
+    if (!loaded) return;
+    let live = true;
+    const timer = setTimeout(() => sendAsk(() => live), 0);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [loaded]);
 
   // Stop the request if the user leaves the page mid-reply.
   useEffect(() => () => abortRef.current?.abort(), []);
