@@ -25,7 +25,7 @@ environments share one Neon database: it had the 68 reviewed schemes but no embe
 `sample-scholarship` test fixture, which was deleted. The Gemini key is free tier (100 embedded texts a minute), so
 the seed ran one file at a time with pauses. Phone check done on an emulated Pixel 7 (Playwright): landing →
 Punjabi chat → 6 cards → scheme page → official apply link, no console errors, no sideways scroll. Live at
-https://tr103.vercel.app.
+https://tr103-ankur.vercel.app (project renamed from `tr103`; tr103.vercel.app redirects there with a 308).
 
 ## Tests
 manual: see Check.

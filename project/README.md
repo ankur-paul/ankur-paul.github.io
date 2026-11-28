@@ -1,7 +1,7 @@
 # Benefits assistant
 
 A chat assistant that helps people in Punjab find government welfare schemes they qualify for, in Punjabi, Hindi
-or English. Live at <https://tr103.vercel.app>. The plan is in [PLAN.md](PLAN.md).
+or English. Live at <https://tr103-ankur.vercel.app>. The plan is in [PLAN.md](PLAN.md).
 
 ## Env vars
 
@@ -41,10 +41,10 @@ npm run eval:chat -- --limit 3   # the real agent on persona chats, graded by Cl
 
 ## Deploy
 
-The Vercel project `tr103` has Root Directory `project`, so deploy from the repo root, not from `project/`:
+The Vercel project `tr103-ankur` has Root Directory `project`, so deploy from the repo root, not from `project/`:
 
 ```bash
-cd ..                # repo root, linked with `vercel link --project tr103`
+cd ..                # repo root, linked with `vercel link --project tr103-ankur`
 vercel deploy --prod
 ```
 
