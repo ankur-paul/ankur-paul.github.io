@@ -1,0 +1,5 @@
+# vercel deploy runs from the repo root (Root Directory is project/). Never upload keys.
+.env*
+**/.env*
+!**/.env.example
+reports/build/

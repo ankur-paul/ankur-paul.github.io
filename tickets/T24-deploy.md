@@ -1,5 +1,5 @@
 # T24 — Deploy to Vercel and link the app from the site
-**Status:** TODO
+**Status:** DONE
 **Prereqs:** T01, T19, T20 · **Branch:** t24-deploy
 
 ## Goal
@@ -18,6 +18,15 @@ links to it. Decisions: PLAN.md §1 (Repo), §9.
 - `vercel deploy --prod` from `project/`. Confirm spend caps are set (T04).
 - Don't push the site to GitHub; tell the user it's ready to push.
 
+Done as built: `vercel deploy --prod` from `project/` fails ("Root Directory \"project\" does not exist"), so deploys
+run from the repo root (linked there too); a root `.vercelignore` keeps `.env*` out of the upload. The production
+and preview `ANTHROPIC_API_KEY` was invalid (401), so both LLM keys were reset from `.env.local` as Secret. All
+environments share one Neon database: it had the 68 reviewed schemes but no embeddings, plus the
+`sample-scholarship` test fixture, which was deleted. The Gemini key is free tier (100 embedded texts a minute), so
+the seed ran one file at a time with pauses. Phone check done on an emulated Pixel 7 (Playwright): landing →
+Punjabi chat → 6 cards → scheme page → official apply link, no console errors, no sideways scroll. Live at
+https://tr103.vercel.app.
+
 ## Tests
 manual: see Check.
 
@@ -26,7 +35,7 @@ Open the production URL on a phone: landing → chat in Punjabi → cards → sc
 Project section links to the URL.
 
 ## Done when
-- [ ] Production deploy works end to end on a phone
-- [ ] Production DB migrated and seeded with reviewed schemes
-- [ ] Site Project section links to the live app; `project/README.md` written
-- [ ] Committed: `T24: deploy and link live app`
+- [x] Production deploy works end to end on a phone
+- [x] Production DB migrated and seeded with reviewed schemes
+- [x] Site Project section links to the live app; `project/README.md` written
+- [x] Committed: `T24: deploy and link live app`
