@@ -1,0 +1,273 @@
+% final.tex: the four-week training report (T28), in the GNDEC format
+% ("Four Week Training Format.pdf" at the repo root). Build with `make final`
+% (writes ../pdfs/FinalReport.pdf). Chapters 1-3 are in final/.
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ─── Page and fonts (format rules 1, 3) ─────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}            % Times Roman
+\usepackage[a4paper,left=3.5cm,top=2.5cm,right=1.25cm,bottom=1.25cm,includefoot]{geometry}
+\usepackage[british]{babel}
+\usepackage{setspace}
+\doublespacing
+
+% ─── Packages ────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{final/figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ─── Headings (format rule 6) ───────────────────────────────────────────────
+% Chapter title: bold, capitals, 16pt, centred. Heading: bold 14pt. Subheading: bold 12pt.
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{16}{20}\selectfont\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\makeatletter\@secpenalty=0\makeatother   % don't push headings to the next page and leave gaps
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ─── Tables, figures, captions (format rules 5, 8, 9) ───────────────────────
+% Captions: Times italic 10pt, centred; figure captions below, table captions above.
+% Table body: 10pt, single spaced. In 12pt report, \footnotesize is 10pt.
+\captionsetup{font={footnotesize,it},labelfont={footnotesize,it},justification=centering,labelsep=period}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+\AtBeginEnvironment{tabular}{\footnotesize\singlespacing}
+\AtBeginEnvironment{tabularx}{\footnotesize\singlespacing}
+\AtBeginEnvironment{longtable}{\footnotesize\singlespacing}
+\AtBeginEnvironment{tikzpicture}{\singlespacing}
+\renewcommand{\arraystretch}{1.25}
+
+% ─── Code listings (appendix) ───────────────────────────────────────────────
+\lstset{
+  basicstyle=\ttfamily\scriptsize\singlespacing,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!40},
+  showstringspaces=false,
+  upquote=true,
+  captionpos=t,
+}
+
+% ─── Contents, lists (front matter) ─────────────────────────────────────────
+% babel resets these names at \begin{document}, so set them through \captionsbritish.
+\addto\captionsbritish{%
+  \renewcommand{\contentsname}{CONTENTS}%
+  \renewcommand{\listfigurename}{LIST OF FIGURES}%
+  \renewcommand{\listtablename}{LIST OF TABLES}%
+  \renewcommand{\bibname}{REFERENCES}}
+% Titles of the contents and lists styled like chapter titles: bold 16pt, centred.
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\renewcommand{\cftchappresnum}{CHAPTER\ }
+\setlength{\cftchapnumwidth}{6.2em}
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftbeforechapskip}{8pt}
+\renewcommand{\cftfigpresnum}{Figure\ }
+\renewcommand{\cfttabpresnum}{Table\ }
+\setlength{\cftfignumwidth}{5.5em}
+\setlength{\cfttabnumwidth}{5.0em}
+\renewcommand{\cftdotsep}{2}
+
+% Unnumbered front-matter chapter that still goes in the contents.
+\newcommand{\frontchapter}[1]{%
+  \chapter*{\MakeUppercase{#1}}%
+  \addcontentsline{toc}{chapter}{\textit{#1}}}
+
+% Shared names, so every chapter spells them the same way.
+\newcommand{\app}{Benefits Assistant}
+\newcommand{\company}{A2IT InternEdge, Mohali}
+
+\begin{document}
+\sloppy
+
+% ═════════════════════════════════════════════════════════════════════════════
+% TITLE PAGE (format sample sheet)
+% ═════════════════════════════════════════════════════════════════════════════
+\begin{titlepage}
+\singlespacing
+\centering
+\vspace*{0.5cm}
+{\fontsize{14}{17}\selectfont A REPORT OF FOUR WEEK TRAINING\par}
+\vspace{0.5cm}
+{\fontsize{14}{17}\selectfont at\par}
+\vspace{0.5cm}
+{\fontsize{14}{17}\selectfont A2IT INTERNEDGE, MOHALI\par}
+\vspace{0.4cm}
+{\fontsize{14}{17}\selectfont\bfseries AI-POWERED GOVERNMENT BENEFITS ASSISTANT\par}
+\vspace{1.4cm}
+{\fontsize{12}{15}\selectfont SUBMITTED IN PARTIAL FULFILLMENT OF THE REQUIREMENT FOR THE AWARD\\[4pt]
+OF THE DEGREE OF\par}
+\vspace{1cm}
+{\fontsize{14}{17}\selectfont\bfseries BACHELOR OF TECHNOLOGY\par}
+\vspace{0.3cm}
+{\fontsize{14}{17}\selectfont (Computer Science and Engineering)\par}
+\vspace{1.2cm}
+\includegraphics[width=3.6cm]{gndec-logo.png}\par
+\vspace{1.2cm}
+{\fontsize{14}{17}\selectfont JUNE-JULY, 2026\par}
+\vspace{1.5cm}
+{\fontsize{12}{15}\selectfont\bfseries SUBMITTED BY:\par}
+\vspace{0.3cm}
+{\fontsize{12}{15}\selectfont NAME: ANKUR\par}
+\vspace{0.15cm}
+{\fontsize{12}{15}\selectfont UNIVERSITY ROLL NO.: 2302473\par}
+\vfill
+{\fontsize{12}{15}\selectfont DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\par}
+\vspace{0.3cm}
+{\fontsize{14}{17}\selectfont GURU NANAK DEV ENGINEERING COLLEGE LUDHIANA\par}
+\vspace*{0.3cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% CERTIFICATE BY THE INSTITUTE
+% ═════════════════════════════════════════════════════════════════════════════
+\frontchapter{Certificate by Company}
+\begin{center}
+\vspace*{\fill}
+\rotatebox{90}{\includegraphics[height=0.86\textwidth]{certificate.jpeg}}
+\vspace*{\fill}
+\end{center}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% CANDIDATE'S DECLARATION (format sample sheet)
+% ═════════════════════════════════════════════════════════════════════════════
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\textit{Candidate's Declaration}}
+\begin{center}
+\singlespacing
+{\fontsize{12}{15}\selectfont\bfseries GURU NANAK DEV ENGINEERING COLLEGE, LUDHIANA\par}
+\vspace{18pt}
+{\fontsize{16}{20}\selectfont\bfseries CANDIDATE'S DECLARATION\par}
+\vspace{12pt}
+\end{center}
+
+I, ``Ankur'', hereby declare that I have undertaken four week training at ``\textbf{A2IT InternEdge, Mohali}''
+during a period from 22 June 2026 to 22 July 2026 in partial fulfillment of requirements for the award of degree
+of B.Tech. (Computer Science and Engineering) at Guru Nanak Dev Engineering College, Ludhiana. The work which is
+being presented in the training report submitted to Department of Computer Science and Engineering at Guru Nanak
+Dev Engineering College, Ludhiana is an authentic record of training work.
+
+\vspace{1cm}
+{\singlespacing
+\begin{tabular}{p{6.5cm}|p{6.5cm}}
+\normalsize Name of Student & \normalsize Signature of Student \\[2.2cm]
+\normalsize 1. Ankur (URN: 2302473) & \\
+\end{tabular}\par}
+
+\vspace{1cm}
+The four week industrial training Viva--Voce Examination of \rule{4.5cm}{0.4pt} has been held on
+\rule{3cm}{0.4pt} and accepted.
+
+\vspace{2.5cm}
+{\singlespacing
+\noindent Signature of Internal Examiner \hfill Signature of External Examiner\par}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% ABSTRACT (at most one page)
+% ═════════════════════════════════════════════════════════════════════════════
+\frontchapter{Abstract}
+\input{final/abstract}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% ACKNOWLEDGEMENT
+% ═════════════════════════════════════════════════════════════════════════════
+\frontchapter{Acknowledgement}
+\input{final/acknowledgement}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% ABOUT THE INSTITUTE
+% ═════════════════════════════════════════════════════════════════════════════
+\frontchapter{About the Company}
+\input{final/company}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% LISTS
+% ═════════════════════════════════════════════════════════════════════════════
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\textit{List of Figures}}
+{\singlespacing\listoffigures}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\textit{List of Tables}}
+{\singlespacing\listoftables}
+
+\frontchapter{Definitions, Acronyms and Abbreviations}
+\input{final/abbreviations}
+
+\cleardoublepage
+{\singlespacing\tableofcontents}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% CHAPTERS
+% ═════════════════════════════════════════════════════════════════════════════
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{final/ch1}
+\input{final/ch2a}
+\input{final/ch2b}
+\input{final/ch3}
+\input{final/ch4}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% REFERENCES (GNDEC citation sheet; numbered in order of first citation)
+% ═════════════════════════════════════════════════════════════════════════════
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+{\singlespacing
+\input{final/references}
+\par}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% APPENDIX
+% ═════════════════════════════════════════════════════════════════════════════
+\appendix
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX\ }}
+\input{final/appendix}
+
+\end{document}

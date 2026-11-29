@@ -1,0 +1,620 @@
+% ch2b.tex: Chapter 2, second half (T28). Sections 2.5 to 2.9: retrieval, LLM layer, agent and chat API,
+% frontend, safety and deployment. Follows ch2a.tex directly; no \chapter here.
+
+\section{Retrieval over scheme text}
+
+The eligibility engine answers ``which schemes might fit this person''. It cannot answer ``which documents do I
+need for the widow pension''. That answer is in the scheme text. On Day 10 (ticket T13) I added a retrieval
+step, the ``R'' of retrieval-augmented generation \cite{lewis2020rag}: the scheme text is split into chunks, each
+chunk becomes an embedding, and a question gets the chunks whose embeddings are closest to its own. The code is in
+\texttt{lib/retrieval/}. Figure~\ref{fig:c2b-retrieval} shows the indexing path, which runs when the database is
+seeded, and the search path, which runs when the agent calls its \texttt{search\_scheme\_info} tool.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=2.45cm, minimum height=1.25cm, inner sep=3pt},
+  db/.style={draw, cylinder, shape border rotate=90, aspect=0.18, align=center, text width=2.5cm,
+    minimum height=1.5cm, fill=black!6, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}},
+]
+  \node[box] (file) at (0,0) {Scheme JSON file\\(68 reviewed)};
+  \node[box, right=0.4cm of file] (chunk) {\texttt{chunkScheme()}\\4 sections,\\$\le$1,500 characters};
+  \node[box, right=0.4cm of chunk] (embd) {\texttt{embed()} as\\documents,\\768 dimensions,\\normalised};
+  \node[box, right=0.4cm of embd] (repl) {replace the\\scheme's chunks\\in one transaction};
+  \node[db, right=0.4cm of repl] (tbl) {\texttt{scheme\_chunks}\\+ HNSW index};
+  \node[box, below=1.3cm of file] (q) {Question in\\Punjabi, Hindi\\or English};
+  \node[box, right=0.4cm of q] (embq) {\texttt{embed()} as\\a query};
+  \node[box, right=0.4cm of embq] (sql) {nearest by cosine\\distance,\\top 5};
+  \node[box, right=0.4cm of sql] (hits) {slug, section,\\text, score,\\source URLs};
+  \node[box, right=0.4cm of hits, text width=2.5cm] (tool) {result of the\\search tool};
+  \draw[arr] (file) -- (chunk);
+  \draw[arr] (chunk) -- (embd);
+  \draw[arr] (embd) -- (repl);
+  \draw[arr] (repl) -- (tbl);
+  \draw[arr] (q) -- (embq);
+  \draw[arr] (embq) -- (sql);
+  \draw[arr] (sql) -- (hits);
+  \draw[arr] (hits) -- (tool);
+  \draw[arr, dashed] (sql.north) |- ($(sql.north)!0.5!(embd.south)$) -| (tbl.south);
+  \node[anchor=south west, font=\footnotesize\itshape] at ($(file.north west)+(0,0.05)$) {Indexing (\texttt{npm run seed})};
+  \node[anchor=north west, font=\footnotesize\itshape] at ($(q.south west)-(0,0.05)$) {Search (one tool call)};
+\end{tikzpicture}
+\caption{Indexing and searching the scheme text}
+\label{fig:c2b-retrieval}
+\end{figure}
+
+\subsection{Chunking each scheme by section}
+
+\texttt{chunkScheme()} in \texttt{chunk.ts} is a pure function that turns one scheme record into a list of chunks.
+A scheme gives up to four sections: \texttt{summary} (the summary followed by the benefits),
+\texttt{eligibility} (the eligibility wording and notes), \texttt{documents} (one line per document) and
+\texttt{steps} (the numbered application steps). PLAN.md had benefits as a fifth section; the ticket for this step joined them to the
+summary instead. A section with no text gives no
+chunk. Every chunk starts with the scheme's English name and a label such as ``Documents needed'', so a chunk
+still says what it is about once it is pulled out, and the label's words are part of what gets embedded.
+
+No chunk may pass 1,500 characters. \texttt{splitText()} breaks a long section between paragraphs or list lines
+where it can, then between sentences (the pattern also knows the danda, the full stop of Hindi and Punjabi), and
+cuts inside a sentence only when one sentence is longer than the limit. Over the 68 reviewed files this gives 292
+chunks: 75 summary, 123 eligibility, 42 documents and 52 steps. \texttt{tests/retrieval/chunk.test.ts} checks the
+sections, the name prefix and the splitting.
+
+\subsection{Embeddings}
+
+\texttt{embed()} sends texts to Google's \texttt{gemini-embedding-001} model and asks for 768 dimensions
+\cite{geminiembed}, up to 100 texts per request. Chunks are embedded with the task type
+\texttt{RETRIEVAL\_DOCUMENT} and questions with \texttt{RETRIEVAL\_QUERY}, so the model can place a question near
+the passage that answers it. I kept this model over the newer \texttt{gemini-embedding-2}, which in version 3.6.1 of
+the library folds a list of texts into a single embedding and so would need one request per chunk. In a short
+probe the older model ranked English, Punjabi and Hindi questions correctly.
+
+The model's full output has 3,072 dimensions, and a vector cut down to 768 is no longer of unit length. Google's
+documentation says to normalise it, and \texttt{embed()} divides each vector by its length
+(Equation~\ref{eq:c2b-norm}):
+\begin{equation}
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{\lVert \mathbf{v} \rVert_2}, \qquad
+\lVert \mathbf{v} \rVert_2 = \sqrt{\textstyle\sum_{i=1}^{768} v_i^2}.
+\label{eq:c2b-norm}
+\end{equation}
+For unit vectors, cosine similarity is the dot product \cite{manning2008ir}. pgvector's operator \texttt{<=>}
+returns the cosine distance, and the search reports one minus it as the score (Equation~\ref{eq:c2b-cos}); a
+score of 1 means the same direction:
+\begin{equation}
+\mathrm{score}(\mathbf{q},\mathbf{c}) = 1 - d_{\cos}(\mathbf{q},\mathbf{c})
+= \frac{\mathbf{q}\cdot\mathbf{c}}{\lVert\mathbf{q}\rVert\,\lVert\mathbf{c}\rVert}
+= \hat{\mathbf{q}}\cdot\hat{\mathbf{c}}.
+\label{eq:c2b-cos}
+\end{equation}
+
+\subsection{The \texttt{scheme\_chunks} table and the search query}
+
+Each chunk is stored in the \texttt{scheme\_chunks} table described in Section 2.3, with its embedding in a
+\texttt{vector(768)} column from pgvector \cite{pgvector}. An HNSW index with \texttt{vector\_cosine\_ops} sits on
+that column. HNSW is a layered graph of nearest
+neighbours \cite{malkov2020hnsw}: a search walks from a sparse top layer down to the full bottom layer and finds
+close vectors without comparing the question with every row. I left the index at pgvector's default settings.
+
+The seed script embeds all chunks before its first write (Section 2.3). \texttt{replaceSchemeChunks()} then deletes a scheme's chunks and inserts the new ones in one
+transaction. Seeding twice never doubles the rows, and \texttt{--no-embed} leaves the chunks alone.
+\texttt{searchChunks()} embeds the question and runs this query, joining \texttt{schemes} for the source URLs that
+the agent must cite:
+
+\begin{lstlisting}[language=SQL]
+select c.scheme_slug as slug, c.section, c.content,
+       1 - (c.embedding <=> $1::vector) as score,
+       s.data -> 'sourceUrls' as "sourceUrls"
+from scheme_chunks c join schemes s on s.slug = c.scheme_slug
+where c.embedding is not null
+order by c.embedding <=> $1::vector
+limit 5
+\end{lstlisting}
+
+The agent can also pass a slug to search inside one scheme. A plain \texttt{where scheme\_slug = \ldots} would
+not do: the HNSW index picks its candidates first and the filter runs afterwards, so a scheme whose chunks are not
+among the closest overall could get nothing back. With a slug, the query first selects that scheme's few rows in
+a \texttt{materialized} common table expression, which keeps the planner away from the index, and sorts those.
+\texttt{npm run search -- "<question>" [--slug x] [--k n]} prints the score, slug, section and start of each
+result.
+
+\subsection{Relevance check}
+
+On Day 10 the 68 scheme files were not yet seeded with embeddings, so I ran the planned quick check on four
+throwaway schemes: a widow pension, an old-age pension, a housing scheme and a health scheme. For ``widow pension
+documents'' asked in English, Punjabi and Hindi, the widow pension's documents chunk came first each time,
+although all chunks are in English. Seeding again kept four chunks per scheme, and \texttt{--no-embed} left them
+untouched. I then deleted the throwaway schemes. The full set of 68 schemes was embedded when I seeded the shared
+database for deployment (Section~\ref{sec:c2b-deploy}).
+
+\section{The LLM layer}
+
+PLAN.md chose Claude Sonnet 5.5 as the main model and Gemini as the fallback, called through my own module with
+no AI SDK in between. I built \texttt{lib/llm/} on Day 11 (ticket T16): \texttt{types.ts}, one adapter per
+provider (\texttt{anthropic.ts}, \texttt{gemini.ts}), \texttt{tool-schema.ts} and \texttt{index.ts}, which holds
+\texttt{chat()} and the fallback rule.
+
+\subsection{Provider-neutral messages and tools}
+
+The two APIs describe a conversation differently. Claude has \texttt{tool\_use} and \texttt{tool\_result} blocks;
+Gemini has \texttt{functionCall} and \texttt{functionResponse} parts and calls the assistant \texttt{model}. If
+the history were kept in Claude's shape, a fallback would need a second copy. The agent therefore keeps one history in a
+neutral shape, and each adapter converts it on the way out:
+
+\begin{lstlisting}[language=Java]
+type Part = { type: "text"; text: string }
+  | { type: "tool_call"; id: string; name: string; input: object; geminiSignature?: string }
+  | { type: "tool_result"; id: string; content: string; isError?: boolean };
+type Msg = { role: "user" | "assistant"; parts: Part[] };
+type ToolDef = { name: string; description: string; input: z.ZodObject };
+type LlmEvent = { type: "text"; delta: string }
+  | { type: "tool_call"; id; name; input; geminiSignature? }
+  | { type: "done"; provider: "claude" | "gemini"; stopReason: StopReason; usage: Usage };
+type Adapter = (req: { system; messages: Msg[]; tools: ToolDef[]; effort?; signal? })
+  => AsyncIterable<LlmEvent>;
+\end{lstlisting}
+
+A tool's input is written once as a Zod schema \cite{zod}, and \texttt{toolJsonSchema()} turns it into the JSON
+Schema both adapters send. \texttt{StopReason} is one of \texttt{end\_turn}, \texttt{tool\_use},
+\texttt{max\_tokens}, \texttt{refusal} or \texttt{other}; the agent loop never sees a provider's own codes. An
+adapter yields text deltas as they arrive, then the turn's tool calls, then one \texttt{done} event.
+Table~\ref{tab:c2b-adapters} compares the two adapters.
+
+\begin{table}[H]
+\centering
+\caption{The two LLM adapters}
+\label{tab:c2b-adapters}
+\begin{tabularx}{\textwidth}{L{2.4cm} X X}
+\toprule
+\textbf{Setting} & \textbf{Claude (\texttt{anthropic.ts})} & \textbf{Gemini (\texttt{gemini.ts})} \\
+\midrule
+Model, SDK & \texttt{claude-sonnet-5-5}, \texttt{@anthropic-ai/sdk} 1.14 & \texttt{gemini-3.8-flash},
+  \texttt{@google/genai} 3.6 \\
+SDK retries & one (\texttt{maxRetries: 1}) & none (\texttt{attempts: 1}) \\
+Tools & \texttt{strict: true}, \texttt{tool\_choice: auto} & function declarations from the same JSON Schema \\
+Thinking & \texttt{between\_tools}, effort \texttt{low} & \texttt{thinkingLevel} \texttt{low} \\
+Caching & breakpoint on the system block; top-level caching for the history & not configured \\
+Tool calls & yielded after the final message, only on \texttt{tool\_use} & yielded after the stream, only on
+  \texttt{tool\_use} \\
+Other & server-side refusal fallback (beta) & thought signatures kept; missing call ids generated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The Claude adapter}
+
+The Claude adapter streams with \texttt{client.beta.messages.stream()} and passes on an abort signal, so the
+route can cancel the request when the user leaves. Text deltas go out at once. Tool calls wait for the final
+message: the adapter yields them only if the turn stopped with \texttt{tool\_use}, because after
+\texttt{max\_tokens} or a refusal a tool's input may be cut off. With \texttt{strict: true} the API itself checks
+tool input against the schema \cite{claudetools}.
+
+Prompt caching lets the API reuse the processed start of a prompt when the next request begins with the same bytes
+\cite{claudecaching}. Every request starts with the tool definitions and the system prompt, which are identical for
+all users (Section~\ref{sec:c2b-agent} shows how the per-user parts are kept out). The adapter puts a cache
+breakpoint on the system block, which covers tools and system prompt, and turns on top-level caching so the
+growing history is reused in the next round of the agent loop.
+
+For thinking I chose \texttt{thinking: \{type: "between\_tools"\}} at low effort after reading the Sonnet 5.5
+migration notes. Adaptive thinking would require the thinking blocks of a tool loop to be sent back unchanged, and
+the neutral \texttt{Msg} has no place for them. \texttt{between\_tools} does no extended thinking, so a history
+without thinking blocks is valid on every turn, and the adapter drops the short progress notes it returns. The
+adapter also enables Anthropic's server-side refusal fallback; when it fires, only content after the last
+\texttt{fallback} block counts, and \texttt{fromAnthropicContent()} keeps only the tool calls after it.
+
+\texttt{isClaudeTransient()} decides which errors are temporary from the SDK's typed error classes (rate limit,
+server error, connection error) and, for error events inside the stream, which have no HTTP status, from the error
+type, such as \texttt{overloaded\_error}. It never matches words in the message.
+
+\subsection{The Gemini adapter}
+
+The Gemini adapter calls \texttt{generateContentStream} on \texttt{gemini-3.8-flash}, the Flash model ID in the
+installed library \cite{geminiapi}. Converting the history needed three fixes. A function response must name its
+function, but a neutral tool result has only the call id; the converter first maps ids to names. Gemini 3
+rejects its own function calls when they come back without their thought signature, so the neutral call keeps it
+in \texttt{geminiSignature}, and calls that Claude made are sent with \texttt{skip\_thought\_signature\_validator},
+the placeholder Google documents for that case. When Gemini gives a call no id, the adapter makes one up,
+because Claude needs it to pair a result with its call. I also turned the Gemini SDK's retries off: its default of five attempts with backoff
+of up to 60 seconds held one failed request open for minutes in testing.
+
+\subsection{The fallback rule}
+
+\texttt{chat()} moves a turn to Gemini only before Claude has produced anything. Once part of an answer is on the
+screen, switching models would join the start of one reply to the end of another. Figure~\ref{fig:c2b-fallback}
+shows the decision.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.6cm, minimum height=1cm, inner sep=3pt},
+  dec/.style={draw, diamond, aspect=2.2, align=center, text width=2.3cm, inner sep=1pt},
+  end/.style={draw, rounded corners=6pt, align=center, text width=3.6cm, minimum height=1cm, fill=black!6,
+    inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}},
+]
+  \node[box] (start) at (0,0) {Start Claude adapter;\\wait up to 20 s for its first event};
+  \node[dec, below=0.6cm of start] (first) {First event\\arrived?};
+  \node[box, below=0.6cm of first] (stream) {Pass on Claude's events as they come};
+  \node[dec, below=0.6cm of stream] (later) {Error later\\in the stream?};
+  \node[end, below=0.6cm of later] (ok) {ends with \texttt{done},\\provider \texttt{claude}};
+  \node[end, right=1.0cm of later] (err) {Error goes up: route sends \texttt{error}, UI shows Try again};
+  \node[dec, right=1.0cm of first] (trans) {Rate limit, 5xx,\\connection error\\or timeout?};
+  \node[end, right=0.8cm of trans] (fail) {Error goes up\\(\texttt{llm\_unavailable})};
+  \node[box, below=0.6cm of trans] (gem) {Start Gemini adapter\\with the same request;\\same 20 s wait};
+  \node[box, right=0.8cm of gem] (gstream) {Pass on Gemini's events; any error goes up};
+  \draw[arr] (start) -- (first);
+  \draw[arr] (first) -- node[right]{yes} (stream);
+  \draw[arr] (stream) -- (later);
+  \draw[arr] (later) -- node[right]{no} (ok);
+  \draw[arr] (later) -- node[above]{yes} (err);
+  \draw[arr] (first) -- node[above]{no} (trans);
+  \draw[arr] (trans) -- node[above]{no} (fail);
+  \draw[arr] (trans) -- node[right]{yes} (gem);
+  \draw[arr] (gem) -- (gstream);
+\end{tikzpicture}
+\caption{When \texttt{chat()} moves a turn from Claude to Gemini}
+\label{fig:c2b-fallback}
+\end{figure}
+
+A helper, \texttt{start()}, opens the adapter's stream and races its first event against a 20-second timer. If
+the adapter throws or the timer wins, \texttt{start()} aborts the HTTP request and wraps the error in a private
+\texttt{StartError}. Only a wrapped error can trigger the fallback, and only when its cause is a timeout or a
+temporary error; anything else, such as a bad request, is thrown as it is. Gemini gets the same 20-second limit, so
+a stalled fallback fails instead of hanging. An error after the first event is never wrapped: it passes up to the
+route, which sends an \texttt{error} event, and the chat screen shows ``Try again'' under the half-written reply.
+
+The chat evaluation in Week 4 found a weakness in this rule. The Claude adapter yields tool calls only when
+the turn is complete, so a round in which Claude only calls tools yields nothing until it ends. If that takes over
+20 seconds, \texttt{chat()} sees a timeout and moves the turn to Gemini although Claude was still working. The
+evaluation script passes a 120-second limit for this reason; the app still uses 20 seconds.
+
+Because the adapters can be passed in through a \texttt{deps} argument, \texttt{tests/llm/fallback.test.ts} tests the
+rule with fake adapters: Claude succeeds; Claude fails before its first event; Claude fails after a text event (no
+Gemini call); Claude stays silent past the timeout. \texttt{tests/llm/convert.test.ts} checks the conversion of
+history to each provider's format and back. For a live check, \texttt{npm run llm:ping -- "Say hello in Punjabi"} answered in Punjabi from
+Claude, and from Gemini with \texttt{--force-fallback}, which makes the Claude adapter throw a fake 529. A live
+Gemini round trip with a tool call could not be checked on Day 11: Gemini returned ``high demand'' and then
+``quota exceeded'' errors for the rest of the session.
+
+\section{The agent and the chat API}
+\label{sec:c2b-agent}
+
+The agent in \texttt{lib/agent/} sits between the chat route and the tools in the architecture in Section 2.2.
+On Day 12 (ticket T17) I wrote the tools, the loop
+and the system prompt, and on Day 13 the streaming route \texttt{POST /api/chat}.
+
+\subsection{The five tools}
+
+Tool use lets the model ask the app to run a named function with JSON input and read the result before answering
+\cite{claudetools}. Each tool is one file in \texttt{lib/agent/tools/} with a definition (name, description, Zod
+input) and a \texttt{run(input, ctx)} function. The context holds the profile as merged so far in the request, the
+language, an \texttt{emit()} function that sends an event to the browser, and \texttt{schemes()}, which reads the
+reviewed schemes from the database at most once per request. Every tool that touches schemes goes through it, so
+an unreviewed scheme never reaches the model. Table~\ref{tab:c2b-tools} lists the tools.
+
+\begin{table}[H]
+\centering
+\caption{The agent's tools}
+\label{tab:c2b-tools}
+\begin{tabularx}{\textwidth}{L{3.4cm} L{4.0cm} X}
+\toprule
+\textbf{Tool} & \textbf{Input} & \textbf{Returns (and event emitted)} \\
+\midrule
+\texttt{update\_profile} & any of the 13 profile fields; \texttt{clear}: fields to remove & the merged profile,
+  checked against the profile schema; emits \texttt{profile} \\
+\texttt{find\_schemes} & optional \texttt{category} & the top 6 matches with status, benefits, rules met, missing
+  fields, other conditions, apply link and sources; \texttt{nextQuestions}; emits \texttt{schemes} \\
+\texttt{search\_scheme\_info} & \texttt{query} in any language; optional \texttt{slug} & up to 5 passages with
+  slug, section, text, score and source URLs \\
+\texttt{get\_scheme} & \texttt{slug} & the full reviewed scheme record \\
+\texttt{check\_documents} & \texttt{slug}; \texttt{have}: document names in English & each required document
+  marked have or missing; emits \texttt{docs} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\texttt{update\_profile} took the most work. Claude's strict tool schemas reject \texttt{minimum} and
+\texttt{maximum}, and the tool therefore has its own input schema without numeric bounds, with education as an enum of the
+levels used in the scheme data; the merged result is then checked against the full profile schema. In early runs
+the model saved details nobody had given (\texttt{maritalStatus: unmarried}, \texttt{punjabDomicile: true}) in
+three runs out of three, then said it could not undo them. After I added the \texttt{clear} list and a rule to
+save only what the user said, it mostly saved only stated facts. \texttt{find\_schemes} sends the browser a small card
+per scheme and gives the model the fuller record. \texttt{check\_documents} counts a match when either name
+contains the other, ignoring case; for example, ``aadhaar'' matches ``Aadhaar card''.
+
+\subsection{The agent loop}
+
+\texttt{runAgent()} in \texttt{loop.ts} follows the reason-and-act pattern of tool-using agents
+\cite{yao2023react}: call the model, run the tools it asks for, return the results, and repeat until it answers
+without tools. One request is one user turn. The browser sends plain text only; tool calls and results live only
+inside one request.
+
+The loop first puts a context block at the start of the latest user message, for example
+\texttt{<context>lang=pa; profile=\{"age":19\}</context>}, and calls \texttt{chat()} with the system prompt, the
+history and the five tools. Text deltas are passed on at once. When a round ends with \texttt{tool\_use}, the loop
+appends the assistant's turn to the history, runs the tools, sends the events they emitted and appends the results
+in call order. \texttt{runTools()} runs \texttt{update\_profile} calls first, one at a time, and the rest in
+parallel, so a \texttt{find\_schemes} in the same round sees the new profile. An unknown tool, invalid input or a
+thrown error becomes a result marked \texttt{isError}, which the model reads and usually corrects.
+
+The loop stops after six rounds; if round six still asks for tools, they are not run and \texttt{done} follows. A
+failure in \texttt{chat()} becomes an \texttt{AgentError} with the code \texttt{llm\_unavailable}. A client
+disconnect stops the loop at its next event, which aborts the model request. The final \texttt{done} carries the
+last round's provider and the tokens summed over all rounds.
+
+\subsection{System prompt}
+
+The system prompt in \texttt{prompt.ts} is one constant, the same bytes for every request, and the tools are listed
+in a fixed order; both are part of the cached prefix. The language and profile go in the context block instead,
+and the prompt tells the model the user did not write that block. Its rules are:
+\begin{itemize}
+  \item \textbf{Language}: reply in the chosen language even when the user writes in another one or in romanized
+    Punjabi or Hindi; keep official scheme names as the tools give them; short sentences, everyday words.
+  \item \textbf{Questions}: save stated facts with \texttt{update\_profile} at once, then call
+    \texttt{find\_schemes}; ask at most one or two questions at a time, only about fields in the latest
+    \texttt{nextQuestions}, and say why.
+  \item \textbf{Identity data}: never ask for a name, Aadhaar number, phone number, bank details or address.
+  \item \textbf{Facts}: every scheme fact must come from tool output in this conversation, with its source link;
+    if the tools do not have the answer, say so and point to the official source.
+  \item \textbf{Certainty}: never say ``you are eligible''; for status \texttt{eligible} say the user appears to
+    qualify and should confirm on the official portal, and for the other statuses say they may qualify and name
+    what is missing.
+  \item \textbf{Scope}: decline anything not about government schemes in one sentence.
+\end{itemize}
+Some rules were added after the chat evaluation in Week 4, such as never adding a unit or period that the tool
+output does not state (Chapter 3).
+
+\subsection{The \texttt{/api/chat} route}
+
+The route in \texttt{app/api/chat/route.ts} takes \texttt{\{messages, profile, lang\}}, checks it with Zod and
+requires the last message to be from the user; a bad body gets HTTP 400 and one \texttt{error} event. The length
+cap, rate limit and history window follow (Section~\ref{sec:c2b-safety}). Then it runs \texttt{runAgent()} and
+answers with a \texttt{text/event-stream}.
+
+Server-sent events are an ordinary HTTP response that stays open while the server writes small text events into it
+\cite{sse}. Each event is an \texttt{event:} line with the type, a \texttt{data:} line with JSON and a blank line.
+The chat only streams from server to browser, so SSE was enough. The route reads one agent event per
+\texttt{pull()} of a \texttt{ReadableStream}, so the agent never runs ahead of the network. Table~\ref{tab:c2b-events}
+lists the six event types.
+
+\begin{table}[H]
+\centering
+\caption{SSE events sent by \texttt{/api/chat}}
+\label{tab:c2b-events}
+\begin{tabularx}{\textwidth}{L{1.9cm} L{4.4cm} X}
+\toprule
+\textbf{Event} & \textbf{Data} & \textbf{What the chat screen does} \\
+\midrule
+\texttt{text} & \texttt{delta}: a piece of the reply & appends it to the assistant's message \\
+\texttt{profile} & the merged profile & stores it; the profile sheet updates \\
+\texttt{schemes} & up to 6 cards, \texttt{nextQuestions} & shows the cards under the reply \\
+\texttt{docs} & slug, documents marked have or missing & nothing yet; the reply text covers it \\
+\texttt{error} & \texttt{code}: \texttt{llm\_unavailable}, \texttt{rate\_limited}, \texttt{too\_long},
+  \texttt{bad\_request} or \texttt{internal} & shows the translated message and Try again \\
+\texttt{done} & provider, token usage & ends the reply; the chat is saved \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+If the agent throws, the route sends one \texttt{error} event and closes the stream. If the browser goes away, the
+stream's \texttt{cancel()} stops the agent. I left out the usual line that selects the Node.js runtime, because
+Next.js 16 with cache components rejects it and Node.js is the default \cite{nextjs}. Figure~\ref{fig:c2b-turn}
+follows one turn in which the user gives some details and the agent calls two tools before answering.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  head/.style={draw, fill=black!6, align=center, text width=2.5cm, minimum height=0.8cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}},
+  ret/.style={-{Stealth[length=2mm]}, dashed},
+  lab/.style={above, align=center, inner sep=1.5pt},
+  note/.style={draw, fill=white, align=left, text width=2.8cm, inner sep=2pt, font=\scriptsize},
+]
+  \def\xB{0} \def\xR{3.3} \def\xA{6.6} \def\xL{10.0} \def\xT{13.4}
+  \node[head] at (\xB,0) {Browser\\(\texttt{streamChat})};
+  \node[head] at (\xR,0) {\texttt{/api/chat}\\route};
+  \node[head] at (\xA,0) {\texttt{runAgent()}\\loop};
+  \node[head] at (\xL,0) {\texttt{chat()}\\Claude/Gemini};
+  \node[head] at (\xT,0) {Tools and\\Neon database};
+  \foreach \x in {\xB,\xR,\xA,\xL,\xT} \draw[black!40] (\x,-0.4) -- (\x,-12.6);
+  \draw[arr] (\xB,-1.3) -- node[lab]{POST: messages,\\profile, lang} (\xR,-1.3);
+  \node[note, anchor=north east] at (\xR-0.15,-1.5) {Zod check, 1,000-char cap, rate limit, last 20 messages};
+  \draw[arr] (\xR,-2.5) -- node[lab]{\texttt{runAgent()}} (\xA,-2.5);
+  \draw[arr] (\xA,-3.2) -- node[lab]{round 1: system, history, tools} (\xL,-3.2);
+  \draw[ret] (\xL,-4.0) -- node[lab]{tool calls; \texttt{done} (\texttt{tool\_use})} (\xA,-4.0);
+  \draw[arr] (\xA,-4.8) -- node[lab]{\texttt{update\_profile}, then \texttt{find\_schemes}} (\xT,-4.8);
+  \draw[ret] (\xT,-5.6) -- node[lab]{results; emit \texttt{profile}, \texttt{schemes}} (\xA,-5.6);
+  \draw[ret] (\xA,-6.3) -- node[lab]{events} (\xR,-6.3);
+  \draw[ret] (\xR,-6.3) -- node[lab]{\texttt{profile}, \texttt{schemes}} (\xB,-6.3);
+  \draw[arr] (\xA,-7.2) -- node[lab]{round 2: history + tool results} (\xL,-7.2);
+  \draw[ret] (\xL,-8.0) -- node[lab]{text deltas \ldots} (\xA,-8.0);
+  \draw[ret] (\xA,-8.6) -- (\xR,-8.6);
+  \draw[ret] (\xR,-8.6) -- node[lab]{\texttt{text} (many)} (\xB,-8.6);
+  \draw[ret] (\xL,-9.5) -- node[lab]{\texttt{done} (\texttt{end\_turn})} (\xA,-9.5);
+  \draw[ret] (\xA,-10.2) -- node[lab]{\texttt{done}} (\xR,-10.2);
+  \draw[ret] (\xR,-10.9) -- node[lab]{\texttt{done}} (\xB,-10.9);
+  \draw[arr] (\xR,-11.7) -- node[lab]{insert \texttt{chat\_logs} row} (\xT,-11.7);
+  \node[note, anchor=north west] at (\xB+0.1,-11.2) {Cards under the reply; chat saved in the browser};
+\end{tikzpicture}
+\caption{One chat turn with two tool calls}
+\label{fig:c2b-turn}
+\end{figure}
+
+\texttt{tests/agent/tools.test.ts} runs each tool with a stubbed database and search, and
+\texttt{tests/agent/loop.test.ts} uses a fake \texttt{chat()} that asks for \texttt{update\_profile}, then
+\texttt{find\_schemes}, then answers, and checks the order of events and that the loop stops. On Day 13 I also
+called the running route with \texttt{curl} and ``I am 19, SC, studying in class 12 in Ludhiana'', and got
+\texttt{profile}, \texttt{schemes}, \texttt{text} and \texttt{done} events, with free coaching, NMMSS and Mai
+Bhago among the cards.
+
+\section{The frontend}
+
+The frontend uses Next.js 16 and React 19 \cite{nextjs,react}, Tailwind CSS 4.3 \cite{tailwind} and five
+shadcn/ui components: button, card, sheet, badge and input \cite{shadcn}. It has the three screens PLAN.md asked
+for. The landing page, language handling and footer come from Day 3 (ticket T03), the chat screen from Day 14
+(T18) and the scheme page's status panel, checklist and ``Ask about this scheme'' from Day 15 (T19). Chapter 3
+shows the screens.
+
+\subsection{Landing, chat and profile sheet}
+
+The landing page has a large button for each language, written in its own script; a button sets the language
+cookie through a server action and opens \texttt{/chat}. On the chat screen, \texttt{streamChat()} posts the turn and reads the response body as a stream. A network chunk
+can end in the middle of an event, even in the middle of a Gurmukhi character, or hold several events, so the
+parser decodes bytes in streaming mode, keeps a buffer and handles only complete events;
+\texttt{tests/chat/stream.test.ts} feeds it such chunks. A small renderer, \texttt{rich-text.tsx}, turns the
+model's paragraphs, lists, bold text and links into React elements; model output is never inserted as HTML.
+
+The composer sends on Enter and has a counter that turns red near the 1,000-character limit. While a reply
+streams, only sending is blocked; on Day 14 I had first disabled the whole box, and on a phone that closed the
+keyboard after every reply. A scheme card shows the name in the chosen language (English when the scheme has no
+translated name), a status badge (eligible, likely or need info), the one-line benefit and a ``Details'' link.
+Cards appear under the reply that produced them. The chat does not draw \texttt{docs} events yet; the document
+checklist is on the scheme page.
+
+``Your details'' opens the profile sheet, a shadcn Sheet that lists each known field with a translated label. A
+field can be edited with a control that suits it (number, text, yes/no or a list of choices) or cleared. ``Start
+over'' clears the chat, profile and document ticks after an inline confirmation instead of the browser's
+\texttt{confirm()} dialog. An \texttt{error} event shows \texttt{limits.<code>} from the message files if that key
+exists, otherwise \texttt{common.error}, with a ``Try again'' button. Before sending, \texttt{toApi()} drops failed
+replies and joins consecutive messages from one side, so the server always gets alternating turns that end with
+the user.
+
+\subsection{Scheme page, status panel and checklist}
+
+\texttt{/scheme/[slug]} is a server component that reads the scheme from the database and returns a real 404 for
+an unknown slug. It shows the summary, benefits, eligibility, documents, steps, an ``Apply on official site''
+button, the sources and the last-verified date. The status panel runs in the browser, because the profile is only
+there: it reads \texttt{ba.profile}, runs the same \texttt{match()} the server uses, and shows the status with
+each rule marked met, not met or unknown, in the chat card's words. The checklist has a checkbox per document,
+saves ticks under \texttt{ba.docs.<slug>} and says ``Still needed: \ldots'' or ``You have everything listed''.
+Its logic is in \texttt{lib/scheme/docs.ts} with its own tests.
+
+``Ask about this scheme'' opens \texttt{/chat?ask=<slug>}, and the chat sends ``Tell me about \{name\}. Am I
+eligible, and what do I need?'' in the user's language. Reading the parameter and the database at the top of the
+chat page broke Next.js 16's check that pages open at once, so the page hands the chat a promise of the question
+instead. The chat removes \texttt{?ask=} with \texttt{history.replaceState} before sending, so a reload or Back
+never sends it twice.
+
+\subsection{Browser storage}
+
+With no accounts, everything about the user stays in the browser's localStorage:
+\begin{itemize}
+  \item \texttt{ba.lang}: the language, kept in step with the \texttt{lang} cookie that the server reads;
+  \item \texttt{ba.messages}: the chat, with each reply's cards and any error code;
+  \item \texttt{ba.profile}: the profile;
+  \item \texttt{ba.docs.<slug>}: the ticked documents of one scheme.
+\end{itemize}
+Every read and write is wrapped in \texttt{try}/\texttt{catch} and every read is checked with Zod, so blocked,
+full or edited storage falls back to an empty value and the app still works for the visit. Messages are written
+once a reply ends, not on every delta. ``Start over'' clears all keys except \texttt{ba.lang}, so the next person
+on a shared phone starts clean.
+
+\subsection{Three languages and fonts}
+
+All interface text is in \texttt{messages/en.json}, \texttt{pa.json} and \texttt{hi.json}: six sections
+(\texttt{common}, \texttt{landing}, \texttt{chat}, \texttt{scheme}, \texttt{profile}, \texttt{limits}) and 135
+strings each. Each ticket added keys only inside the sections it owned, so parallel tickets did not collide.
+\texttt{t(lang, key, vars)} in \texttt{lib/i18n/t.ts} needs no library: it looks up a dotted key such as
+\texttt{chat.status.likely}, fills placeholders like \texttt{\{name\}}, and falls back to English and then to the
+key. \texttt{tests/i18n.test.ts} keeps the files in step: each must have exactly the six sections, the same set of
+key paths as English and no empty string, so a key added in one language only fails the tests.
+
+The server reads the \texttt{lang} cookie to render pages and set \texttt{<html lang>}. Scheme text is English
+apart from the names, so English blocks on the scheme page carry \texttt{lang="en"} for screen readers; in the
+chat, the model translates scheme content. The Punjabi and Hindi strings have not yet had the native-speaker
+review planned for Week 4 (ticket T23). The root layout loads Noto Sans, Noto Sans Gurmukhi and Noto Sans Devanagari through
+\texttt{next/font/google} \cite{noto}, which serves them from the app itself, so the Gurmukhi and Devanagari text
+does not depend on the fonts installed on the phone. The CSS font stack lists the three in that order.
+
+\subsection{Layout and accessibility}
+
+The layout is mobile-first: one column at most 640 pixels wide with 16-pixel side margins. Base text is 16 pixels,
+controls are at least 44 pixels tall and the two main buttons on the scheme page are 56 pixels. There is one teal
+accent colour, and dark mode follows the phone's \texttt{prefers-color-scheme} setting. The message list has
+\texttt{role="log"} and is marked busy while a reply streams; each message starts with a hidden ``You:'' or
+``Assistant:'' for screen readers; icon-only buttons have translated \texttt{aria-label}s; errors use
+\texttt{role="alert"}; and the checklist's ``Still needed'' line is a live region, so a screen reader announces it
+when a box is ticked.
+
+\section{Safety, limits, logging and deployment}
+\label{sec:c2b-safety}
+
+The chat API is public and each message costs money. On Day 16 (ticket T20) I added limits and logging, and on
+Day 19 (ticket T24) I deployed the app.
+
+\subsection{Limits}
+
+Table~\ref{tab:c2b-limits} lists the limits on a chat request.
+
+\begin{table}[H]
+\centering
+\caption{Limits on chat requests}
+\label{tab:c2b-limits}
+\begin{tabularx}{\textwidth}{L{3.5cm} L{3.6cm} L{3.0cm} X}
+\toprule
+\textbf{Limit} & \textbf{Value} & \textbf{Where} & \textbf{When reached} \\
+\midrule
+Messages per hashed IP & 30 per clock hour & \texttt{rate-limit.ts} & HTTP 429, \texttt{rate\_limited} \\
+Latest user message & 1,000 characters & route, composer & HTTP 413, \texttt{too\_long} \\
+History sent to the model & last 20 messages, from a user turn & route & older messages dropped \\
+Model rounds per turn & 6 & \texttt{loop.ts} & pending tool calls not run \\
+Wait for a first event & 20 s per provider & \texttt{lib/llm/index.ts} & Claude: move to Gemini; Gemini:
+  error \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The rate limit has to tell users apart without storing who they are. The route takes the first entry of the
+\texttt{x-forwarded-for} header, which Vercel sets, and \texttt{hashIp()} keeps only a salted SHA-256 hash
+(Equation~\ref{eq:c2b-hash}), where $\Vert$ joins two strings and the salt is the secret \texttt{IP\_HASH\_SALT}:
+\begin{equation}
+h = \mathrm{SHA\text{-}256}(\mathit{salt} \,\Vert\, \mathit{ip}).
+\label{eq:c2b-hash}
+\end{equation}
+The counter is one
+upsert on \texttt{rate\_limits(ip\_hash, window\_start, count)} with the window \texttt{date\_trunc('hour',
+now())}, returning the new count. Blocked requests count too. The length check runs first, so a too-long message
+does not use up the quota, and if the counter cannot be reached the request goes through and the error is logged.
+A test with an in-memory store checks that the 31st request in an hour is blocked. With the limit set to 2 for a moment, three messages from the same address
+gave 200, 200 and then 429; 1,001 characters gave \texttt{too\_long}. Only the latest message is capped, so a
+hand-made request could still send long earlier messages.
+
+\subsection{Chat logs and disclaimer}
+
+After the \texttt{done} event the route writes one row to \texttt{chat\_logs}: time, language, provider, the
+user's message and the reply, the names of the tools called, latency and token counts. There is no IP column and
+no profile column. Only tool names are logged, because the input of \texttt{update\_profile} is a list of profile
+facts. The row is written after \texttt{done} is sent but before the stream closes, so the serverless function
+stays alive for it, and a failed write is only logged.
+
+Every page has the footer ``Not an official government service. Always confirm details on the official portal.''
+in the chosen language, and every scheme page shows its last-verified date and sources. The API keys are read only
+on the server, and the profile has no identity fields. Spend limits were set in both providers' consoles when the
+keys were created on Day 3 (ticket T04).
+
+\subsection{Deployment on Vercel}
+\label{sec:c2b-deploy}
+
+The app runs on Vercel \cite{vercel} as the project \texttt{tr103-ankur} at
+\url{https://tr103-ankur.vercel.app}. Because the repository root is the public training website, the project's Root
+Directory is \texttt{project}. \texttt{vercel deploy --prod} from inside \texttt{project/} failed with ``Root
+Directory "project" does not exist''. Deploys therefore run from the repository root, and a root \texttt{.vercelignore}
+keeps every \texttt{.env*} file except \texttt{.env.example} out of the upload. A push to \texttt{main} on GitHub also
+deploys.
+
+The app needs four environment variables: \texttt{ANTHROPIC\_API\_KEY}, \texttt{GEMINI\_API\_KEY},
+\texttt{DATABASE\_URL} and \texttt{IP\_HASH\_SALT}; \texttt{npm run env:check} reports missing ones without
+printing values. On Vercel all four are set in every environment. The production Anthropic key turned out to be
+invalid (401), so I reset both model keys as Secret variables. PLAN.md had a separate Neon branch for local work;
+as built, all environments share one Neon Postgres database \cite{neon}. It held the 68 reviewed schemes but no
+embeddings, and a leftover test scheme, which I deleted. I ran \texttt{npm run db:migrate} and then
+\texttt{npm run seed}. The Gemini key is on the free tier, which embeds 100 texts a minute, so I seeded one file at
+a time with pauses.
+
+After the deploy I checked the live app on an emulated Pixel 7 with Playwright \cite{playwright}: landing page,
+chat in Punjabi, six scheme cards, a scheme page and its official apply link, with no console errors and no
+sideways scrolling. The training website's Project section links to the app. The chat evaluation harness,
+\texttt{npm run eval:chat}, runs 30 personas' scripted conversations through the real agent and has Claude grade
+each one; Chapter 3 describes it and its results.

@@ -1,0 +1,35 @@
+% ch4.tex: Chapter 4, Conclusion (T28). 4.1 must fit on one page (format rule 10).
+\chapter{Conclusion}
+
+\section{Conclusion}
+During the four weeks I built the \app{}, a chat web app that helps people in Punjab find government schemes in
+Punjabi, Hindi or English, and deployed it at \url{https://tr103-ankur.vercel.app}. It holds 68 schemes, each
+extracted from official pages and checked against its source, with the source links and a last-verified date.
+
+The main design choice held up in testing. Code decides who qualifies, and the language model only collects
+details, explains results and answers questions from the scheme text. The eligibility engine passed all 30
+personas in the three languages (157 of 157 schemes found, 156 of 156 wrong schemes kept out), and 181 unit tests
+pass. With the full agent in the loop, every expected scheme was still found, but 17 wrong ones were returned
+and the answers were graded 4.18 out of 5 on average, lowest (3.90) on keeping to the facts in the tools.
+
+The weak points are known. The Punjabi and Hindi text has not had a native speaker's review. The chat
+evaluation ran before the scheme text was embedded, so it did not test retrieval. One live Punjabi chat showed
+the model writing a note about the profile into its reply and saving a wrong detail.
+
+The training taught me to keep decisions that must be right in tested code and give the language model the
+parts that need language. It also taught me to measure a model's answers with fixed personas instead of judging
+them by eye, to plan a project as small tickets with a clear check each, and to treat scheme data as something to
+verify line by line against its source.
+
+\section{Future Scope}
+\begin{itemize}
+  \item Have native speakers review the Punjabi and Hindi text, and fix what they find.
+  \item Re-run the chat evaluation now that the scheme text is embedded, with persona scripts that can answer
+    every question the agent asks, so that the 17 wrong matches held open by one missing detail are settled.
+  \item Move rules that now sit only in a scheme's notes into structured fields, such as the age limit of the
+    widow pension, so that the matcher can check them.
+  \item Raise the 20-second wait for the first reply, which can send a tool-only round to the fallback model.
+  \item Add voice input in the three languages through the browser's speech recognition.
+  \item Add more schemes, and re-check every record on a schedule, since amounts and rules change.
+  \item Show the document checklist inside the chat, not only on the scheme page.
+\end{itemize}

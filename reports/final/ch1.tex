@@ -1,0 +1,400 @@
+% ch1.tex: Chapter 1, Introduction (T28).
+\chapter{Introduction}
+
+\section{Background}
+
+\subsection{Welfare schemes in Punjab}
+A person living in Punjab can get help from two governments. The central government runs schemes through its
+ministries: PM-KISAN pays farmers through the Ministry of Agriculture and Farmers Welfare, and Ayushman Bharat
+PM-JAY covers hospital costs through the National Health Authority. The Government of Punjab runs its own schemes
+through state departments. The Department of Social Security and Women and Child Development pays old age, widow
+and disability pensions, and the Department of Social Justice, Empowerment and Minorities gives the Ashirwad grant
+at the marriage of a daughter. Some central schemes are run in the state by several offices at once: the Post
+Matric Scholarship for SC Students is funded by the Ministry of Social Justice and Empowerment and handled in
+Punjab by four separate directorates, depending on the course. Of the 68 schemes in the app I built, 50 are
+central and 18 are state schemes.
+
+Every scheme has its own rules about who can apply, and the rules are written as administrative text. The source
+page for the Punjab Old Age Pension says that the pension is for ``women of 58 years of age and above and men of
+65 years of age and above'', that total annual income ``should not be more than Rs.~60,000/- including business
+or rental or interest income'', and that an applicant with at most 2.5 acres of Nehri/Chahi land or 5 acres of
+barani land is also eligible. To check this one scheme, a person has to know their age, their gender, the
+family's income from all sources and how much land of which kind the household owns. Other schemes add more
+conditions: social category (SC, ST, BC, OBC, EWS, minority), occupation, the class or course the person is
+studying, percentage of disability, a BPL card, marital status, rural or urban area and Punjab domicile. When I
+reviewed the Old Age Pension, I found that two official Punjab pages word the waterlogged-land rule differently,
+one with ``or'' and the other with ``and''. The scheme file records both and tells the user to check with the
+District Social Security Officer.
+
+\subsection{Why finding a scheme is hard}
+The information is spread over many websites. The source links in the 68 scheme files point to press releases on
+the Press Information Bureau site (\texttt{pib.gov.in}), pages of Punjab departments
+(\texttt{sswcd.punjab.gov.in}, \texttt{welfare.punjab.gov.in}), the Punjab information and public relations site
+(\texttt{ipr.punjab.gov.in}), the central Department of Social Justice and Empowerment (\texttt{dosje.gov.in})
+and scheme PDFs; in all, the links point to 57 different sites. Several departments publish their rules only as
+PDFs. Rules also change over time, and old wording can stay on the page next to the new. The Ashirwad source PDF
+states the grant as Rs~51,000 from 1 July 2021, and it has an older
+paragraph that allows 30 days after the marriage to apply where the newer rules allow 60 days.
+
+The people the app is meant for may not find this easy. A farmer, a widow or a labourer may read Punjabi or Hindi
+more easily than English, while the department pages I used were in English. My project plan assumes that many
+users are new to the internet, so it asks for plain, short language, large tap targets, a readable text size,
+and no more than one or two questions at a time.
+
+\subsection{The existing portal and what this project adds}
+The Government of India runs myScheme \cite{myscheme}, a national platform from the National e-Governance Division
+for searching central and state schemes. It lists schemes from the central ministries and the states, and a user
+can search the list and read each scheme's rules. The \app{} tries a different way in, for the 68 schemes it holds:
+\begin{itemize}
+  \item The user chats in Punjabi, Hindi or English, and may type Punjabi or Hindi in Roman letters.
+  \item The app works out which schemes the user appears to qualify for from the details they give in the chat,
+    and it asks only for the details that would change the result.
+  \item For each scheme it shows the documents needed as a checklist, marks the ones the user does not have, and
+    links to the official portal to apply.
+\end{itemize}
+
+\section{Objectives}
+The project had to produce a working demo, built on real and hand-checked data, that does the following:
+\begin{enumerate}
+  \item Collect about 70 government schemes open to Punjab residents (Punjab state schemes and central schemes)
+    from official sources, store each as a structured record with its source links and a last-verified date,
+    and check every record by hand against its source.
+  \item Decide eligibility in code: a tested function compares the user's details with each scheme's rules and
+    gives a status (eligible, likely, need more information or not eligible), the reasons, and the details still
+    missing.
+  \item Provide a chat assistant in Punjabi, Hindi and English that collects the user's details through
+    conversation, shows matched schemes as cards, and answers questions from the scheme text with links to the
+    source.
+  \item Help with applying: list the documents a scheme needs as a checklist, give the steps, and link to the
+    official portal.
+  \item Protect the user and the budget: no accounts, no identity details asked or stored, at most 30 messages
+    per hour from one IP address and 1,000 characters per message.
+  \item Measure the results with about 30 test personas in the three languages, first for the eligibility code
+    alone and then for the full chat.
+  \item Deploy the app on Vercel as a public demo.
+\end{enumerate}
+
+The scope had firm limits. The app is a demo, and every page says that it is not an official government service.
+It holds 68
+reviewed schemes, close to the target of about 70. It gives guidance only: it does not fill in or submit any
+application. There are no accounts or logins; the profile and the chat history stay in the user's browser.
+There are three screens: a landing page to choose the language, the chat, and a scheme detail page. Voice input
+was a stretch goal and was not built, and the Punjabi and Hindi interface text has not yet been checked by a
+native speaker.
+
+\section{Large language models}
+
+\subsection{Next-token prediction and the transformer}
+A language model gives a probability to a sequence of text. The models used here are autoregressive: they write
+one token at a time, and each new token is chosen from a probability distribution that depends on all the tokens
+before it. The probability of a whole sequence is the product of these conditional probabilities,
+\[
+  P(x_1, x_2, \dots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, \dots, x_{t-1}).
+\]
+To write a reply, the model computes the distribution for the next token, picks a token, appends it to the input
+and repeats until it produces a stop token or reaches a length limit.
+
+Large language models (LLMs) compute this distribution with the transformer architecture \cite{vaswani2017}. Its
+main operation, self-attention, lets each position in the input weigh every earlier position when it builds its
+own representation, so a word can draw on context from far back in the text. Many attention and feed-forward
+layers are stacked, and the network is trained on a very large amount of text to predict the next token. Since
+all positions of a training sequence are processed in parallel, training on that much text is practical.
+
+Brown \textit{et al.} \cite{brown2020} showed that a large enough model (GPT-3, with 175 billion parameters) can do
+a new task from a written instruction and a few examples in its input, without any change to its weights. This
+is the basis of prompting, and it is the only way this project controls a model. I did not train or fine-tune
+any model. Everything the assistant does comes from the text sent with each request: the instructions, the tool
+definitions, the conversation so far and the results of tool calls.
+
+\subsection{Tokens}
+An LLM reads and writes tokens. A tokeniser splits text into pieces from a fixed
+vocabulary; a common English word is often one token and a rare word several. Each model has a context window,
+the most tokens it can take in one request, and providers charge per input token and per output token. The input
+side is usually much larger, because each request carries the whole conversation again. In the chat evaluation
+described in Chapter~3, 30 test conversations used 1,399,752 input tokens and 101,769 output tokens.
+
+\subsection{Messages and the system prompt}
+A chat model's API takes a list of messages, each marked as coming from the user or the assistant, plus a system
+prompt that sets the rules for the whole conversation. The system prompt of the \app{} tells Claude to reply in
+the language the user chose, to keep official scheme names exactly as given, to ask at most one or two questions
+at a time, never to ask for a name, Aadhaar number, phone number, bank details or address, to take every fact
+about a scheme from tool output, and never to tell the user ``you are eligible''. The chosen language and the
+details collected so far change from user to user, so they are sent in a short context block at the start of the
+latest user message instead. The system prompt itself is the same, byte for byte, for every request.
+
+\subsection{Streaming}
+Since a model writes one token at a time, a long reply can take several seconds. The API can stream the reply,
+sending each piece of text as soon as it is generated. My server passes these pieces on to the browser over
+Server-Sent Events \cite{sse}, an HTTP response that stays open and carries small text events. The reply then
+appears word by word, and the same stream carries separate events for the scheme cards and for changes to the
+user's profile, so the screen can show them while the model is still writing.
+
+\subsection{Prompt caching}
+Every request in a conversation starts with the same long prefix: the tool definitions and the system prompt,
+followed by the earlier messages. One user message can also lead to several model calls in a row
+(Section~\ref{sec:c1-agents}). Prompt caching \cite{claudecaching} lets the API keep
+the processed form of a prefix for a short time (five minutes by default). A later request that starts with exactly the same bytes reads that part from the cache,
+which is billed at a fraction of the normal input price and is processed faster. The match must be exact, which is
+why everything that differs between users is kept out of the system prompt. The Claude adapter marks two cache
+points: one after the system prompt and tools, which every user shares, and one on the latest message, so that the
+next step of the same conversation can reuse the history.
+
+\subsection{Why an LLM alone is not enough}
+A language model produces likely text. It has no step that checks a statement against a source, so it can state a
+wrong fact as fluently as a right one, and the same question can get different answers on different runs. Its
+knowledge is fixed when training ends, while scheme amounts and rules change, as the Ashirwad example above shows.
+Deciding eligibility means exact comparisons of age, income, land and category against dozens of rules in 68
+schemes. An answer that comes only from the model's memory cannot be traced to a source or tested in a repeatable
+way. I saw this kind of error early in the project: in the first runs of the agent (Day~12), the model saved
+details that the user had never given, such as ``unmarried'' and ``lives in Punjab''.
+
+The project handles these weaknesses in two ways. The model is given the facts it needs at the time of the
+question, by retrieval (Section~\ref{sec:c1-rag}). And the model does not decide eligibility at all: it calls
+functions in the app, and code makes that decision (Section~\ref{sec:c1-agents}).
+
+\section{Embeddings and retrieval-augmented generation}
+\label{sec:c1-rag}
+
+\subsection{Embeddings}
+An embedding model turns a piece of text into a vector of fixed length, so that texts with similar meaning get
+vectors that point in similar directions \cite{geminiembed}. The project uses Google's \texttt{gemini-embedding-001}.
+Its full output has 3,072 dimensions, and the API can return a shorter vector; the project uses 768.
+The API takes a task type with each request: stored scheme text is embedded as \texttt{RETRIEVAL\_DOCUMENT} and a
+user's question as \texttt{RETRIEVAL\_QUERY}, so that questions land near the passages that answer them. The same
+model handles Punjabi, Hindi and English. When I tested the search on Day~10, the question ``widow pension
+documents'' found the widow pension's documents section first whether I asked it in English, Punjabi or Hindi,
+although the scheme text is in English.
+
+Before embedding, each scheme is split into chunks by section: summary and benefits, eligibility, documents and
+steps. A section longer than 1,500 characters is split at a paragraph or bullet break, and every chunk starts with
+the scheme's name and the section title. The chunks and their vectors are stored in the \texttt{scheme\_chunks}
+table in a column of type \texttt{vector(768)}.
+
+\subsection{Cosine similarity}
+The closeness of two embeddings $\mathbf{a}$ and $\mathbf{b}$ with $n$ dimensions is measured by the cosine of the
+angle $\theta$ between them, given in Equation~\ref{eq:c1-cosine}.
+\begin{equation}
+  \cos\theta
+  = \frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}
+  = \frac{\sum_{i=1}^{n} a_i b_i}{\sqrt{\sum_{i=1}^{n} a_i^2}\;\sqrt{\sum_{i=1}^{n} b_i^2}}
+  \label{eq:c1-cosine}
+\end{equation}
+The value runs from $-1$ to $1$, and $1$ means the two vectors point the same way. The lengths of the vectors do not
+affect it. If both vectors are normalised to unit length, the denominator is 1 and the cosine equals the dot
+product $\sum a_i b_i$ \cite{manning2008ir}, which takes $n$ multiplications. Vectors that Gemini cuts down to 768
+dimensions are not of unit length, so my embedding function divides each one by its length before it is stored.
+In the database, pgvector's \texttt{<=>} operator returns the cosine distance $1 - \cos\theta$, and the search
+query reports one minus that distance as the score.
+
+\subsection{Nearest-neighbour search and the HNSW index}
+To answer a question, the app needs the $k$ stored chunks whose vectors are closest to the question's vector. An
+exact search compares the query with every stored vector, which costs time in proportion to the number of vectors
+times the number of dimensions. The \texttt{scheme\_chunks} table holds the chunks of only 68 schemes, so an exact
+scan would also be quick; the cost matters when a table grows to millions of rows. Approximate nearest-neighbour
+indexes accept a small chance of missing a true neighbour in exchange for much faster search.
+
+HNSW (Hierarchical Navigable Small World) \cite{malkov2020hnsw} is one such index. It builds a graph with several
+layers. Every vector is in the bottom layer, linked to some of its close neighbours, and each higher layer holds a
+smaller random subset of the vectors with longer links. A search enters at the top layer, moves greedily to the
+neighbour nearest the query, drops to the next layer and repeats, and finishes with a closer search in the bottom
+layer. The authors report that search cost grows roughly with the logarithm of the number of vectors.
+
+pgvector \cite{pgvector} is a PostgreSQL extension that adds the \texttt{vector} type, distance operators and HNSW
+indexes. The project creates its index with \texttt{using hnsw (embedding vector\_cosine\_ops)}, so the index
+orders results by cosine distance. One detail of the index affected the code: it filters rows after it searches,
+so a search limited to one scheme could return none of that scheme's chunks. For a search within one scheme, the
+code reads that scheme's few chunks directly and sorts them by distance.
+
+\subsection{Retrieval-augmented generation}
+Lewis \textit{et al.} \cite{lewis2020rag} called the combination of a retriever and a text generator
+retrieval-augmented generation (RAG). The retriever finds passages related to the input, and the generator writes
+its answer with those passages in its input. The knowledge can be updated by changing the documents, with no
+retraining, and the answer can point to the passages it used. In their work the retriever and generator were
+trained together. In this project both are ready-made models joined by my code, and retrieval is a tool that the
+model chooses to call.
+
+Figure~\ref{fig:c1-rag} shows the flow in the app. When the user asks how a scheme works, Claude calls the
+\texttt{search\_scheme\_info} tool. The question is embedded as a query vector, pgvector returns the five closest
+chunks together with the source links of their schemes, and these go back to Claude as the tool's result. Claude
+then writes the answer in the user's language and gives the source link. If the chunks do not contain the answer,
+the system prompt tells Claude to say that it does not know and to point to the official source.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.1cm, minimum height=1cm},
+  store/.style={draw, cylinder, shape border rotate=90, aspect=0.2, align=center, text width=2.6cm,
+    minimum height=1.2cm},
+  off/.style={draw, dashed, rounded corners=2pt, align=center, text width=3.1cm, minimum height=0.9cm,
+    fill=black!5},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  darr/.style={-{Stealth[length=2mm]}, dashed},
+]
+  \node[box] (q) at (0,0) {Question from the user (any of the 3 languages)};
+  \node[box] (emb) at (4.1,0) {Embed the question (Gemini, query mode, 768-d, normalised)};
+  \node[box] (vs) at (8.2,0) {Vector search (pgvector, HNSW, cosine distance)};
+  \node[store] (db) at (12.3,0) {\texttt{scheme\_chunks}\\768-d vectors};
+  \node[off] (seed) at (12.3,-2.05) {Seed script (offline): chunks and embeds the scheme files};
+  \node[box] (top) at (8.2,-1.9) {Top 5 chunks with source links};
+  \node[box] (llm) at (4.1,-1.9) {Claude reads the question, the chunks and its rules};
+  \node[box] (ans) at (0,-1.9) {Answer in the user's language, with the source link};
+
+  \draw[arr] (q) -- (emb);
+  \draw[arr] (emb) -- (vs);
+  \draw[arr] (db) -- (vs);
+  \draw[darr] (seed) -- (db);
+  \draw[arr] (vs) -- (top);
+  \draw[arr] (top) -- (llm);
+  \draw[arr] (llm) -- (ans);
+\end{tikzpicture}
+\caption{Retrieval-augmented generation in the \app{}. The dashed path runs once, when the schemes are seeded.}
+\label{fig:c1-rag}
+\end{figure}
+
+\section{AI agents and tool calling}
+\label{sec:c1-agents}
+
+\subsection{Tool use}
+With tool use \cite{claudetools}, the app sends the model a list of functions along with the messages. Each
+function has a name, a description and a JSON Schema for its input. Instead of text, the model can then reply with
+a request to call one of these functions, giving its name and the arguments as JSON. The app runs the function and
+sends the output back as a tool result, and the model continues from there. The model never runs any code itself;
+it can only ask the app to run code. The \app{} uses strict schemas, so the arguments always match the declared
+input. It has five tools: \texttt{update\_profile} saves details the user has stated, \texttt{find\_schemes}
+ranks the schemes for the current profile, \texttt{search\_scheme\_info} searches the scheme text,
+\texttt{get\_scheme} returns one scheme in full, and \texttt{check\_documents} compares the documents the user has
+with the ones a scheme needs.
+
+\subsection{The reason--act loop}
+Yao \textit{et al.} \cite{yao2023react} described ReAct, in which a model mixes reasoning steps with actions such
+as looking up a page, reads what each action returns, and decides the next step from it. In their experiments,
+grounding the reasoning in looked-up facts led to fewer made-up facts than reasoning alone. An AI agent in this
+sense is a loop around a model that can call tools. Figure~\ref{fig:c1-agent} shows the loop in the \app{}. The
+agent sends the conversation to Claude. If Claude asks for tools, the code runs them, adds the results to the
+conversation and calls Claude again. The loop ends when Claude replies with text only, or after six rounds.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.1cm, minimum height=1cm},
+  dec/.style={draw, diamond, aspect=2, align=center, inner sep=1pt, text width=1.6cm},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+]
+  \node[box] (user) at (0,0) {User message, with the language and profile};
+  \node[box] (llm) at (4.1,0) {Claude (system prompt, tools, conversation)};
+  \node[dec] (d) at (8.2,0) {Tool calls asked?};
+  \node[box] (reply) at (12.3,0) {Stream the reply and cards to the browser};
+  \node[box] (tools) at (8.2,-2.2) {Code runs the tools (matcher, search, database)};
+
+  \draw[arr] (user) -- (llm);
+  \draw[arr] (llm) -- (d);
+  \draw[arr] (d) -- node[above] {no} (reply);
+  \draw[arr] (d) -- node[right] {yes} (tools);
+  \draw[arr] (tools.west) -| node[pos=0.25, below, align=center] {results added\\(at most 6 rounds)}
+    (llm.south);
+\end{tikzpicture}
+\caption{The agent loop. Claude asks for tools, the code runs them, and Claude reads the results.}
+\label{fig:c1-agent}
+\end{figure}
+
+\subsection{Code decides eligibility, the model talks}
+The main design decision of the project is a split of work between code and the model, shown in
+Table~\ref{tab:c1-split}. Each scheme's rules are stored as structured fields (age range, gender, social
+category, maximum family income, occupation, education, domicile, area, disability, BPL, land, marital status),
+with the original wording kept alongside for display and search. A pure function, \texttt{match}, compares the
+user's profile with one scheme. Every stated rule is checked if the profile has the value, and otherwise the field
+is listed as missing. A rule that the scheme does not state never rules it out. The result is
+\emph{not eligible} if any rule fails, \emph{eligible} if every rule passes and nothing is missing, \emph{likely}
+if one or two fields are missing, and \emph{need info} if three or more are missing. A second function ranks the
+schemes, and a third picks the missing fields that would change the most results; the agent uses these to decide
+what to ask next.
+
+\begin{table}[H]
+\centering
+\caption{Division of work between the code and the LLM}
+\label{tab:c1-split}
+\begin{tabularx}{\textwidth}{L{4.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Task} & \textbf{Code} & \textbf{LLM (Claude)} \\
+\midrule
+Understand the user's message & -- & Reads Punjabi, Hindi, English and romanised text \\
+Record the user's details & Checks them against the profile schema and merges them & Picks out stated facts and
+  calls \texttt{update\_profile} \\
+Decide eligibility & \texttt{match} and \texttt{rank} give each scheme a status, reasons and missing fields
+  & -- \\
+Choose the next question & Lists the missing fields that change the most results & Asks about one or two of
+  them in plain words \\
+Find scheme facts & Embeds the question and searches \texttt{scheme\_chunks} & Decides when to search, and reads
+  the chunks \\
+Check documents & Compares the user's documents with the scheme's list & Explains what is missing \\
+Write the reply & -- & Explains the results in the user's language, with source links \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The model's part is the language: it turns a message such as ``mainu pension chahidi hai'' (romanised Punjabi
+for ``I need a pension'') into a question about age and income, saves the facts the user states, calls
+\texttt{find\_schemes}, and explains the result. It never decides a status. Since the matcher is ordinary code
+with no randomness, I could build it test-first and check it with fixed personas whose correct schemes are known
+in advance; Chapter~3 gives those results. Even when the matcher says \emph{eligible}, the system prompt makes the
+model say that the user appears to qualify and should confirm on the official portal. The tools and the agent are
+described in detail in Chapter~2.
+
+\section{Software and tools learned}
+Table~\ref{tab:c1-tools} lists the software I used to build, test and deploy the \app{} and to write the
+reports. The versions for the app are the ones in \texttt{project/package.json}; a dash means the version was
+not pinned or the tool is a hosted service.
+
+\begin{table}[H]
+\centering
+\caption{Software and tools used in the project}
+\label{tab:c1-tools}
+\begin{tabularx}{\textwidth}{L{4.1cm} L{2.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Used for} \\
+\midrule
+TypeScript \cite{typescript} & 5 & Language for the whole app, the scripts and the evaluations \\
+Node.js & 26 & Runtime for the server code, the scripts and the tests \\
+Next.js \cite{nextjs} & 16.4.6 & Web framework: the pages, the server rendering and the \texttt{/api/chat} route \\
+React \cite{react} & 19.3 & Components of the chat screen, the scheme cards and the profile sheet \\
+Tailwind CSS \cite{tailwind} and shadcn/ui \cite{shadcn} & 4.3 (Tailwind) & Styling, and ready-made buttons,
+  sheets and badges \\
+Claude Sonnet 5.5 through the Anthropic SDK \cite{claudetools} & SDK 1.14 & Main LLM: the agent, with streaming,
+  tool use and prompt caching; also extracting scheme records from official pages \\
+Gemini \cite{geminiapi} through \texttt{@google/genai} & SDK 3.6 & Fallback LLM (\texttt{gemini-3.8-flash}) when
+  Claude fails; text embeddings (\texttt{gemini-embedding-001}) \\
+Neon Postgres \cite{neon,postgres} with pgvector \cite{pgvector} & driver 1.2 & Database for schemes, chunks with
+  vectors, rate limits and chat logs; the HNSW index \\
+Zod \cite{zod} & 4.6 & Schemas that validate scheme files, profiles, tool inputs and API requests \\
+Vitest \cite{vitest} & 5.1 & Unit tests (181 tests in 17 files) \\
+Vercel \cite{vercel} & -- & Hosting of the live app \\
+Git, with the ticket board in Python & Git 2.56, Python 3.14 & Version control, one branch per ticket;
+  \texttt{tickets/board.py} shows the status of every ticket \\
+Playwright \cite{playwright} & -- (Python, run with uv) & Checking pages in a headless browser, at desktop and phone widths \\
+\LaTeX{} \cite{lamport1994} & TeX Live 2026 & The day reports and this report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \app{} is one Next.js project written in TypeScript, about 5,400 lines across the pages, components,
+library code, scripts and evaluations. The same language runs in the browser and on the server, and Zod schemas
+check data at every boundary: scheme files when they are seeded, the body of each chat request, and the arguments
+of each tool call. The AI parts use two cloud services: Anthropic's API for Claude, and Google's Gemini API for
+the fallback model and the embeddings. The data lives in a Neon Postgres database with the pgvector extension.
+Vitest runs the unit tests from the command line, and I used Playwright to open pages in a headless browser and
+check them at desktop and phone widths. The work was split into 27 tickets in the \texttt{tickets/} folder, each
+built on its own git branch and merged into the main branch when done. A small Python script,
+\texttt{tickets/board.py}, reads the ticket files on every branch and prints which tickets are done, in progress
+or ready to start.
+
+No special hardware was needed. Development needed an ordinary laptop with a web browser and an internet
+connection. The language models, the embedding model and the database all run as cloud services, reached over
+their APIs, and the app itself runs on Vercel.
+
+\section{Organisation of the report}
+Chapter~2 describes the training work undertaken: the plan, the scheme data and its review, the eligibility
+engine, retrieval, the agent and the chat interface, and the limits and deployment. Chapter~3 presents the results:
+the unit tests, the two persona evaluations and screenshots of the app. Chapter~4 gives the conclusions and the
+work that remains.

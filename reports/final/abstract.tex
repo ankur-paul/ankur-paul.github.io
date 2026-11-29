@@ -1,0 +1,21 @@
+% abstract.tex: at most one page (format rule 4).
+This report describes my four-week training in the Python With AI/ML track at A2IT InternEdge, Mohali, from
+22 June to 22 July 2026, and the project I built during it: the \app{}, an AI-powered web app that helps people
+in Punjab find government welfare schemes they may qualify for.
+
+Schemes for farmers, students, widows, workers and the elderly are run by many central and state departments.
+Their rules are written as administrative text and spread over department pages, press releases and PDFs, mostly
+in English. The \app{} lets a person describe their situation in a chat, in Punjabi, Hindi or English. It asks
+only for the details that change the result, shows the matching schemes as cards, explains each scheme with a
+link to its official source, and gives a checklist of the documents needed to apply.
+
+The app is built with Next.js and TypeScript and runs on Vercel. Claude Sonnet 5.5 is the main language model
+and Gemini the fallback. The 68 schemes were extracted from official pages with the help of a language model and
+checked by hand, and they are stored in Neon Postgres with pgvector for search over the scheme text. Eligibility
+is decided by tested code, not by the model: the model collects details through five tools, and a matching
+function gives each scheme a status from the user's profile.
+
+The eligibility engine passed all 30 test personas in the three languages, and 181 unit tests pass. In a chat
+evaluation with the real agent, every expected scheme was found, 17 wrong schemes were returned, and an LLM grader
+gave the answers 4.18 out of 5 on average. The report covers the methods learned, the design and building of the
+app, these results, and the work that remains, including a native-speaker review of the Punjabi and Hindi text.

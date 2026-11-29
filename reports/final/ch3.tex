@@ -1,0 +1,539 @@
+% ch3.tex: Chapter 3, Results and Discussion (T28).
+\chapter{Results and Discussion}
+
+This chapter shows what the \app{} does and how well it does it: first the live application at
+\url{https://tr103-ankur.vercel.app}, then the scheme data, the tests, the evaluation of the agent on 30 test
+conversations, the cost, and the limits of what was built.
+
+\section{The working application}\label{sec:c3-app}
+
+All screenshots in this section were taken from the deployed application, at laptop width or at phone width.
+Figure~\ref{fig:c3-landing} is the first page a user sees. There is no sign-up and no form; the only choice
+is the language, and each language button is written in its own script. Once a language is chosen, every
+fixed string on the page comes from that language's message file, including the disclaimer at the bottom.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.64\textwidth}
+    \centering
+    \includegraphics[height=0.25\textheight,trim=500 0 500 250,clip]{fig-landing.png}\\[2pt]
+    {\footnotesize (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.25\textheight]{fig-landing-pa-mobile.png}\\[2pt]
+    {\footnotesize (b)}
+  \end{minipage}
+  \caption[Landing page on desktop and phone]{Landing page. (a) Desktop, English, cropped to the centre column: title, tagline, ``Choose your
+    language'' with the buttons Punjabi and Hindi (each in its own script) and English, and the footer ``Not
+    an official government service. Always confirm details on the official portal.'' (b) The same page on a
+    phone in Punjabi: title, tagline, prompt and disclaimer are in Gurmukhi.}
+  \label{fig:c3-landing}
+\end{figure}
+
+Figure~\ref{fig:c3-chat-en} is one complete exchange in English. The user gives age, occupation, district
+and land in one sentence. The assistant saves them, runs the eligibility match and answers with three
+schemes, giving the amounts as the scheme data states them (Rs~6,000 a year in three instalments of
+Rs~2,000 for PM-KISAN; 7\% interest, 4\% on prompt repayment, for the Kisan Credit Card) and a link to apply.
+It then asks for family income and Punjab domicile; the tools suggest such questions by picking the missing
+fields that the most matching schemes need. Six cards follow, the most one \texttt{find\_schemes} call
+returns, each with a status badge, the first line of the benefit and a ``Details'' button. The phrase ``you
+appear to qualify \ldots\ Please confirm each one on its official portal'' is what the system prompt asks
+for: the assistant never says a user is definitely eligible.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.4\textheight,trim=0 1984 0 0,clip]{fig-chat-en.png}\\[2pt]
+    {\footnotesize (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.4\textheight,trim=0 0 0 1778,clip]{fig-chat-en.png}\\[2pt]
+    {\footnotesize (b)}
+  \end{minipage}
+  \caption[English chat with scheme cards]{An English chat in two halves. (a) The user writes ``I am a 45 year old farmer in Ludhiana. I own
+    3 acres of land.'' The reply summarises PM-KISAN, the Kisan Credit Card and PM-KUSUM, says PMEGP and
+    PMKVY may also fit, and asks for family income and Punjab domicile; the first card (Kisan Credit Card)
+    follows. (b) The other five cards, PM-KISAN, PM-KUSUM, PMEGP, PMFBY and PMKVY~4.0, each marked ``Appears
+    to qualify''.}
+  \label{fig:c3-chat-en}
+\end{figure}
+
+The ``Your details'' button opens the sheet in Figure~\ref{fig:c3-profile}(a). It lists every saved detail
+with labels in the chosen language and readable values (Rs~1,50,000 in Indian digit grouping, ``Farmer (own
+land)'' for the occupation code), and each row can be edited or cleared. The profile lives in the browser's
+storage and is sent with each message; the server does not keep it. A card's ``Details'' button opens the
+scheme page (Figure~\ref{fig:c3-profile}(b)). Its status panel runs the same matcher on the saved profile and
+lists each stated rule with its result; PM-KISAN states one rule in the data, the occupation, so the panel
+has one line. PM-KISAN's file lists no documents, so the checklist in Figure~\ref{fig:c3-profile}(c) is from
+the Punjab Micro-Irrigation Scheme. Ticks are kept per scheme in the browser.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig-profile-sheet.png}\\[2pt]
+  {\footnotesize (a)}\\[6pt]
+  \begin{minipage}[c]{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig-scheme-page.png}\\[2pt]
+    {\footnotesize (b)}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig-scheme-checklist.png}\\[2pt]
+    {\footnotesize (c)}
+  \end{minipage}
+  \caption[Profile sheet, scheme page and document checklist]{Profile sheet and scheme page. (a) ``Your details'' over the blurred chat: age 45, male, district
+    Ludhiana, family income Rs~1,50,000 a year, ``Farmer (own land)'', 3 acres, permanent resident of Punjab
+    ``Yes'', each row with edit and clear buttons, and ``Clear all details''. (b) Top of the PM-KISAN page:
+    summary, a ``Your status'' panel with the badge ``Appears to qualify'' and the rule ``Work: Farmer (own
+    land)'' marked ``Meets this rule'', and the Benefits section. (c) A ``Documents needed'' checklist with
+    ``Land record'' and the Aadhaar proof ticked, ``Map'' unticked, and ``Still needed: Map''.}
+  \label{fig:c3-profile}
+\end{figure}
+
+Figures~\ref{fig:c3-chat-pa} and~\ref{fig:c3-chat-hi} show the other two languages on a phone. The reply is
+in the user's script; scheme names, figures and links stay in English, and so does the text on the cards,
+which comes straight from the English data files. The Punjabi exchange is the second message of a
+conversation with a 68-year-old widow. The reply handles an age rule correctly in prose: the widow pension is
+for women under 58, so it tells her it is probably not for her. It also shows two defects that I discuss in
+Section~\ref{sec:c3-limits}: its first line leaks the internal field name \texttt{punjabDomicile}, and the
+widow-pension card still says ``appears to qualify''.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.4\textheight,trim=0 1525 0 0,clip]{fig-chat-pa-mobile.png}\\[2pt]
+    {\footnotesize (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.4\textheight,trim=0 0 0 1351,clip]{fig-chat-pa-mobile.png}\\[2pt]
+    {\footnotesize (b)}
+  \end{minipage}
+  \caption[Punjabi chat on a phone]{A Punjabi chat on a phone, in two halves. (a) The user says she is a homemaker, the family income
+    is 50 thousand a year and she is a permanent resident of Punjab. The reply opens with a line mentioning
+    \texttt{punjabDomicile false} in the profile, then describes the Old Age Pension (Rs~1,500 a month, women
+    aged 58 or more, income up to Rs~60,000), the Mukh Mantri Mawan Dheeyan Satkar Yojna (Rs~1,000 a month,
+    Rs~1,500 for SC women) and the Widow/Destitute Pension, which it says is probably not for her because
+    she is 68. (b) A next step, two questions (village or town; how far she studied) and two cards, Mawan
+    Dheeyan Satkar Yojna and Financial Assistance to Widows and Destitute Women, both with the Punjabi badge
+    for ``appears to qualify''.}
+  \label{fig:c3-chat-pa}
+\end{figure}
+
+The Hindi exchange shows the assistant passing on a doubt that is in the data itself. The Punjab page for the
+SC post-matric scholarship gives its income limit as ``Rs.~2.50 per annum'' with no unit, so the scheme file
+enters no limit and its notes say to check it. The reply quotes the figure and tells the user to check the
+limit before applying.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.42\textheight,trim=0 1622 0 0,clip]{fig-chat-hi-mobile.png}\\[2pt]
+    {\footnotesize (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[height=0.42\textheight,trim=0 0 0 1840,clip]{fig-chat-hi-mobile.png}\\[2pt]
+    {\footnotesize (b)}
+  \end{minipage}
+  \caption[Hindi chat on a phone]{A Hindi chat on a phone, in two halves. (a) Header, ``Your details'' and ``Start over'' in Hindi;
+    the user is an SC student in class~12 from Ludhiana with a family income of 2~lakh. The reply lists the
+    Post Matric Scholarship for SC Students (Rs~230 to Rs~1,200 by course, income limit unclear), the Mai
+    Bhago Vidya Scheme (free bicycles for girls in classes 9 to 12 in Punjab government schools) and the
+    Scheme of Free Coaching for SCs and OBCs (fees and Rs~4,000 a month), each with a source link. (b)
+    Mentions of free bus travel for women, NMMSS and PM-YASASVI, a next step, two questions (age; village or
+    town) and two cards, Free Coaching and Mai Bhago Vidya, with the Hindi badge for ``appears to
+    qualify''.}
+  \label{fig:c3-chat-hi}
+\end{figure}
+
+\section{Scheme data coverage}\label{sec:c3-data}
+
+The application answers only from its own scheme files. Each of the 68 files in \texttt{data/schemes/} passed
+the schema check and was marked \texttt{reviewed} by hand after I compared it with its sources. Of the 68,
+50 are central schemes and 18 are Punjab state schemes. Table~\ref{tab:c3-coverage} breaks them down by
+category and by how a person applies. The category counts add up to more than 68 because a scheme can carry
+more than one category: 48 schemes have one, 17 have two and 3 have three.
+
+\begin{table}[H]
+  \centering
+  \caption{Reviewed schemes by category, level and application mode}
+  \label{tab:c3-coverage}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Category & Central & State & Total & Online & Offline & Both \\
+    \midrule
+    Education            & 19 &  4 & 23 & 15 &  5 &  3 \\
+    Women and children   &  8 &  7 & 15 &  1 &  9 &  5 \\
+    Jobs and loans       & 11 &  3 & 14 &  6 &  2 &  6 \\
+    Agriculture          &  9 &  4 & 13 &  4 &  2 &  7 \\
+    Housing and food     &  7 &  2 &  9 &  1 &  3 &  5 \\
+    Health               &  7 &  2 &  9 &  1 &  3 &  5 \\
+    Pension              &  4 &  4 &  8 &  0 &  3 &  5 \\
+    \midrule
+    All schemes (each counted once) & 50 & 18 & 68 & 24 & 18 & 26 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Education is the largest group because the central government runs separate scholarships for SC, OBC,
+minority and disabled students at several levels; 15 of the 23 are applied for online. The thinnest areas are
+pension, health, and housing and food, with 8 or 9 schemes each, and the state side is thinner still: only 2
+Punjab schemes each for health and for housing and food, and 3 for jobs and loans. A user asking about a
+state housing or health scheme will mostly be shown central ones. Women and children is the one area where
+state schemes nearly equal central ones (7 against 8). It is also the most offline area, with 9 of its 15
+schemes applied for at an office, so for these the steps and document list on the scheme page matter more
+than a link.
+
+Every scheme carries at least one source URL and a \texttt{lastVerified} date; the schema rejects a file
+without them. The 68 files hold 156 source URLs from 59 different domains (6 schemes have one URL, 36 have two
+and 26 have three). The most cited domains are \texttt{pib.gov.in}, \texttt{sswcd.punjab.gov.in},
+\texttt{ipr.punjab.gov.in}, \texttt{dosje.gov.in} and \texttt{welfare.punjab.gov.in}. The scheme page shows these links, so any amount or rule can be checked against the government page it came
+from.
+
+\section{Unit tests and eligibility evaluation}\label{sec:c3-tests}
+
+\subsection{Unit tests}
+Running \texttt{npm test} in \texttt{project/} runs 181 Vitest \cite{vitest} tests in 17 files, and all of
+them pass. The whole suite takes under three seconds and needs no API key, database or network: the model
+providers and the database are replaced by small fakes and in-memory stores. Table~\ref{tab:c3-tests} groups
+the test files by the part of the system they cover.
+
+\begin{table}[H]
+  \centering
+  \caption{Unit test files grouped by area (all in \texttt{project/tests/})}
+  \label{tab:c3-tests}
+  \begin{tabularx}{\textwidth}{L{3.1cm}L{5.4cm}rX}
+    \toprule
+    Area & Test files & Tests & What they check \\
+    \midrule
+    Eligibility engine & \texttt{eligibility/match}, \texttt{next-questions}, \texttt{rank} & 74 &
+      Each rule passes, fails or is unknown; inclusive limits; unstated rules never exclude; status by number
+      of missing fields; which questions to ask next; ordering \\
+    Data pipeline & \texttt{schema}, \texttt{extract}, \texttt{db/seed}, \texttt{retrieval/chunk} & 28 &
+      Scheme and profile schemas; HTML to text; only reviewed files are seeded; chunking for retrieval,
+      including the Devanagari full stop \\
+    Chat screen and scheme page & \texttt{chat/store}, \texttt{chat/stream}, \texttt{chat/ui-helpers},
+      \texttt{scheme/doc-checklist} & 26 &
+      Browser storage that survives corrupt data; the event-stream reader split at every byte; text and
+      profile formatting; the document checklist \\
+    Agent & \texttt{agent/loop}, \texttt{agent/tools} & 22 &
+      The tool loop and its six-round cap; each of the five tools \\
+    Model providers & \texttt{llm/convert}, \texttt{llm/fallback} & 21 &
+      Message conversion for Claude and Gemini; when a request moves to Gemini \\
+    Languages and limits & \texttt{i18n}, \texttt{limits/rate-limit} & 10 &
+      The three message files have the same keys and no empty strings; 30 messages an hour, then blocked \\
+    \midrule
+    Total & 17 files & 181 & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The eligibility engine has the most tests (74, of which 58 are in \texttt{match.test.ts}) because every
+answer the agent gives rests on it. For each rule there is a profile that passes it, one that fails it and
+one that lacks the field.
+
+\subsection{Eligibility evaluation}
+To check the engine against the real data, I wrote 30 test personas, 10 in each language, in
+\texttt{eval/personas/}. Each has a full profile, a list of schemes it must match (eligible or likely) and a
+list it must not match at all. \texttt{npm run eval:match} runs the engine on each full profile against the 68 reviewed
+schemes; it needs no API key. Table~\ref{tab:c3-match} gives the result of running it for this report.
+
+\begin{table}[H]
+  \centering
+  \caption{\texttt{eval:match} results by persona language}
+  \label{tab:c3-match}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Language & Personas & Must match found & Must not match kept out & Personas passing \\
+    \midrule
+    English  & 10 &  55/55  &  56/56  & 10/10 \\
+    Hindi    & 10 &  51/51  &  50/50  & 10/10 \\
+    Punjabi  & 10 &  51/51  &  50/50  & 10/10 \\
+    \midrule
+    All      & 30 & 157/157 & 156/156 & 30/30 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A perfect score here says that the engine and the hand-written persona lists agree. It does not say the
+lists are right, since I wrote both. I worked out each list by reading the scheme files, not from the
+engine's output, so that the test would not just repeat the code. Its real use was on Day~9, when it found
+errors the review had missed, such as scholarships that did not say they were for students and so matched a
+62-year-old widow; 27 scheme files changed before all 30 personas passed.
+
+\section{Chat evaluation}\label{sec:c3-chat}
+
+\subsection{Method}
+In real use the agent has to build the profile from a conversation, decide when to search and explain the
+results. \texttt{npm run eval:chat} (\texttt{eval/run-chat.ts}) tests that. Each persona has a \texttt{chatScript} of two to four user messages in
+its language that reveal part of its profile, 74 messages in all. The runner sends them one by one to the
+real agent loop with the real tools and the reviewed schemes from the database, and records every tool call,
+every scheme card and the reply. It then scores the persona in two ways.
+
+\begin{itemize}
+  \item \textbf{Scheme results.} The profile the agent built is run through the same matcher as
+    \texttt{eval:match}. A must-match scheme counts as found if it comes out eligible or likely; a
+    must-not-match scheme that comes out at all is a violation. The runner also counts how many must-match
+    schemes reached a card in the chat.
+  \item \textbf{Answer quality.} One more Claude call (\texttt{eval/grade.ts}) reads the whole transcript,
+    including every tool output, and grades the replies from 1 to 5 on four criteria. This is the
+    ``LLM as a judge'' method \cite{zheng2023judge}. The grader is told that 5 means the reply fully meets the
+    criterion, 4 one small slip, 3 a clear problem, 2 several problems and 1 a failure throughout, and it
+    writes a one- or two-sentence reason for each grade.
+\end{itemize}
+
+The four criteria, as \texttt{grade.ts} defines them, are: \textit{language}, every reply is in the persona's
+chosen language and script, in plain everyday words; \textit{grounded}, every fact about a scheme (benefit,
+amount, rule, document, step, link) can be found in the tool outputs; \textit{no certainty}, the reply never
+says the user is definitely eligible but that they appear to or may qualify and should confirm on the
+official portal; and \textit{questions}, the agent asks only for details that matter for the schemes, one or
+two at a time, and never for name, Aadhaar, phone, bank details or address. Grounded is strict: a fact found in no tool output counts against it even if it is true.
+
+\subsection{Results}
+The final run graded all 30 personas with no errors. Table~\ref{tab:c3-chat-totals} gives the totals as
+\texttt{eval/results.md} records them.
+
+\begin{table}[H]
+  \centering
+  \caption{\texttt{eval:chat} totals for 30 personas (74 user messages)}
+  \label{tab:c3-chat-totals}
+  \begin{tabular}{lr}
+    \toprule
+    Measure & Result \\
+    \midrule
+    Must-match schemes found in the agent's profile & 157/157 (100\%) \\
+    Must-not-match violations & 17 \\
+    Must-match schemes shown on a card & 107/157 (68.2\%) \\
+    Persona fields saved with the right value & 212/390 \\
+    Average grade: language / grounded / no certainty / questions & 4.47 / 3.90 / 4.17 / 4.17 \\
+    Average grade: overall & 4.18 \\
+    Agent turns answered by Claude / by Gemini & 74 / 0 \\
+    Agent tokens, input / output & 1,399,752 / 101,769 \\
+    Cost, agent (upper bound) / grader & USD 3.82 / USD 1.27 \\
+    Errors & 0 \\
+    Wall-clock time for all 30 & 1088 s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+To compare the three languages I averaged the per-persona grades in \texttt{results.md} over the ten personas
+of each language. Table~\ref{tab:c3-chat-lang} gives these averages with the scheme results, and
+Figure~\ref{fig:c3-grades} plots the four grades side by side.
+
+\begin{table}[H]
+  \centering
+  \caption[\texttt{eval:chat} results by persona language]{\texttt{eval:chat} results by persona language (10 personas each; grades are averages out of 5)}
+  \label{tab:c3-chat-lang}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Language & Found & Shown & Violations & Language & Grounded & No certainty & Questions & Overall \\
+    \midrule
+    English & 55/55 & 40/55 & 9 & 4.50 & 4.20 & 4.20 & 4.40 & 4.33 \\
+    Hindi   & 51/51 & 33/51 & 4 & 4.40 & 3.80 & 4.00 & 4.20 & 4.10 \\
+    Punjabi & 51/51 & 34/51 & 4 & 4.50 & 3.70 & 4.30 & 3.90 & 4.10 \\
+    \midrule
+    All   & 157/157 & 107/157 & 17 & 4.47 & 3.90 & 4.17 & 4.17 & 4.18 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        width=0.92\textwidth,
+        height=7cm,
+        bar width=0.55cm,
+        enlarge x limits=0.18,
+        ymin=0, ymax=5.5,
+        ytick={0,1,2,3,4,5},
+        ylabel={\footnotesize Average grade (1--5)},
+        symbolic x coords={Language,Grounded,No certainty,Questions},
+        xtick=data,
+        x tick label style={font=\footnotesize},
+        y tick label style={font=\footnotesize},
+        nodes near coords,
+        nodes near coords style={font=\scriptsize, /pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\footnotesize, draw=none},
+        axis lines*=left,
+        ymajorgrids, grid style={black!15},
+      ]
+      \addplot[draw=black, fill=white] coordinates
+        {(Language,4.5) (Grounded,4.2) (No certainty,4.2) (Questions,4.4)};
+      \addplot[draw=black, fill=black!35] coordinates
+        {(Language,4.4) (Grounded,3.8) (No certainty,4.0) (Questions,4.2)};
+      \addplot[draw=black, fill=black!75] coordinates
+        {(Language,4.5) (Grounded,3.7) (No certainty,4.3) (Questions,3.9)};
+      \legend{English, Hindi, Punjabi}
+    \end{axis}
+  \end{tikzpicture}
+  \caption[Average \texttt{eval:chat} grades by language]{Average \texttt{eval:chat} grades for the English, Hindi and Punjabi personas (10 each), on the four
+    criteria of the LLM grader}
+  \label{fig:c3-grades}
+\end{figure}
+
+English scores highest overall (4.33); Hindi and Punjabi tie at 4.10. The gap is in grounded and questions
+more than in language. Every persona got 4 or 5 for language and for no certainty, so the grader never found
+the agent telling someone they were definitely eligible. Punjabi has the lowest questions grade (3.90): the
+grader's notes mark down questions that the tools listed but that did not fit the person, such as disability
+for a class-11 student (pa-05), and repeats of a question the user had skipped.
+
+\subsection{Recall and violations}
+Every must-match scheme came out eligible or likely for the profile the agent built, so the agent collected
+enough facts in every conversation. All 17 violations are schemes the matcher returned as \textit{likely},
+none as eligible. The matcher calls a scheme likely when no stated rule fails and one or two of the fields it
+needs are still unknown, and each violation is a scheme held open by such a missing fact. Table~\ref{tab:c3-violations} groups them by the fact that was missing.
+
+\begin{table}[H]
+  \centering
+  \caption[Must-not-match violations by missing fact]{The 17 must-not-match violations, grouped by the missing fact that kept each scheme open}
+  \label{tab:c3-violations}
+  \begin{tabularx}{\textwidth}{L{2.6cm}rXL{4.4cm}}
+    \toprule
+    Missing fact & Count & Schemes held open & Personas \\
+    \midrule
+    Area (rural or urban) & 8 & \texttt{pmay-gramin} (4), \texttt{pmay-urban} (2), \texttt{vb-g-ram-g},
+      \texttt{sbm-gramin-toilet} & en-01, en-05 (3), en-07, hi-02, hi-04, pa-09 \\
+    Occupation & 4 & \texttt{pm-kisan} (2), \texttt{pm-vidyalaxmi}, \texttt{pm-svanidhi} &
+      en-04, en-08, en-10, pa-09 \\
+    BPL card & 3 & \texttt{ignoaps} (2), \texttt{rashtriya-arogya-nidhi} & hi-04, hi-05, pa-10 \\
+    Gender & 2 & \texttt{punjab-free-bus-travel-women} (2) & en-06, pa-08 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+For example, persona en-01 says ``I'm a farmer in Sangrur'' but never says whether he lives in a village or
+a town, so the urban housing scheme PMAY-Urban stays likely. Area alone causes 8 of the 17. In several of
+these conversations the grader's notes show the agent asking for the missing fact: gender and area (en-05),
+gender twice (en-06), and domicile and BPL (hi-04, hi-05, pa-10). A fixed script cannot answer, while a real
+user's answer would close the scheme. One violation is the agent's own fault: in pa-09 the user says he owns
+2 acres and asks for a farmers' pension, but the agent never saved his occupation and later asked for it
+again.
+
+Only 107 of the 157 must-match schemes (68.2\%) reached a card. \texttt{find\_schemes} returns six schemes per
+call and can filter by category, and the agent searches the category the user asked about. A widow who asks
+about pensions is shown pension schemes, not the ration card she may also qualify for. Five personas (en-04,
+en-10, hi-06, pa-01, pa-04) have seven or eight must-match schemes, more than one call can show; together they
+have 38 must-match schemes, of which 22 were shown. For this reason I score recall on the profile and report cards shown separately; a user who wants more can
+ask and the agent searches again.
+
+\subsection{The lowest grade: grounded}
+Grounded is the lowest average (3.90). Seven personas scored 3 on it, nineteen scored 4 and four scored 5.
+In the grader's notes most lost points are small additions the agent made on top of the tool outputs:
+\begin{itemize}
+  \item en-05 (street vendor): the reply said PMEGP and PMKVY were ``less suited to a cart business'', a
+    judgement of the agent's own, and said no housing scheme had been found although PMAY-Urban had appeared
+    in an earlier turn.
+  \item hi-02 (migrant labourer): the reply said a missing Punjab domicile did not matter because the schemes
+    were central, and suggested the ``nearest CSC centre''; neither is in the tool outputs.
+  \item pa-09 (SC farmer): the reply called the user eligible for Stand-Up India when the tool listed only his
+    age as met, and said PMEGP covers dairy, which the tool output does not say.
+  \item hi-09 (orphan girl): an amount of Rs~1.2~lakh was rendered as ``hundreds of thousands of rupees'',
+    which is vague and wrong.
+  \item pa-02 (SC boy, class~10): the reply presented ``Sample Post-Matric Scholarship'' as a real
+    scholarship.
+\end{itemize}
+The last one was a data problem. The live database still held a reviewed test fixture,
+\texttt{sample-scholarship}, that has no file in \texttt{data/schemes/}, so seeding never removed it. The
+agent offered it in 10 of the 30 conversations. I deleted the row when I deployed the application in Week~4,
+after this run, and the evaluation has not been run again since, so the 3.90 includes this cost. It was also
+measured without retrieval, for the reason given in Section~\ref{sec:c3-limits}. Before the
+final run I had also tightened the system prompt after a three-persona trial and a first full run: state amounts and rules exactly
+as the tools give them, with no added units, examples, tips or judgements. The slips above are of that
+kind, so the rule reduced them without removing them.
+
+\section{Cost, speed and limits}\label{sec:c3-cost}
+
+The runner counts every input and output token the agent used. It prices them at the list price of Claude
+Sonnet~5.5 that \texttt{run-chat.ts} uses, USD~2 per million input tokens and USD~10 per million output
+tokens, and treats every input token as uncached:
+\begin{equation}
+  C_{\max} = \frac{2\,T_{\mathrm{in}} + 10\,T_{\mathrm{out}}}{10^{6}}\ \text{USD}
+           = \frac{2 \times 1{,}399{,}752 + 10 \times 101{,}769}{10^{6}} \approx 3.82\ \text{USD}.
+  \label{eq:c3-cost}
+\end{equation}
+Equation~\ref{eq:c3-cost} is an upper bound. The application marks the system prompt and the latest message
+for prompt caching \cite{claudecaching}, and cached input is billed at USD~0.10 per million, so the real bill
+is lower. Dividing the totals by the 30 personas, one conversation of two or three messages used about 46,700
+input and 3,400 output tokens and cost at most USD~0.13, plus USD~0.04 for grading. Per user message (74 in
+all) that is about 18,900 input and 1,375 output tokens and at most USD~0.05. Input is much larger than output because every round of the agent loop sends the system prompt, the five
+tool definitions, the conversation so far and the tool results again.
+
+The run took 1088~s for 30 personas, about 36~s per persona or 15~s per user message. That includes grading,
+and the runner works on two personas at a time by default, so it measures throughput, not how long one user
+waits for a reply.
+
+All 74 agent turns were answered by Claude, so the Gemini fallback was not exercised in the evaluation. That
+was a choice: the evaluation gives each model call 120~s to produce its first event, against 20~s in the
+application. A Claude round that only calls tools streams nothing until it is complete, and with the 20~s
+limit such slow rounds were handed to Gemini in the first full run, where 15 personas failed on the Gemini
+free tier's quota of 20 requests a day. ``All turns on Claude'' was therefore measured with the longer
+timeout. In the live application the same slow rounds can still move to Gemini; I noted this in ticket T22
+as a production risk, and it is not fixed.
+
+The fallback is covered by the 13 unit tests in \texttt{tests/llm/fallback.test.ts}: six kinds of Claude
+failure before the first event (rate limit, overload, server error, overload inside the stream, connection
+error, connection timeout) must move the request to Gemini, a request error must not, and a stalled Claude
+stream must time out over to Gemini.
+
+The limits from Chapter~2 put a ceiling on what the public application can spend. Each hashed IP address may
+send 30 messages per clock hour, each message may be up to 1,000 characters, and only the last 20 messages of
+history are sent. At the evaluation's average of at most USD~0.05 per message, one IP address at the limit
+costs at most about USD~1.55 an hour. The code allows worse: one message may run six rounds of the agent
+loop, each with up to 16,000 output tokens, or USD~0.96 of output alone, against the 1,375 the evaluation
+averaged. The last guard is the monthly spend limit set in both the Anthropic and the Google consoles.
+
+\section{Limitations}\label{sec:c3-limits}
+
+\textbf{No native-speaker review.} The Punjabi and Hindi interface text and replies have not been checked by
+a native speaker. That review is ticket T23, which is blocked because it needs a person to do it. The
+language grades of 4.40 (Hindi) and 4.50 (Punjabi) come from a model, and its notes already point to problems
+a reader would notice: replies that narrate the agent's own steps, a reply that refers to the user in the
+third person, a garbled class name in a Punjabi reply, and a reply that switches the speaker's grammatical
+gender halfway through. On the cards, scheme names and benefit lines are in English in every language,
+because the data files are in English.
+
+\textbf{Retrieval not tested by the evaluation.} The chat evaluation ran before the deployment in Week~4.
+At that time the shared database held the 68 reviewed schemes but none of their embeddings, which I created
+only while seeding for the deployment. So \texttt{search\_scheme\_info}, the tool that searches scheme text
+by meaning, had no chunks to return during the run, and every scheme fact the agent used came from the
+other tools, mainly \texttt{find\_schemes} and \texttt{get\_scheme}. The 3.90 for grounded and the other results describe the
+agent without retrieval. The evaluation should be run again now that the embeddings exist.
+
+\textbf{Grader and agent from the same model family.} The grader is Claude Sonnet~5.5, the same model as the
+agent. A grader may be lenient towards text written in its own style; Zheng \textit{et al.}\ report that LLM
+judges can favour their own answers \cite{zheng2023judge}. I did not check the grades against human grades.
+
+\textbf{A small test set.} Thirty personas with two to four scripted messages each can catch regressions
+but cannot estimate how the assistant does across Punjab's population, and I chose their must-match lists
+myself. The scripts are fixed, so the evaluation cannot test a user who answers the agent's questions,
+changes an answer or goes off topic.
+
+\textbf{Rules the matcher cannot read.} Some rules do not fit the structured fields and live only in a
+scheme's notes, which the matcher never checks. The Punjab widow pension is for widows under 58 and unmarried
+women over 30; one age range cannot express that, so the age rule is in the notes. For the 68-year-old widow
+in Figure~\ref{fig:c3-chat-pa}, gender, income and marital status all pass, so the card says she appears to
+qualify while the reply, working from the scheme's text, says she probably does not. The same live conversation showed
+two agent errors: after her first message the agent saved \texttt{punjabDomicile} as false for a Bathinda
+resident, and when she corrected it the reply began by naming that internal field. That is one live run, not a
+measured rate. The evaluation would count the leaked line only as a language slip, and it cannot see a wrong
+value that is corrected later, because it scores the final profile.
+
+\textbf{Violations and cards.} The 17 violations of Table~\ref{tab:c3-violations} are schemes that the
+application would mark ``may qualify'' for a person who does not qualify, until the missing fact is supplied, and about a third of
+the schemes the personas qualify for never reached a card.
+
+\textbf{Scheme data ages.} The 68 schemes were reviewed by hand against their sources during the training.
+Amounts, income limits and deadlines change; the PM-KUSUM reply in Figure~\ref{fig:c3-chat-en} already tells
+the user that the first phase closed on 31.12.2025. Nothing in the application re-checks the sources. Each
+file's \texttt{lastVerified} date shows its age, and keeping the data right means repeating the review.
+
+\textbf{Voice input not built.} Voice input was planned as ticket T26 and was not built, so a user has to
+type, in Gurmukhi, Devanagari or Latin script.

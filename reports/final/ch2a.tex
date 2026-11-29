@@ -1,0 +1,598 @@
+% ch2a.tex: Chapter 2, first half (sections 2.1-2.4). ch2b.tex continues with 2.5-2.9.
+\chapter{Training Work Undertaken}
+
+This chapter follows the twenty days of work on the \app{} in the order I did them: how the days were planned
+and run (Section~\ref{sec:c2-method}), what the app had to do and how its parts fit together
+(Section~\ref{sec:c2-design}), how the scheme data was collected and checked (Section~\ref{sec:c2-data}), and the
+eligibility engine that decides which schemes a person matches (Section~\ref{sec:c2-engine}). Sections 2.5 to 2.9
+cover retrieval, the language model layer, the agent, the interface and deployment.
+
+\section{Training schedule and methodology}
+\label{sec:c2-method}
+
+\subsection{The twenty days}
+
+I gave Day 1 entirely to planning and wrote the result into \texttt{project/PLAN.md}. Its schedule (Section 11 of
+the plan) gives each of the twenty days one piece of work, and each piece maps to one or two tickets.
+Table~\ref{tab:c2-schedule} lists the days as they were worked. Two rows differ from the first plan. Week 4 planned
+a native-speaker read of the Punjabi and Hindi text on Day 18 (T23); that review has not been done, so Day 18 went
+on the fixes the chat evaluation pointed to. Day 20 was kept for a stretch goal, voice input (T26), which was not
+built.
+
+\begin{longtable}{c L{11.3cm} L{2.3cm}}
+\caption{Day-by-day work and the tickets each day closed}\label{tab:c2-schedule}\\
+\toprule
+\textbf{Day} & \textbf{Work} & \textbf{Tickets} \\
+\midrule
+\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule
+\textbf{Day} & \textbf{Work} & \textbf{Tickets} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{l}{\textit{Week 1: foundation and first data}} \\
+1 & Plan: scope, architecture, data model, agent tools, safety limits, schedule; 26 tickets and the board script & none \\
+2 & Training site restructured for this training; LaTeX report template and \texttt{Makefile} & T01, T02 \\
+3 & Next.js app with tests and linting, interface text in three languages, landing page and chat shell; Vercel
+    project, Neon database and API keys & T03, T04 \\
+4 & Zod schemas and \texttt{validate}; database schema, migrate and seed scripts; scheme detail page & T05, T06 \\
+5 & Extraction script; first 30 schemes (education, pensions, agriculture) extracted and reviewed & T07, T08 \\
+\midrule
+\multicolumn{3}{l}{\textit{Week 2: data and matching}} \\
+6 & 38 more schemes extracted, 68 in all, covering seven categories & T11 \\
+7 & Review of the 38 new records & T12 \\
+8 & Eligibility engine: \texttt{match}, \texttt{rank}, \texttt{nextQuestions}, written test-first & T09 \\
+9 & 30 test personas and \texttt{eval:match}; data fixed until the evaluation passed & T14 \\
+10 & Scheme text split into chunks, embedded with Gemini, searched with pgvector & T13 \\
+\midrule
+\multicolumn{3}{l}{\textit{Week 3: agent and chat}} \\
+11 & LLM module: Claude adapter, Gemini adapter and the fallback between them & T16 \\
+12 & Agent tools, agent loop and system prompt & T17 \\
+13 & \texttt{/api/chat} streaming over Server-Sent Events & T17 \\
+14 & Chat screen: streamed text, scheme cards, profile sheet & T18 \\
+15 & Scheme page status, document checklist, ``Ask about this scheme'' & T19 \\
+\midrule
+\multicolumn{3}{l}{\textit{Week 4: quality and deployment}} \\
+16 & Rate limit, message length cap, chat logs & T20 \\
+17 & \texttt{eval:chat}: personas replayed through the real agent, answers graded by Claude & T22 \\
+18 & Prompt and persona fixes from the evaluation (the native-speaker review, T23, is still open) & T22 \\
+19 & Deployment to Vercel, production database seeded, phone check & T24 \\
+20 & Planned for voice input; not built & (T26) \\
+\end{longtable}
+
+The reports had their own tickets. T10 and T15 wrote weekly reports for Weeks 1 and 2; T27 replaced them with
+day reports for Days 1 to 11, T21 wrote Days 12 to 15, and T25 will write Days 16 to 20.
+
+\subsection{Planning with tickets}
+
+The Day 1 plan opens with a table of decisions, each with its reason, and goes on to the architecture, data
+model, matching rules, agent, screens, pipeline, tests, limits, schedule and risks. When a ticket did something
+different, I recorded it in the ticket and, where it affected other tickets, in the plan, as happened with the
+occupation and education vocabulary on Day 9 (Section~\ref{sec:c2-data}).
+
+I split the plan into 26 tickets on Day 1. T27 was added later, when the reports changed from weekly to daily,
+which makes 27. Each ticket is one Markdown file in \texttt{tickets/}. Its header gives the status, the
+prerequisite tickets and the git branch it is built on. The body has a Goal, the files in scope (with function
+signatures where other tickets depend on them), Details, the unit tests to write, a Check to run by hand, and a
+``Done when'' checklist that is ticked in the commit that finishes the ticket. A finished ticket also carries
+``Done as built'' notes for anything that came out different from its text; where the plan and the code disagree,
+these notes say what was built instead and why.
+
+I sized each ticket for one working session with an AI coding assistant (Claude Code), which is how most of the
+code was written; those commits carry its co-author line in the git log. Four tickets needed me in person: adding the API keys and database (T04), the two reviews of scheme data
+(T08, T12) and the native-speaker check (T23). They start as \texttt{BLOCKED (needs human: \ldots)} so that no
+coding session picks them up, and only I set them to done.
+
+Nobody edits the ticket board by hand. \texttt{tickets/board.py} reads each ticket's \texttt{Status:} line
+from the main branch, every local branch and every git worktree, and works out whether each ticket is done, in
+progress, blocked, ready (every prerequisite done on main) or waiting. A ticket is claimed by creating its branch
+(\texttt{git branch t09-eligibility main}); git refuses a branch name that already exists, so two sessions can
+never take the same ticket. Before finishing, main is merged into the ticket branch and the tests are run again;
+the finishing commit sets the status to done, and the branch is merged into main. Commit messages start with the
+ticket ID (\texttt{T09: eligibility engine}). Nothing is pushed until I decide to publish, since the repository is
+also the public training website.
+
+\subsection{Test-first development}
+
+The plan named the eligibility engine as the part to build test-first \cite{beck2002tdd}. For each rule I wrote
+three tests before the code: a profile value that passes, one that fails, and a profile without the field, which
+must give ``unknown''. Boundary tests settled the edge cases in advance (an age equal to the maximum passes, and so
+does an income equal to the limit), and others pinned down that an unstated rule never rules anyone out, the
+ranking order and the choice of next questions. Day 8 ended with 74 tests for the three functions. The rest of the
+app has unit tests written alongside the code (Vitest \cite{vitest}); Chapter 3 reports the full run.
+
+\subsection{Reports and the training site}
+
+The training website is the root of the same git repository, served by GitHub Pages. On Day 2 (T01) I cleared
+out my previous training's material, kept the certificate and the look of the site, and added a Project section
+that now links to the live app. When a day is opened, the page sends a \texttt{HEAD} request for
+\texttt{pdfs/DayN.pdf} and shows the PDF if it exists, so adding a report never needs a change to the page. The
+same day (T02) I made a LaTeX style file that reproduces the layout of my earlier reports, matched by measuring the
+old PDF line by line, and a \texttt{Makefile} that builds each report with \texttt{latexmk} \cite{lamport1994},
+stops on the first error and copies the PDF to the site. Each day report has five parts: Objective, Activities
+Performed, Learnings and Outcomes, Challenges Faced, and Next Steps.
+
+\subsection{What I learned, in order}
+
+The ``Learnings and Outcomes'' sections of the fifteen day reports written so far record what each day taught me.
+
+\textbf{Week 1.} Planning came first. I decided that code should say who qualifies for a scheme, with the
+language model only explaining the result, and learned to write each decision with its reason. Day 2 taught me to
+match an existing PDF layout by measuring it. On Day 3 I learned that a Next.js server action can set the language
+cookie so the whole page re-renders in the new language. Day 4 showed that one Zod schema can both validate files
+and become the JSON schema for Claude's structured output, and that a seed script should check every file before
+writing anything. Day 5 was structured output itself, and telling the model to leave a field out rather than
+guess.
+
+\textbf{Week 2.} Day 6 showed that scheme pages go out of date, since a scheme can be repealed, renamed or merged.
+Day 7 taught me to leave a field empty and explain both figures in the notes when two official sources disagree.
+Day 8 was test-first development and the value of pure functions and fixed orderings. Day 9 showed that an
+evaluation on realistic people finds errors a file-by-file review misses, and that expected results must come
+from reading the data. On Day 10 I learned how text embeddings work, and that Gemini's 768-dimension vectors
+have to be normalised before storing.
+
+\textbf{Week 3.} Day 11 taught me that falling back to a second model is only safe before the first token reaches
+the user, and how Claude's thinking settings affect the chat history. Day 12 showed that an agent is a loop around
+tool calls, that anything that changes per user must stay out of the system prompt for caching to work, and that a
+failing tool should return its error to the model. Day 13 covered Server-Sent Events, Day 14 buffering a network
+stream until each event is complete, and Day 15 running the same matching code in the browser.
+
+The Week 4 work (Days 16 to 20) is built, but its day reports are not written yet, so Sections 2.5 to 2.9 describe
+it from its tickets.
+
+\section{Requirements and system design}
+\label{sec:c2-design}
+
+\subsection{Users and constraints}
+
+The app is for residents of Punjab looking for welfare schemes, scholarships, pensions and subsidies, from the
+Punjab government or from central schemes open to Punjab residents. The plan assumes that many of them are
+first-time internet users on a phone, and turns this into a short list of requirements:
+\begin{itemize}
+  \item \textbf{Three languages:} Punjabi (Gurmukhi), Hindi and English, plus romanized Punjabi or Hindi.
+    Interface text comes from one message file per language; scheme content is in English and the model
+    translates it in the chat; official scheme names stay as they are.
+  \item \textbf{Plain conversation:} One or two questions at a time, only those that change the results.
+  \item \textbf{No accounts and no identity data:} The app never asks for a name, Aadhaar number, phone number or
+    address. The profile and chat history stay in the browser. The server's chat log keeps the text of each turn
+    but no IP address and no profile, and the rate limiter stores only a salted hash of the IP.
+  \item \textbf{Cautious answers:} Code decides the matches, and the assistant says a person ``appears to
+    qualify'' and should confirm on the official portal, with a source link for every scheme fact.
+  \item \textbf{Guidance only:} Benefits, eligibility, documents, steps and a link to the official application
+    page; no form filling or submission.
+  \item \textbf{Phone first:} One column, text of at least 16 pixels, tap targets at least 44 pixels tall.
+\end{itemize}
+
+There are three screens and nothing else: a landing page with three large language buttons, the chat page with
+scheme cards and a ``Your details'' sheet for viewing or clearing the profile, and a scheme page with one scheme in
+full, its status for the saved profile, a document checklist and the official apply link (Section 2.8).
+
+\subsection{Architecture}
+
+Figure~\ref{fig:c2-arch} shows how the parts connect. The whole app is one Next.js project \cite{nextjs} written
+in TypeScript \cite{typescript} and hosted on Vercel \cite{vercel}. The browser sends each chat turn to one API
+route, \texttt{/api/chat}, which checks the message length and the rate limit and then runs the agent loop. The
+loop calls Claude Sonnet 5.5 and runs the tools the model asks for; if Claude fails before the first token
+arrives, the request goes to Gemini instead. The answer streams back as Server-Sent Events \cite{sse}: text as it
+is written, plus events for profile changes and scheme cards.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=0.9cm},
+  soft/.style={box, fill=black!6},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lbl/.style={font=\scriptsize, align=center}
+]
+  % Request path
+  \node[box, text width=3.1cm] (browser) at (0,0)
+    {\textbf{Browser}\\(Next.js client)\\language, profile and\\chat history in\\\texttt{localStorage}};
+  \node[box, text width=3.8cm] (route) at (6.3,0)
+    {\textbf{POST /api/chat}\\length cap, rate limit,\\last 20 messages};
+  \node[box, text width=3.8cm] (agent) at (6.3,-2.1)
+    {\textbf{Agent loop}\\\texttt{lib/agent}, \texttt{lib/llm}};
+  \node[soft, text width=2.9cm] (claude) at (11.6,-1.3) {\textbf{Claude Sonnet 5.5}\\main model};
+  \node[soft, text width=2.9cm] (gemini) at (11.6,-3.0) {\textbf{Gemini Flash}\\fallback before\\the first token};
+  \node[box, text width=5.6cm] (tools) at (6.3,-4.2)
+    {\textbf{Tools}\\\texttt{update\_profile}, \texttt{find\_schemes},\\\texttt{search\_scheme\_info},
+     \texttt{get\_scheme}, \texttt{check\_documents}};
+  % What the tools use
+  \node[box, text width=3.0cm] (elig) at (2.6,-6.3) {\textbf{Eligibility code}\\\texttt{match}, \texttt{rank},\\\texttt{nextQuestions}};
+  \node[box, text width=3.0cm] (search) at (6.3,-6.3) {\textbf{Vector search}\\query embedding,\\pgvector cosine};
+  \node[box, text width=3.0cm] (lookup) at (10.0,-6.3) {\textbf{Scheme lookup}\\full record,\\document list};
+  % Database
+  \node[soft, text width=14.4cm] (db) at (5.9,-8.4)
+    {\textbf{Neon Postgres with pgvector}\\\texttt{schemes} (one row per scheme, JSON record)\quad
+     \texttt{scheme\_chunks} (768-d embeddings, HNSW index)\quad \texttt{rate\_limits}\quad \texttt{chat\_logs}};
+  % Offline pipeline
+  \node[box, dashed, text width=3.1cm] (offline) at (0,-3.4)
+    {\textbf{Offline pipeline}\\\texttt{scripts/}, run by hand:\\extract, review,\\validate, seed};
+
+  \draw[arr] ([yshift=5pt]browser.east) -- node[lbl, above]{messages, profile,\\language} ([yshift=5pt]route.west);
+  \draw[arr] ([yshift=-5pt]route.west) -- node[lbl, below]{SSE events} ([yshift=-5pt]browser.east);
+  \draw[arr] (route) -- (agent);
+  \draw[arr, <->] (agent.east) -- (claude.west);
+  \draw[arr, dashed] (agent.east) -- (gemini.west);
+  \draw[arr, <->] (agent) -- (tools);
+  \draw[arr] (tools.south) ++(-1.6,0) -- (elig.north);
+  \draw[arr] (tools) -- (search);
+  \draw[arr] (tools.south) ++(1.6,0) -- (lookup.north);
+  \draw[arr] (elig) -- (elig |- db.north);
+  \draw[arr] (search) -- (search |- db.north);
+  \draw[arr] (lookup) -- (lookup |- db.north);
+  \draw[arr] (offline) -- (offline |- db.north);
+  \draw[arr] (route.east) -- (13.75,0) |- node[lbl, pos=0.3, left]{rate\\limit,\\logs} (db.east);
+\end{tikzpicture}
+\caption{Architecture of the \app{}: the request path, the tools and the database}
+\label{fig:c2-arch}
+\end{figure}
+
+The five tools are the agent's only way to reach data: \texttt{find\_schemes} runs the eligibility engine of
+Section~\ref{sec:c2-engine}, \texttt{search\_scheme\_info} searches the scheme text, and the other three update
+the profile, fetch one record and compare documents (Section 2.7). All scheme data sits in Neon Postgres
+\cite{neon, postgres} with the pgvector extension \cite{pgvector}, where the route also writes the rate-limit
+counters and one log row per request. The offline pipeline fills the database and is never called by the live
+app.
+
+The server keeps no state between turns. Each request carries the conversation so far, the profile and the chosen
+language, and the route validates all three before using them. The browser is the only place a conversation
+lives, so there are no sessions or accounts and any server instance can answer any request. Each request resends
+the history, and the route passes only the last 20 messages to the agent.
+
+\section{Scheme data}
+\label{sec:c2-data}
+
+\subsection{The scheme record}
+
+Every scheme is one JSON file, \texttt{project/data/schemes/<slug>.json}, checked against a Zod schema
+\cite{zod} in \texttt{project/lib/schema/scheme.ts}. Table~\ref{tab:c2-scheme} lists its fields. The schema uses
+strict objects, so an unknown key, such as a misspelt field name in a hand-edited file, fails validation instead
+of being ignored. I kept the schema free of transforms and custom refinements because the extraction script turns
+it into a JSON schema for Claude, and only plain types convert.
+
+The \texttt{eligibility} field holds the rules in a form code can check. Every field in it is optional, and a
+missing field means the scheme does not state that rule. Table~\ref{tab:c2-elig} lists the fields, the profile
+field each one is checked against, and the condition for passing. A user's profile, defined in
+\texttt{project/lib/schema/profile.ts}, has the same facts seen from the user's side (age, gender, district, area,
+social category, annual family income, occupation, education, disability percentage, BPL card, land and marital
+status, and Punjab domicile), every one optional, because the profile fills in as the chat goes on. Conditions too
+unusual for the fields, such as a residence period, previous-year marks or one benefit per family, go into
+\texttt{notes} in plain English. The engine does not read the notes; the agent does, through search and the full
+record.
+
+\begin{table}[H]
+\centering
+\caption{Fields of a scheme record (\texttt{SchemeSchema})}
+\label{tab:c2-scheme}
+\begin{tabular}{L{3.2cm} L{4.2cm} L{7.4cm}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Meaning} \\
+\midrule
+\texttt{slug} & lowercase words joined by hyphens & identifier; equals the file name \\
+\texttt{name} & \texttt{en}, optional \texttt{pa}, \texttt{hi} & official names only, never translated by the model \\
+\texttt{level} & \texttt{central} or \texttt{state} & Government of India or Government of Punjab \\
+\texttt{department} & text & the department that runs the scheme \\
+\texttt{categories} & one or more of seven & education, pension, health, agriculture, women\_child, housing\_food,
+  jobs\_loans \\
+\texttt{summary}, \texttt{benefits} & text & two or three lines on the scheme; what the person gets \\
+\texttt{eligibility} & object (Table~\ref{tab:c2-elig}) & structured rules read by the eligibility engine \\
+\texttt{eligibilityText} & text & the source's own wording of the rules, for search and display \\
+\texttt{documents} & list of name and note & documents needed to apply \\
+\texttt{steps} & list of text & how to apply \\
+\texttt{mode} & \texttt{online}, \texttt{offline}, \texttt{both} & how applications are made \\
+\texttt{applyUrl} & URL, optional & the official application page \\
+\texttt{sourceUrls} & at least one URL & the official pages the record was built from \\
+\texttt{lastVerified} & ISO date & when the record was last checked against its sources \\
+\texttt{reviewed} & true or false & set to true by hand after the record is checked \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Eligibility fields and how each is checked against the profile}
+\label{tab:c2-elig}
+\begin{tabular}{L{4.1cm} L{3.5cm} L{7.1cm}}
+\toprule
+\textbf{Scheme rule} & \textbf{Profile field} & \textbf{Passes when} \\
+\midrule
+\texttt{age} \{\texttt{min}, \texttt{max}\} & \texttt{age} & $\mathit{min} \le \mathit{age} \le \mathit{max}$, either bound optional \\
+\texttt{gender} (list) & \texttt{gender} & the profile's value is in the list \\
+\texttt{socialCategory} (list) & \texttt{socialCategory} & in the list (SC, ST, BC, OBC, General, EWS, Minority) \\
+\texttt{maxAnnualFamilyIncome} & \texttt{annualFamilyIncome} & income $\le$ the limit (rupees per year) \\
+\texttt{occupation} (list) & \texttt{occupation} & in the list, ignoring case and surrounding spaces \\
+\texttt{education} (list) & \texttt{education} & in the list, ignoring case and surrounding spaces \\
+\texttt{punjabDomicile: true} & \texttt{punjabDomicile} & the profile says true \\
+\texttt{area} (list) & \texttt{area} & in the list (rural, urban) \\
+\texttt{minDisabilityPercent} & \texttt{disabilityPercent} & percentage $\ge$ the minimum \\
+\texttt{bpl: true} & \texttt{bpl} & the profile says true \\
+\texttt{maxLandholdingAcres} & \texttt{landholdingAcres} & land $\le$ the limit \\
+\texttt{maritalStatus} (list) & \texttt{maritalStatus} & in the list (widow, divorcee, unmarried, married) \\
+\texttt{notes} & none & not checked by code \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled vocabularies}
+
+Most rule fields take values from fixed lists, but occupation and education were plain strings at first. The
+evaluation on Day 9 showed why that fails: the extracted files held values such as ``Owner cultivator farmer'' and
+``Class IX'', which no profile value would ever equal. I replaced them with one vocabulary of lowercase,
+hyphenated words, written into Section 3.2 of the plan and used by both the scheme files and the profile:
+\begin{itemize}
+  \item \textbf{Occupation:} \texttt{farmer} (cultivates land they own), \texttt{tenant-farmer},
+    \texttt{sharecropper}, \texttt{agricultural-labourer}, \texttt{labourer}, \texttt{street-vendor},
+    \texttt{student}, \texttt{homemaker}, \texttt{salaried}, \texttt{self-employed}, \texttt{unemployed},
+    \texttt{retired}, or one of the 19 trades listed in the PM Vishwakarma record (\texttt{carpenter},
+    \texttt{tailor}, \texttt{barber}, \texttt{potter} and others). A scheme for all cultivators lists
+    \texttt{farmer}, \texttt{tenant-farmer} and \texttt{sharecropper}; a scheme that needs owned land lists only
+    \texttt{farmer}. Scholarships list \texttt{student}.
+  \item \textbf{Education:} The class or course the person is in now, or the highest one finished if not
+    studying: \texttt{none}, \texttt{pre-primary}, \texttt{class-1} to \texttt{class-12}, \texttt{iti},
+    \texttt{diploma}, \texttt{ug}, \texttt{pg}, \texttt{phd}. A scheme lists every level it covers, so a
+    scholarship for classes 9 to 12 lists \texttt{class-9}, \texttt{class-10}, \texttt{class-11} and
+    \texttt{class-12}.
+\end{itemize}
+Listing every level, instead of storing a range, keeps the check a plain membership test, the same as for every
+other list field.
+
+\subsection{The data pipeline}
+
+Figure~\ref{fig:c2-pipeline} shows how a scheme gets from an official web page into the database. Each step is a
+script in \texttt{project/scripts/}, run by hand.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=2.7cm, minimum height=1.25cm},
+  human/.style={box, fill=black!8},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lbl/.style={font=\scriptsize, align=center}
+]
+  \node[box] (src) at (0,0) {\texttt{sources.ts}\\slug, category,\\official URLs};
+  \node[box] (fetch) at (4,0) {fetch pages\\HTML to text;\\PDFs kept whole};
+  \node[box] (extract) at (8,0) {\texttt{extract.ts}\\Claude, structured\\output};
+  \node[box] (json) at (12,0) {\texttt{<slug>.json}\\\texttt{reviewed: false}};
+  \node[human] (review) at (12,-2.4) {hand review\\against sources;\\\texttt{reviewed: true},\\git commit};
+  \node[box] (validate) at (8,-2.4) {\texttt{validate}\\Zod schema,\\slug = file name};
+  \node[box] (seed) at (4,-2.4) {\texttt{seed.ts}\\skips unreviewed;\\chunks, embeds};
+  \node[box] (db) at (0,-2.4) {\texttt{schemes},\\\texttt{scheme\_chunks}\\(Postgres)};
+  \node[human] (eval) at (8,-4.6) {\texttt{eval:match}\\30 personas\\(Day 9)};
+
+  \draw[arr] (src) -- (fetch);
+  \draw[arr] (fetch) -- (extract);
+  \draw[arr] (extract) -- (json);
+  \draw[arr] (json) -- (review);
+  \draw[arr] (review) -- (validate);
+  \draw[arr] (validate) -- (seed);
+  \draw[arr] (seed) -- (db);
+  \draw[arr] (validate) -- (eval);
+  \draw[arr, dashed] (eval.east) -| node[lbl, pos=0.25, below]{data fixes} ([xshift=0.9cm]review.south east)
+    |- (json.east);
+\end{tikzpicture}
+\caption{The scheme data pipeline; shaded steps were done by hand}
+\label{fig:c2-pipeline}
+\end{figure}
+
+\textbf{Sources.} \texttt{sources.ts} lists each scheme's slug, primary category and official URLs. The plan named
+myScheme \cite{myscheme} as a main source, but its pages are rendered by JavaScript, so a plain fetch gets no
+text from them. I used Punjab department pages first, then the central ministry's pages and guideline PDFs, and another
+state's copy only as a last resort. A comment at the top of the file lists the sites that failed and why.
+
+\textbf{Extraction.} \texttt{extract.ts} fetches every URL of a scheme. HTML is reduced to plain text (scripts,
+styles and tags removed, whitespace collapsed, capped in length); PDFs up to 10 MB are sent to Claude whole, as
+document blocks, because several Punjab departments publish their scheme rules only as PDFs. Some Punjab
+government servers use an old TLS setup, so the fetcher allows legacy renegotiation while still verifying
+certificates. The script then calls Claude Sonnet 5.5 at high effort with structured output, so the answer must
+fit the JSON schema made from \texttt{SchemeSchema}, less the four fields the script fills in itself
+(\texttt{slug}, \texttt{sourceUrls}, \texttt{lastVerified}, \texttt{reviewed}). It checks the stop reason
+before reading the answer. The system prompt says to use only facts stated in the sources; to leave an
+eligibility field out when the text does not state that rule, since a missing field means ``no such rule'' to the
+engine; to put odd conditions in \texttt{notes}; and, when sources disagree, to prefer the most specific and recent
+one and record the conflict in \texttt{notes}. Each file is written with \texttt{reviewed: false}.
+
+\textbf{Review.} A person checks each file against its sources and sets \texttt{reviewed: true}; the change is a
+git commit, so git is the admin tool and every change to the data can be traced.
+
+\textbf{Validation and seeding.} \texttt{npm run validate} checks every file against the schema and that the slug
+equals the file name; with \texttt{--require-reviewed} it also fails any unreviewed file. \texttt{seed.ts} applies
+the same checks, stops before writing anything if any file is invalid, skips unreviewed files unless told
+otherwise, and upserts the rest. Since Day 10 it also chunks and embeds each scheme into \texttt{scheme\_chunks}
+(Section 2.5), computing every embedding before the first write so that a Gemini error leaves the database as it
+was. Running the seed twice does no harm.
+
+\subsection{Database tables}
+
+\texttt{project/lib/db/schema.sql} creates all four tables up front with \texttt{if not exists}, so
+\texttt{npm run db:migrate} is safe to re-run. Neon's HTTP driver takes one statement per query, so the migrate
+script runs the statements one at a time.
+\begin{itemize}
+  \item \texttt{schemes}: \texttt{slug} (primary key), \texttt{data} (the whole validated record as
+    \texttt{jsonb}), and copies of \texttt{level}, \texttt{categories} and \texttt{reviewed}, with an
+    \texttt{updated\_at} time.
+  \item \texttt{scheme\_chunks}: \texttt{scheme\_slug} (deleted with its scheme), \texttt{section}, \texttt{ord},
+    \texttt{content} and \texttt{embedding vector(768)}, unique on slug, section and order, with an HNSW index
+    for cosine distance \cite{malkov2020hnsw}.
+  \item \texttt{rate\_limits}: \texttt{ip\_hash}, \texttt{window\_start} and \texttt{count}.
+  \item \texttt{chat\_logs}: time, language, provider, turns, tool calls, latency and token counts; no IP address
+    and no profile.
+\end{itemize}
+The plan had every filtering field copied into its own column. In the built version only \texttt{level},
+\texttt{categories} and \texttt{reviewed} are columns; the agent loads the reviewed schemes once per request and
+the eligibility engine filters them in TypeScript.
+
+\subsection{Collecting the 68 schemes}
+
+The data was collected over Days 5 to 7. On Day 5 (T07) I listed 30 schemes, 12 for education, 8 pensions and 10
+for agriculture, and extracted them all; every source was fetched and all 30 files passed validation. I
+spot-checked three files closely against their sources (the Mai Bhago Vidya scheme, the Punjab old age pension
+and PM YASASVI) and found no invented facts. Where a rule did not fit the fields, the extraction left the field out
+and wrote the rule into the notes: the Punjab old age pension starts at 58 for women and 65 for men, which one age
+field cannot hold. The first review (T08) approved all 30 files as extracted; no file was edited or deleted.
+
+On Day 6 (T11) I added 38 schemes for women and children, housing and food, health, jobs and loans, and six more
+for education, which brought the total to 68 (pensions stayed at 8, below the plan's 10). Three planned schemes
+were swapped for others; MGNREGA, for example, became VB-G RAM G, since the MGNREGA Act was repealed in 2025.
+While extracting, I listed every file that needed a closer look and why:
+sources that disagree (Mission Vatsalya gives Rs~2,000 a month on an older Punjab page and Rs~4,000 in the 2022
+central guidelines), weak or scanned sources, rules found only on another state's site, and schemes that may lapse
+soon.
+
+On Day 7 (T12) I went through the 38 new records, starting with the flagged ones, and checked how each conflict
+had been handled; for Mission Vatsalya both income limits are in the notes and the income field is empty, so the
+engine applies neither. As with the first 30, I approved the files as extracted: the review commit only changes
+\texttt{reviewed} to true. The plan asked the review to fix each file, and approving files unchanged left errors
+for Day 9 to find, which changed 27 files (Section~\ref{sec:c2-engine}). One record,
+\texttt{janani-suraksha-yojana}, is marked reviewed but still holds placeholder text and empty documents and steps;
+no persona checks it, and it needs a fresh extraction and review. Of the 68 schemes, 50 are central and 18 are
+state schemes; Chapter 3 tabulates how they cover the seven categories.
+
+\section{Eligibility engine}
+\label{sec:c2-engine}
+
+The eligibility engine decides which schemes a profile matches. It lives in \texttt{project/lib/eligibility/} as
+three pure functions: they take plain values and return plain values, with no database, network or clock. The
+same code serves the agent's \texttt{find\_schemes} tool, the status on the scheme page (where it runs in the
+browser) and the evaluation.
+
+\subsection{Matching one scheme}
+
+\texttt{match(profile, scheme)} returns a status, a list of rule checks and a list of missing profile fields. It
+walks a fixed list of twelve rules, one per field of Table~\ref{tab:c2-elig}. Each rule knows two things: whether
+the scheme states it, and whether a known profile value passes it (Listing~\ref{lst:c2-match} shows one rule and
+the loop).
+
+
+A check has three outcomes: \texttt{true} (passes), \texttt{false} (fails) or \texttt{null} (the profile does not
+have the field yet, so the field goes into \texttt{missing}). A rule the scheme does not state is skipped, so it can
+never rule anyone out. Building and testing the engine fixed a few details. An empty list, such as
+\texttt{gender: []}, counts as unstated, and so does an age rule with neither bound; otherwise one empty list in a
+file would silently exclude everybody. \texttt{punjabDomicile: false} and \texttt{bpl: false} are not checked
+either, so \texttt{bpl: false} in a file does not exclude people who hold a BPL card. A
+value of zero, such as no land or no income, counts as known. The checks always come out in the order of
+Table~\ref{tab:c2-elig}, which keeps results and tests stable.
+
+\begin{lstlisting}[caption={Part of \texttt{match.ts} (type casts removed): one rule and the loop over the rules}, label={lst:c2-match}]
+{ field: "annualFamilyIncome",
+  stated: (e) => e.maxAnnualFamilyIncome !== undefined,
+  passes: (e, p) => p.annualFamilyIncome <= e.maxAnnualFamilyIncome! },
+
+for (const rule of RULES) {
+  if (!rule.stated(scheme.eligibility)) continue;   // unstated: never checked
+  const known = profile[rule.field] !== undefined && profile[rule.field] !== null;
+  checks.push({ field: rule.field,
+                ok: known ? rule.passes(scheme.eligibility, profile) : null });
+}
+const missing = checks.filter((c) => c.ok === null).map((c) => c.field);
+\end{lstlisting}
+
+The status follows from two counts over the stated rules $R(s)$ of scheme $s$: $F$, the number of checks that
+fail, and $M$, the number that are unknown. Equation~\ref{eq:c2-status} states the rule, and
+Table~\ref{tab:c2-status} shows what each status means in the app.
+
+\begin{equation}
+\label{eq:c2-status}
+\mathrm{status}(p, s) =
+\begin{cases}
+\texttt{not\_eligible} & \text{if } F > 0,\\
+\texttt{eligible}      & \text{if } F = 0 \text{ and } M = 0,\\
+\texttt{likely}        & \text{if } F = 0 \text{ and } 1 \le M \le 2,\\
+\texttt{need\_info}    & \text{if } F = 0 \text{ and } M \ge 3,
+\end{cases}
+\qquad
+\begin{aligned}
+F &= \lvert\{ r \in R(s) : \mathit{ok}_r = \text{false} \}\rvert,\\
+M &= \lvert\{ r \in R(s) : \mathit{ok}_r = \text{null} \}\rvert.
+\end{aligned}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{The four match statuses}
+\label{tab:c2-status}
+\begin{tabular}{L{2.3cm} L{3.5cm} L{3.8cm} L{4.6cm}}
+\toprule
+\textbf{Status} & \textbf{Rule} & \textbf{Badge (English)} & \textbf{In the app} \\
+\midrule
+\texttt{eligible} & no rule fails, none unknown & Appears to qualify & ranked first; the agent still says to confirm on
+  the official portal \\
+\texttt{likely} & no rule fails, 1 or 2 unknown & May qualify & ranked second; its missing fields feed
+  \texttt{nextQuestions} \\
+\texttt{need\_info} & no rule fails, 3 or more unknown & Need more details & ranked last \\
+\texttt{not\_eligible} & at least one rule fails & Doesn't appear to qualify (scheme page only) & dropped by \texttt{rank};
+  never shown as a card \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A failure decides the status even when other fields are unknown, since no later answer can undo it. A scheme
+whose record states no structured rule at all has $F = M = 0$ and is \texttt{eligible} for anyone; twelve of the 68
+records are like this, with their conditions only in the notes (the Ayushman Bharat and PM Mudra records, for
+example). Within the \texttt{eligible} group, the ranking below puts them after schemes whose stated rules the
+profile meets.
+
+\subsection{Ranking}
+
+\texttt{rank(profile, schemes)} runs \texttt{match} on every scheme, drops the \texttt{not\_eligible} ones and sorts
+the rest by three keys in turn:
+\begin{enumerate}
+  \item status: \texttt{eligible}, then \texttt{likely}, then \texttt{need\_info};
+  \item the number of stated rules, more first, because a narrow scheme that fits is a better lead than one open
+    to everybody;
+  \item the slug, alphabetically.
+\end{enumerate}
+The last key makes the order fully deterministic, so the same profile gives the same list on every turn of a
+chat.
+
+\subsection{Choosing the next questions}
+
+The agent should ask only the questions that settle the most results. \texttt{nextQuestions(profile, ranked,
+limit = 2)} counts, for each profile field $f$ the user has not answered yet, the number of ranked matches that
+list it as missing:
+\begin{equation}
+\label{eq:c2-next}
+c(f) = \lvert\{ m \in \mathit{ranked} : f \in \mathit{missing}(m) \}\rvert ,
+\end{equation}
+and returns the \texttt{limit} fields with the highest $c(f)$. Ties are broken by a fixed order that puts the
+questions people answer most easily first: age, social category, income, occupation, education, gender, area,
+domicile, BPL, marital status, disability, land. Because \texttt{rank} has already dropped the schemes the user
+fails, a field that matters only for those is never asked, and a field the profile already holds is skipped even
+if a stale ranked list still shows it as missing. \texttt{find\_schemes} passes the whole ranked list, not only the
+six cards it shows.
+
+\subsection{Personas and \texttt{eval:match}}
+
+Unit tests show that each rule works on small made-up schemes; they cannot show that the real data gives the right
+answers for realistic people. For that, I wrote 30 test personas on Day 9 (T14), ten each in English, Hindi and
+Punjabi, as files in \texttt{project/eval/personas/}. Each persona has a one-line description (``62-year-old BPL
+widow in a Bathinda village, family income Rs~48,000''), a full profile with all thirteen fields filled in, a
+\texttt{mustMatch} list of schemes it must get as \texttt{eligible} or \texttt{likely}, a \texttt{mustNotMatch}
+list of schemes that \texttt{rank} must not return at any status, and a \texttt{chatScript} of two to four user
+turns in its language, some in romanized Punjabi or Hindi, kept for the chat evaluation on Day 17. Together the personas cover every category, ages 16 to 75, SC, BC and General, landholdings from none to 15 acres,
+students from class 10 to postgraduate level, widows, disability and BPL households. I wrote the expected lists by
+reading the scheme files, since lists copied from the engine's output would only repeat what the code does. With
+every profile field filled in, each scheme comes out \texttt{eligible} or \texttt{not\_eligible}, so a missing
+detail cannot hide a wrong rule behind a \texttt{likely}.
+
+\texttt{npm run eval:match} (\texttt{project/eval/run-match.ts}) loads every file in \texttt{data/schemes/},
+stops on any invalid one, keeps the reviewed ones and runs \texttt{rank} for each persona. It prints one row per
+persona, then a line for every miss (with the fields that caused it), every violation and every slug that is not
+a reviewed scheme, and exits with an error if there is any, so it works as a test.
+
+On Day 9 I used it as the check for fixing the data, running it, fixing what it found, and running it again until
+every persona passed. The engine needed no changes; every fix was in the data:
+\begin{itemize}
+  \item free-text occupation and education values were rewritten to the vocabulary above;
+  \item scholarships that lacked \texttt{student} or the levels they cover got both (one of them, NMMSS, had
+    matched a 62-year-old widow);
+  \item rules stated in a record's own text or notes but missing from its fields were added: Minority for two
+    scholarships, age 58 and above for the Punjab old age pension, and widow, divorcee and unmarried for the
+    widow and destitute women's pension.
+\end{itemize}
+In all, 27 scheme files changed, and each change came from that file's own text or notes. The final figures for
+the evaluation are in Chapter 3. On Day 17 the same personas, through their chat scripts, became the input to the
+evaluation of the full agent.
