@@ -25,7 +25,7 @@
 \usepackage{etoolbox}
 \usepackage{listings}
 \usepackage{titlesec}
-\usepackage{tocloft}
+\usepackage[titles]{tocloft}             % contents and list titles use the \chapter* style below
 \usepackage{caption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
@@ -44,7 +44,9 @@
 % Chapter title: bold, capitals, 16pt, centred. Heading: bold 14pt. Subheading: bold 12pt.
 \titleformat{\chapter}[display]
   {\normalfont\fontsize{16}{20}\selectfont\bfseries\centering}
-  {\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{\MakeUppercase}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{\MakeUppercase}[{\vspace{4pt}\titlerule[0.8pt]}]
+\titleformat{name=\chapter,numberless}
+  {\normalfont\fontsize{16}{20}\selectfont\bfseries\centering}{}{0pt}{\MakeUppercase}[{\vspace{4pt}\titlerule[0.8pt]}]
 \titlespacing*{\chapter}{0pt}{0pt}{18pt}
 \titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesubsection}{0.6em}{}
@@ -85,16 +87,6 @@
   \renewcommand{\listfigurename}{LIST OF FIGURES}%
   \renewcommand{\listtablename}{LIST OF TABLES}%
   \renewcommand{\bibname}{REFERENCES}}
-% Titles of the contents and lists styled like chapter titles: bold 16pt, centred.
-\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
-\renewcommand{\cftaftertoctitle}{\hfill}
-\renewcommand{\cftloftitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
-\renewcommand{\cftafterloftitle}{\hfill}
-\renewcommand{\cftlottitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
-\renewcommand{\cftafterlottitle}{\hfill}
-\setlength{\cftbeforetoctitleskip}{0pt}
-\setlength{\cftbeforeloftitleskip}{0pt}
-\setlength{\cftbeforelottitleskip}{0pt}
 \renewcommand{\cftchappresnum}{CHAPTER\ }
 \setlength{\cftchapnumwidth}{6.2em}
 \renewcommand{\cftchapaftersnum}{}
@@ -177,7 +169,9 @@ OF THE DEGREE OF\par}
 {\fontsize{12}{15}\selectfont\bfseries GURU NANAK DEV ENGINEERING COLLEGE, LUDHIANA\par}
 \vspace{18pt}
 {\fontsize{16}{20}\selectfont\bfseries CANDIDATE'S DECLARATION\par}
-\vspace{12pt}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.8pt}
+\vspace{6pt}
 \end{center}
 
 I, ``Ankur'', hereby declare that I have undertaken four week training at ``A2IT InternEdge, Mohali''
