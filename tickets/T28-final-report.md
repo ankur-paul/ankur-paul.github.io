@@ -8,7 +8,7 @@ repo root), covering the Benefits Assistant project, and shown in the site's Fin
 user on 2026-11-29.
 
 ## Scope / files
-- `reports/final.tex` (preamble, front matter, Chapter 4, references, appendix) and `reports/final/*.tex`
+- `reports/final.tex` (preamble and front matter; Chapter 4, abstract and references in final/) and `reports/final/*.tex`
   (Chapters 1–3), figures in `reports/final/figures/`.
 - `reports/Makefile`: target `final` builds `final.tex` and copies the PDF to `../pdfs/FinalReport.pdf`.
 - `index.html`: the Final Report section shows `pdfs/FinalReport.pdf`.
@@ -26,7 +26,7 @@ user on 2026-11-29.
 - Prose edited with the no-ai-slop skill.
 - Done as built: 80 pages, A4, no LaTeX errors, overfull boxes or undefined references. Chapters 1-3 were drafted
   by four agents (Ch 2 in two halves) from the repo, tickets and day reports; front matter, Ch 4, abstract and the
-  appendix (all 68 schemes, the PM-KISAN record, the system prompt, generated from the repo) were written here.
+  references were written here. The appendix was dropped at the user's request.
   References are numbered in first-citation order. Screenshots in `reports/final/figures/` were taken from the live
   app with Playwright (5 chat messages).
 - Done as built: the report states what is not done or wrong, from evidence: T23 (native-speaker review) not done;
