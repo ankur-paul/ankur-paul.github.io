@@ -14,3 +14,5 @@ node_modules/
 *.synctex.gz
 # Weekly report build output
 reports/build/
+# Presenter's guide: private notes for the talk, never published (T29)
+presenter-guide/
